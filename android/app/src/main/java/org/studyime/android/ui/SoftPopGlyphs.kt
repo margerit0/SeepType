@@ -85,6 +85,7 @@ private val Marks by lazy {
 
 private val CapStroke = roundStroke(3.85f)
 private val MarkStroke = roundStroke(3.45f)
+private val PadDigitStroke = roundStroke(3.75f)
 private val FineStroke = roundStroke(2.7f)
 private val DotStroke = roundStroke(4.35f)
 
@@ -119,8 +120,8 @@ internal fun DrawScope.drawPair(letter: String, symbol: String, textScale: Float
 }
 
 internal fun DrawScope.drawPadDigit(digit: String, textScale: Float, ink: Color) {
-    val side = size.minDimension * (.64f * textScale).coerceAtMost(.90f)
+    val side = size.minDimension * (.74f * textScale).coerceAtMost(.90f)
     translate(center.x - side / 2, center.y - side / 2) {
-        scale(side / 32f, side / 32f, pivot = Offset.Zero) { drawPath(Marks.getValue(digit), ink, style = MarkStroke) }
+        scale(side / 32f, side / 32f, pivot = Offset.Zero) { drawPath(Marks.getValue(digit), ink, style = PadDigitStroke) }
     }
 }

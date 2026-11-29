@@ -2,11 +2,9 @@
 package org.studyime.android.ui
 
 import android.view.HapticFeedbackConstants
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Keyboard
 import androidx.compose.material.icons.outlined.MoreHoriz
@@ -19,6 +17,7 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -100,7 +99,14 @@ private fun OperatorRail(rowHeight: Dp, prefs: KeyboardPreferences, enabled: Boo
     // the ABC key stays level with the bottom row at fractional densities.
     val railHeight = with(LocalDensity.current) { (rowHeight.roundToPx() * 3).toDp() }
     val cellHeight = railHeight / PadOperator.entries.size
-    val fontSize = with(LocalDensity.current) { minOf((19f * prefs.textScale).sp.toPx(), (cellHeight * .72f).toPx()).toSp() }
+    val labelSize = if (soft) 20.5f else 19f
+    val fontSize = with(LocalDensity.current) { minOf((labelSize * prefs.textScale).sp.toPx(), (cellHeight * .72f).toPx()).toSp() }
+    val ink = if (soft) Color.White else colors.ink
+    val labelColor = when {
+        enabled -> ink
+        soft -> ink.copy(alpha = .45f)
+        else -> colors.subtle.copy(alpha = .45f)
+    }
     val view = LocalView.current
     val commit by rememberUpdatedState { op: PadOperator ->
         if (prefs.haptics) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
@@ -142,31 +148,31 @@ private fun OperatorRail(rowHeight: Dp, prefs: KeyboardPreferences, enabled: Boo
         // Inset only the painted face, like a regular key. Both skins keep the
         // same touch targets and accessibility bounds, including the five rows.
         val surface = Modifier.matchParentSize()
-        Box(if (soft) cap.inset(surface).background(colors.key, RoundedCornerShape(cap.radius))
+        Box(if (soft) surface.softPopOperatorRailFace(cap, colors.dark) { highlighted }
             else cap.defaultFace(surface, pressed = highlighted != null) { colors.function })
         Column(Modifier.matchParentSize()) {
             PadOperator.entries.forEachIndexed { i, op ->
-                Box(Modifier.fillMaxWidth().weight(1f).testTag("key_${op.output}").semantics {
-                    contentDescription = op.spoken
-                    role = Role.Button
-                    if (!enabled) disabled()
-                    onClick { if (enabled) { commit(op); true } else false }
-                }.drawWithCache {
+                val defaultArtwork = if (soft) Modifier else Modifier.drawWithCache {
                     val side = (cap.side + 2.dp).toPx()
                     val top = if (i == 0) (cap.vertical + 1.dp).toPx() else 1.dp.toPx()
                     val bottom = if (i == PadOperator.entries.lastIndex) (cap.vertical + 1.dp).toPx() else 1.dp.toPx()
                     val origin = Offset(side, top)
                     val face = Size((size.width - 2 * side).coerceAtLeast(0f), (size.height - top - bottom).coerceAtLeast(0f))
                     val corner = CornerRadius(cap.radius.toPx())
-                    // A slide only repaints existing cells; it never moves labels or adds/removes layout nodes.
                     onDrawBehind {
                         if (i > 0) drawLine(colors.line, Offset(size.width * .27f, 0f), Offset(size.width * .73f, 0f), .8.dp.toPx())
                         if (highlighted == op) drawRoundRect(colors.tint, origin, face, corner)
                     }
-                }, contentAlignment = Alignment.Center) {
-                    Text(op.label, color = if (!enabled) colors.subtle.copy(alpha = .45f) else colors.ink,
+                }
+                Box(Modifier.fillMaxWidth().weight(1f).testTag("key_${op.output}").semantics {
+                    contentDescription = op.spoken
+                    role = Role.Button
+                    if (!enabled) disabled()
+                    onClick { if (enabled) { commit(op); true } else false }
+                }.then(defaultArtwork), contentAlignment = Alignment.Center) {
+                    Text(op.label, color = labelColor,
                         fontSize = fontSize, lineHeight = fontSize, fontFamily = if (soft) Quicksand else FontFamily.Monospace,
-                        fontWeight = if (soft) FontWeight.Medium else FontWeight.Normal, maxLines = 1,
+                        fontWeight = if (soft) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1,
                         modifier = Modifier.clearAndSetSemantics { })
                 }
             }

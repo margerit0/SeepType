@@ -134,6 +134,12 @@ class NumberPadTest {
                     d.keyBounds("page") == abc && d.editor().text == text)
                 shot("$skin-$theme")
             }
+            withFinger(d, plus) { move ->
+                move(MotionEvent.ACTION_MOVE, times)
+                shot("soft-pop-dark-sliding")
+                move(MotionEvent.ACTION_CANCEL, times)
+            }
+            check("Canceling a highlighted operator on Soft Pop keeps the editor text", d.editor().text == text)
             d.tapKey("symbols")
             d.tapKey("@")
             d.tapKey("symbolSet")
