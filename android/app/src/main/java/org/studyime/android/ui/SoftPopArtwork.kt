@@ -13,10 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -62,6 +64,8 @@ private class SoftPopPalette(private val dark: Boolean) {
         "1", "8" -> coral; "2", "6" -> green; "3", "7", "0" -> lilac
         "4", "9" -> gold; "5" -> iris; else -> pencil
     }
+
+    fun digitInk(digit: String) = if (!dark && (digit == "4" || digit == "9")) Color(0xFFE3A92B) else ink(digit)
 }
 
 private val LightArt = SoftPopPalette(false)
@@ -71,6 +75,7 @@ private object Trim {
     val sweep = softPath("M6 154C58 139 125 72 151 -7")
     val rim = softPath("M44 154C88 128 150 67 165 7Q166 -1 154 1")
     val stars = softPath("M88 13L97 24L122 28L97 32L88 44L79 32L53 28L79 24ZM129 107Q131 120 144 122Q131 125 129 138Q126 125 113 122Q126 120 129 107Z")
+    val railStar = softPath("M0 -11Q2 -2 11 0Q2 2 0 11Q-2 2 -11 0Q-2 -2 0 -11Z")
     val sweepPen = roundStroke(6f)
     val rimPen = roundStroke(3.1f)
     // A two-ink, open-ended family. The send arch is specific to Send; a
@@ -94,6 +99,43 @@ private object Trim {
 // Reference coordinates describe the visible faces, not the touch boxes:
 // 106 × 150 letter, 164 × 150 action, 124 × 150 toggle, 306 × 150 space.
 private fun DrawScope.unit(faceWidth: Float) = minOf(size.width / faceWidth, size.height / 150f)
+
+internal fun Modifier.softPopOperatorRailFace(cap: KeyCapFrame, dark: Boolean, highlighted: () -> PadOperator?): Modifier {
+    val art = if (dark) DarkArt else LightArt
+    return cap.inset(this).clip(RoundedCornerShape(cap.radius)).drawWithCache {
+        val (w, h) = size
+        val sweep = Path().apply {
+            moveTo(w * .5f, h + 6.dp.toPx())
+            cubicTo(w * .74f, h * .93f, w * .96f, h * .8f, w + 5.dp.toPx(), h * .62f)
+        }
+        val rim = Path().apply {
+            moveTo(w * .8f, h + 6.dp.toPx())
+            quadraticTo(w * .97f, h * .93f, w + 5.dp.toPx(), h * .84f)
+        }
+        val sweepPen = roundStroke(4.2.dp.toPx())
+        val rimPen = roundStroke(1.5.dp.toPx())
+        val starScale = .4.dp.toPx()
+        val inset = cap.vertical.roundToPx()
+        val cellHeight = (h + 2 * inset) / PadOperator.entries.size
+        val gap = 2.dp.toPx()
+        val side = 3.dp.toPx()
+        val corner = CornerRadius(cap.radius.toPx() * .85f)
+        onDrawBehind {
+            drawRect(art.mint)
+            drawPath(sweep, art.mintDetail, alpha = .6f, style = sweepPen)
+            drawPath(rim, art.mintLine, alpha = .8f, style = rimPen)
+            translate(w * .17f, h * .052f) {
+                scale(starScale, starScale, pivot = Offset.Zero) { drawPath(Trim.railStar, art.mintDetail) }
+            }
+            highlighted()?.let { op ->
+                val top = (cellHeight * op.ordinal - inset + gap).coerceAtLeast(gap)
+                val bottom = (cellHeight * (op.ordinal + 1) - inset - gap).coerceAtMost(h - gap)
+                drawRoundRect(art.mintDetail, topLeft = Offset(side, top),
+                    size = Size((w - 2 * side).coerceAtLeast(0f), (bottom - top).coerceAtLeast(0f)), cornerRadius = corner)
+            }
+        }
+    }
+}
 
 @Composable
 internal fun SoftPopKeyFace(key: KeySpec, prefs: KeyboardPreferences, rowHeight: Dp, enabled: Boolean, pressed: Boolean) {
@@ -133,10 +175,7 @@ internal fun SoftPopKeyFace(key: KeySpec, prefs: KeyboardPreferences, rowHeight:
                 drawPair(key.letter, key.secondary, textScale, colors.ink, art.ink(key.secondary))
             }
             key.isPadDigit -> Canvas(Modifier.fillMaxSize()) {
-                // The pastel secondary glyph is now a primary legend. Add graphite on light caps,
-                // especially to the two yellow digits; retain the original paths and dark inks.
-                val mix = if (colors.dark) 0f else if (key.text == "4" || key.text == "9") .66f else .42f
-                drawPadDigit(key.text, textScale, lerp(art.ink(key.text), colors.ink, mix).copy(alpha = if (enabled) 1f else .4f))
+                drawPadDigit(key.text, textScale, art.digitInk(key.text).copy(alpha = if (enabled) 1f else .4f))
             }
             key.shift != null -> {
                 Canvas(Modifier.fillMaxSize()) {
