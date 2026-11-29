@@ -14,6 +14,15 @@ Android 公开预览沿用 AI 语义审校，并核对固定快照、来源署�
 
 也可以在 Windows x64 电脑上按 [Android 构建说明](../android/README.md#构建环境)自行构建；默认生成的是本地开发签名 APK，不是发布页提供的发行签名 APK。
 
+### Android Preview 7
+
+`0.1.0-preview.7`（`versionCode=7`）待发布。
+
+- 轻彩九宫格放大并加粗了彩色数字键标，浅色主题下的 `4` 和 `9` 使用更深的金色。
+- 左侧运算符栏采用薄荷色底和白色键标，滑选 `+ − × ÷ %` 时高亮手指所在的符号。松手输入，取消手势时保留输入框内容。
+
+发行包支持 Android 10（API 29）及以上，包含 `arm64-v8a` 和 `x86_64`。发布后，使用同一发行签名的 `preview.6` 可以覆盖升级。
+
 ## Windows
 
 **Windows 11 x64 实验版，暂不提供公开安装包。** 如需研究 Windows 端，请从[打包记录](packaging.md)和[已安装环境的验收记录](installed-desktop-acceptance.md)开始。Windows 端后续独立发布，不要求 Android 等待。
