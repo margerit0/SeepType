@@ -56,7 +56,7 @@ internal fun NumberPad(height: Dp, prefs: KeyboardPreferences, enabled: Boolean,
     Row(modifier.testTag("number_pad")) {
         Column(Modifier.weight(SIDE_WEIGHT)) {
             OperatorRail(height, prefs, enabled) { op -> onKey(op.output, op.output) }
-            Row {
+            KeyboardRow(3) {
                 KeyCell(KeySpec("page", "ABC", function = true,
                     icon = Icons.Outlined.Keyboard.takeIf { compact }, spoken = "字母键盘"),
                     height, prefs, enabled, onKey, onLongKey,
@@ -65,7 +65,7 @@ internal fun NumberPad(height: Dp, prefs: KeyboardPreferences, enabled: Boolean,
         }
         Column(Modifier.weight(3f + SIDE_WEIGHT)) {
             PadRows.forEachIndexed { row, digits ->
-                Row(Modifier.fillMaxWidth()) {
+                KeyboardRow(row, Modifier.fillMaxWidth()) {
                     digits.forEach { char ->
                         val key = when (char) {
                             ',' -> KeySpec("comma", ",", spoken = "逗号")
