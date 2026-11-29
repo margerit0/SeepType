@@ -93,25 +93,27 @@ private val DotStroke = roundStroke(4.35f)
 // narrow windows use the same two anchors. Grow both layers for large type,
 // stopping before the widest glyphs cross the cap edge or the other legend.
 internal fun DrawScope.drawPair(letter: String, symbol: String, textScale: Float,
-                                ink: Color, mark: Color) {
+                                ink: Color, mark: Color, wave: Float, hold: Float, markPop: Float, flip: Float) {
     val unit = minOf(size.width / 106f, size.height / 150f) * textScale.coerceAtMost(1.62f)
     fun tile(name: String, cap: Boolean) {
-        val factor = unit * when {
-            cap -> 1f
+        val factor = unit * if (cap) 1f else (1f + .55f * hold) * (1f + .3f * markPop) * when {
             symbol[0].isDigit() -> 1.50f
             else -> 1.37f
         }
-        val x = size.width * (if (cap) .66f else .345f)
-        val y = size.height * (if (cap) .295f else .697f)
-        translate(x - 16f * factor, y - 16f * factor) {
-            scale(factor, factor, pivot = Offset.Zero) {
+        val x = size.width * (if (cap) .66f else .345f + .155f * hold)
+        val y = if (cap) size.height * .295f + wave else size.height * (.697f - .197f * hold)
+        translate(x, y) {
+            scale(factor, factor * if (cap) 1f else flip, pivot = Offset.Zero) {
                 val stroke = when {
                     cap -> CapStroke
                     name in "()（）" -> FineStroke
                     name in ":;：；" -> DotStroke
                     else -> MarkStroke
                 }
-                drawPath(if (cap) Caps.getValue(name) else Marks.getValue(name), if (cap) ink else mark, style = stroke)
+                translate(-16f, -16f) {
+                    drawPath(if (cap) Caps.getValue(name) else Marks.getValue(name), if (cap) ink else mark,
+                        alpha = if (cap) 1f - .82f * hold else 1f, style = stroke)
+                }
             }
         }
     }

@@ -46,7 +46,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
-import androidx.compose.ui.input.pointer.PointerId
+import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -541,6 +541,12 @@ private val ChineseSecondaryMarks = mapOf(
     '!' to '！', '$' to '￥', '(' to '（', ')' to '）',
     '~' to '～', ':' to '：', ';' to '；', '?' to '？',
 )
+internal val LanguageMarkKeys = SecondaryKeys.filterValues { it in ChineseSecondaryMarks }.keys.toList()
+
+internal fun secondaryMark(letter: Char, asciiMode: Boolean): String {
+    val mark = SecondaryKeys.getValue(letter)
+    return (if (asciiMode) mark else ChineseSecondaryMarks[mark] ?: mark).toString()
+}
 
 internal enum class ShiftMode(val description: String, val actionLabel: String) {
     LOWER("小写", "切换大写"),
@@ -563,6 +569,7 @@ private fun KeyboardRows(page: String, shift: ShiftMode, generation: Long, enabl
                          height: Dp, modifier: Modifier, onKey: (String, String) -> Unit, onLongKey: (String) -> Unit, onSwitchIme: () -> Unit) {
     val letters = page == "letters"
     val soft = prefs.skin == KeyboardSkin.SOFT_POP
+    val motion = rememberSoftPopBoardMotion(page, asciiMode, shift.upper, soft && !prefs.reduceMotion)
     val commitRawOnEnter = composing && !asciiMode
     // Compact labels before the 320 dp mode key clips at 1.3x font scale.
     val largeLabels = LocalDensity.current.fontScale * prefs.textScale >= 1.25f
@@ -588,7 +595,7 @@ private fun KeyboardRows(page: String, shift: ShiftMode, generation: Long, enabl
         if (soft) null else if (largeLabels) actionIcon else if (!commitRawOnEnter && editor.actionLabel == "换行") Icons.AutoMirrored.Outlined.KeyboardReturn else null,
         spoken = if (commitRawOnEnter) "输入原始拼写" else editor.actionLabel, caption = caption)
     val delete = KeySpec("delete", "", 1.45f, true, Icons.AutoMirrored.Outlined.Backspace, spoken = "删除", caption = "Del")
-    CompositionLocalProvider(LocalGestureGeneration provides generation) {
+    CompositionLocalProvider(LocalGestureGeneration provides generation, LocalSoftPopBoardMotion provides motion) {
         if (page == "numbers") {
             // A physical number pad keeps 1–2–3 and its side controls in the same places in RTL editors.
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -604,20 +611,18 @@ private fun KeyboardRows(page: String, shift: ShiftMode, generation: Long, enabl
         fun face(char: Char, index: Int = -1): KeySpec {
             val text = if (letters && shift.upper) char.uppercase() else char.toString()
             if (letters && soft) {
-                val mark = SecondaryKeys.getValue(char)
-                val symbol = if (asciiMode) mark else ChineseSecondaryMarks[mark] ?: mark
-                return KeySpec(char.toString(), text, secondary = symbol.toString(), letter = char.uppercase())
+                return KeySpec(char.toString(), text, secondary = secondaryMark(char, asciiMode), letter = char.uppercase())
             }
             return KeySpec(char.toString(), text, secondary = if (letters && index >= 0) "1234567890"[index].toString() else null)
         }
         Column(modifier) {
-            Row { first.forEachIndexed { index, char -> KeyCell(face(char, index), height, prefs, enabled, onKey, onLongKey) } }
-            Row {
+            KeyboardRow(0) { first.forEachIndexed { index, char -> KeyCell(face(char, index), height, prefs, enabled, onKey, onLongKey) } }
+            KeyboardRow(1) {
                 if (second.length == 9) Spacer(Modifier.weight(.5f))
                 second.forEach { char -> KeyCell(face(char), height, prefs, enabled, onKey, onLongKey) }
                 if (second.length == 9) Spacer(Modifier.weight(.5f))
             }
-            Row {
+            KeyboardRow(2) {
                 KeyCell(if (letters) KeySpec("shift", "", 1.45f, true,
                     if (shift == ShiftMode.LOCKED) Icons.Outlined.KeyboardCapslock else Icons.Outlined.ArrowUpward,
                     spoken = shift.actionLabel, shift = shift)
@@ -627,7 +632,7 @@ private fun KeyboardRows(page: String, shift: ShiftMode, generation: Long, enabl
                     height, prefs, enabled, onKey, onLongKey)
                 KeyCell(delete, height, prefs, enabled, onKey, onLongKey)
             }
-            Row {
+            KeyboardRow(3) {
                 KeyCell(KeySpec("details", "", 1.55f, true, Icons.Outlined.MenuBook, spoken = "查看当前候选词详情"),
                     height, prefs, enabled && canInspect, onKey, onLongKey)
                 KeyCell(KeySpec("page", if (letters) "123" else "ABC", 1.15f, true,
@@ -678,14 +683,32 @@ internal fun RowScope.KeyCell(key: KeySpec, height: Dp, prefs: KeyboardPreferenc
     val soft = prefs.skin == KeyboardSkin.SOFT_POP
     val tightLetters = LocalDensity.current.fontScale * prefs.textScale > 2.1f && !key.function && key.id != "space"
     var pressed by remember { mutableStateOf(false) }
-    val action by rememberUpdatedState(newValue = { onKey(key.id, key.text) })
-    val longAction by rememberUpdatedState(newValue = specialLong ?: key.secondary?.let { { onLongKey(it) } })
+    val pressMotion by rememberUpdatedState(rememberSoftPopPressMotion(key, soft && !prefs.reduceMotion))
+    val motion = rememberSoftPopActionMotion(key, soft && !prefs.reduceMotion)
+    val action by rememberUpdatedState { repeat: Boolean ->
+        if (key.letter == null) motion?.play(repeat)
+        onKey(key.id, key.text)
+    }
+    val longAction by rememberUpdatedState(specialLong ?: key.secondary?.let { symbol ->
+        {
+            if (key.letter != null) motion?.play()
+            onLongKey(symbol)
+        }
+    })
     fun feedback() { if (prefs.haptics) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP) }
     Box(Modifier.weight(key.weight).height(height).testTag("key_${key.id}").semantics {
         contentDescription = key.spoken
         role = Role.Button
         if (!enabled) disabled()
-        onClick { if (enabled) { feedback(); action(); true } else false }
+        onClick {
+            if (enabled) {
+                pressMotion?.setPressed(true)
+                feedback()
+                action(false)
+                pressMotion?.setPressed(false)
+                true
+            } else false
+        }
         key.shift?.let { stateDescription = it.description }
         if (longAction != null) onLongClick(label = if (specialLong != null) specialLongLabel else "输入${key.secondary}") {
             if (enabled) { longAction?.invoke(); true } else false
@@ -696,34 +719,46 @@ internal fun RowScope.KeyCell(key: KeySpec, height: Dp, prefs: KeyboardPreferenc
                 awaitFirstDown()
                 if (!enabled) return@awaitEachGesture
                 pressed = true
+                pressMotion?.setPressed(true)
                 feedback()
-                action()
-                val repeating = launch { delay(360); while (isActive) { action(); delay(55) } }
-                try { waitForUpOrCancellation() } finally { repeating.cancel(); pressed = false }
+                action(false)
+                val repeating = launch { delay(360); while (isActive) { action(true); delay(55) } }
+                try { waitForUpOrCancellation() } finally {
+                    repeating.cancel()
+                    pressMotion?.setPressed(false)
+                    pressed = false
+                }
             }
         } else awaitEachGesture {
             val down = awaitFirstDown()
             if (!enabled) return@awaitEachGesture
             down.consume()
             pressed = true
+            pressMotion?.setPressed(true)
+            var longFired = false
             try {
-                val released = if (longAction != null) withTimeoutOrNull(480L) {
-                    awaitKeyRelease(down.id, down.position, viewConfiguration.touchSlop)
-                } else awaitKeyRelease(down.id, down.position, viewConfiguration.touchSlop)
+                val slop = viewConfiguration.touchSlop
+                val released = if (longAction != null) withTimeoutOrNull(KeyLongPressMillis) {
+                    awaitKeyRelease(down, slop, canHold = true)
+                } else awaitKeyRelease(down, slop, canHold = false)
                 when (released) {
-                    true -> { feedback(); action() }
-                    null -> {
+                    KeyRelease.TAP -> { feedback(); action(false) }
+                    KeyRelease.LONG_PRESS, null -> {
+                        longFired = true
                         feedback()
                         longAction?.invoke()
-                        waitForUpOrCancellation()
+                        if (released == null) waitForUpOrCancellation()
                     }
-                    false -> Unit
+                    KeyRelease.CANCELLED -> Unit
                 }
-            } finally { pressed = false }
+            } finally {
+                pressMotion?.setPressed(false, longFired)
+                pressed = false
+            }
         }
     }, contentAlignment = Alignment.Center) {
         if (soft) {
-            SoftPopKeyFace(key, prefs, height, enabled, pressed)
+            SoftPopKeyFace(key, prefs, height, enabled, pressed, pressMotion, motion)
             return@Box
         }
         val accented = key.id == "enter" || key.shift?.upper == true
@@ -741,16 +776,20 @@ internal fun RowScope.KeyCell(key: KeySpec, height: Dp, prefs: KeyboardPreferenc
     }
 }
 
-private suspend fun AwaitPointerEventScope.awaitKeyRelease(id: PointerId, start: Offset, slop: Float): Boolean {
+private enum class KeyRelease { TAP, LONG_PRESS, CANCELLED }
+
+private suspend fun AwaitPointerEventScope.awaitKeyRelease(down: PointerInputChange, slop: Float, canHold: Boolean): KeyRelease {
     while (true) {
         val event = awaitPointerEvent()
-        val change = event.changes.firstOrNull { it.id == id } ?: return false
-        if (change.isConsumed || (change.position - start).getDistance() > slop ||
+        val change = event.changes.firstOrNull { it.id == down.id } ?: return KeyRelease.CANCELLED
+        if (change.isConsumed || (change.position - down.position).getDistance() > slop ||
             change.position.x !in 0f..size.width.toFloat() || change.position.y !in 0f..size.height.toFloat() ||
-            event.changes.any { it.id != id && it.pressed }) return false
+            event.changes.any { it.id != down.id && it.pressed }) return KeyRelease.CANCELLED
         if (change.changedToUpIgnoreConsumed()) {
             change.consume()
-            return true
+            // A queued release can reach the pointer handler before a delayed timeout callback.
+            return if (canHold && change.uptimeMillis - down.uptimeMillis >= KeyLongPressMillis) KeyRelease.LONG_PRESS
+                else KeyRelease.TAP
         }
     }
 }
