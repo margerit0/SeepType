@@ -21,23 +21,21 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 单词书翻开，又是 abandon。可字，你每天都在打。拾词让英文长在你打的字上：拼音照打，有释义的候选上方多一行英文；点候选，上屏的还是中文。不用另找时间，打字就好。
 
-用全拼打一句「这个问题我们一起解决」，一个词一个词打下来，会看到：
+用全拼输入 `yishi`，候选栏会同时显示多组中英文。
 
-| 输入 | 候选 | 候选上方的英文 |
-| --- | --- | --- |
-| `zhege` | 这个 | this |
-| `wenti` | 问题 | issue |
-| `women` | 我们 | us |
-| `yiqi` | 一起 | together |
-| `jiejue` | 解决 | solve |
+| 候选 | 候选上方的英文 |
+| --- | --- |
+| 意识 | consciousness |
+| 仪式 | ceremony |
+| 医师 | physician |
 
-想多看一眼，就长按候选：
+想多看一眼，就长按「仪式」。
 
-<img src="docs/images/android-word-details.png" width="355" alt="Android 模拟器中的拾词键盘：候选「解决」上方显示 solve；长按后的详情卡并列 solve 和 settle 两个义项，各带搭配和中英例句，下方是「输入 solve」按钮。">
+<img src="docs/images/android-word-details.png" width="355" alt="输入 yishi 后，意识、仪式和医师上方分别显示 consciousness、ceremony 和 physician。仪式的详情卡列出 ceremony、ritual 和 rite，下方有「输入 ceremony」按钮。">
 
 - **点候选**：输入中文，和平常打字一样。
-- **长按候选**，或点键盘左下角的详情键：打开单词详情。默认译法排在最前，同一读音的其他义项连同词性、中文用法列在后面，有的还带搭配和中英例句。「解决」就能对照 `solve a problem`（解决问题）和 `settle a dispute`（解决争端）。
-- **点「输入 solve」**：只有这一下会把英文送进输入框。直接关掉卡片，输入不受影响。
+- **长按候选**，或点键盘左下角的详情键：打开单词详情。默认译法排在最前，同一读音的其他义项连同词性、中文用法列在后面，有的还带搭配和中英例句。「仪式」可以对照 `ceremony`、`ritual` 和 `rite` 的用法。
+- **点「输入 ceremony」**：只有这一下会把英文送进输入框。直接关掉卡片，输入不受影响。
 - **空格和回车**：拼音还没选词时，按下去是把字母原样上屏，不会替你选第一个候选。要中文，点候选就好。
 
 释义跟着读音走：打 `hai` 出来的「还」标 even，打 `huan` 出来的「还」标 return。
@@ -55,9 +53,9 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 <img src="docs/images/soft-pop-letters.png" width="390" alt="轻彩浅色皮肤的字母页：白色圆角键帽，右上是字母，左下是彩色数字或灰色符号。">
 
-<img src="docs/images/android-number-pad.png" width="626" alt="九宫格数字页的两种皮肤：左为轻彩浅色，右为默认深色，左侧运算符栏正在滑选乘号。">
+<img src="docs/images/android-number-pad.png" width="626" alt="轻彩九宫格数字页：左为浅色，右为深色。深色键盘的薄荷色运算符栏正在滑选乘号。">
 
-<sub>上：轻彩皮肤的字母页。下：改版前的九宫格数字页，左为轻彩浅色，右为默认深色。</sub>
+<sub>preview.7 模拟器实拍。上为轻彩浅色字母页，下为轻彩九宫格的浅色和深色外观。</sub>
 
 ## 安装
 
@@ -69,7 +67,7 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 1. 打开 [0.1.0-preview.6 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.6)，下载 `StudyIME-0.1.0-preview.6-arm64-x86_64.apk`。发布页附有 `SHA256SUMS.txt`，可以核对文件。
 2. 安装后打开「SeepType」，依次点「启用拾词」和「切换键盘」，在系统的选择框里选 SeepType。
-3. 回到拾词点「试打几句」。用全拼打 `jiejue`：点「解决」输入中文；长按它打开英文详情，不会直接提交英文。
+3. 回到拾词点「试打几句」，用全拼输入 `yishi`。点「仪式」输入中文，长按它打开英文详情。
 
 升级之前：
 
