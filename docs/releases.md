@@ -4,7 +4,7 @@ Android 与 Windows 共用项目主页，分别编号、验证和发布。这里
 
 ## Android
 
-**公开预览：[下载 0.1.0-preview.6](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.6)。** 最低系统版本为 Android 10，支持 `arm64-v8a` 和 `x86_64`。从 GitHub 发行版 `preview.5` 可覆盖升级。
+**公开预览：[下载 0.1.0-preview.7](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.7)。** 最低系统版本为 Android 10，支持 `arm64-v8a` 和 `x86_64`。从 GitHub 发行版 `preview.6` 可覆盖升级。
 
 1. 从发布页下载已签名的 APK。若已安装同包名但签名不同的开发版本，不能直接覆盖安装；不要为了试用就卸载有本地词频数据的版本。
 2. 在测试设备上安装 APK，打开「SeepType」，依次点「启用拾词」和「切换键盘」，在系统选择框里选 SeepType。
@@ -16,14 +16,12 @@ Android 公开预览沿用 AI 语义审校，并核对固定快照、来源署�
 
 ### Android Preview 7
 
-`0.1.0-preview.7`（`versionCode=7`）待发布。
-
 - 轻彩键帽按压回弹，空格金线随按压伸缩，长按字母时副标逐渐突出。切换中英文时，副标和标点翻转。切换大小写时，字母依次起伏。字母与数字页切换时，键帽逐行出现。
 - 删除、回车和单词详情键增加了各自的按键反馈。可以在键盘设置中开启「减少动态效果」，系统停用动画时也会直接切换状态。
 - 轻彩九宫格放大并加粗了彩色数字键标，浅色主题下的 `4` 和 `9` 使用更深的金色。
 - 左侧运算符栏采用薄荷色底和白色键标，滑选 `+ − × ÷ %` 时高亮手指所在的符号。松手输入，取消手势时保留输入框内容。
 
-发行包支持 Android 10（API 29）及以上，包含 `arm64-v8a` 和 `x86_64`。发布后，使用同一发行签名的 `preview.6` 可以覆盖升级。
+在 Android 15 x86_64 模拟器上验证了从 `preview.6` 覆盖升级，并通过输入、键盘重开、剪贴板隐私和数字页检查。
 
 ## Windows
 
