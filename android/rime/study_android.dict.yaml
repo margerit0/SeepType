@@ -1,7 +1,7 @@
 # Android-only composition; the imported dictionaries share the existing user DB ID.
 ---
 name: study_android
-version: '4'
+version: '5'
 sort: by_weight
 use_preset_vocabulary: false
 import_tables:

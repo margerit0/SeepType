@@ -33,8 +33,9 @@ class CuratedPhrasesTest(unittest.TestCase):
 
     def test_count_format_and_no_existing_headwords(self):
         self.assertIn("name: study_phrases", self.header)
-        self.assertEqual(1000, len(self.rows))
-        base_words = {row[0] for row in self.base} | self.names | {"让我"}
+        self.assertEqual(7000, len(self.rows))
+        _, parent_rows = dictionary_rows(PHRASES.with_name("study_android.dict.yaml"))
+        base_words = {row[0] for row in self.base + parent_rows} | self.names
         words = set()
         for row in self.rows:
             self.assertEqual(3, len(row), row)
@@ -68,6 +69,11 @@ class CuratedPhrasesTest(unittest.TestCase):
             "留个爪": "liu ge zhua", "视频时长": "shi pin shi chang", "对局时长": "dui ju shi chang",
             "打卡地": "da ka di", "着眼于": "zhuo yan yu", "记得带钥匙": "ji de dai yao shi",
             "等会儿": "deng hui er", "请重试": "qing chong shi",
+            "原地裂开": "yuan di lie kai", "赛博功德": "sai bo gong de",
+            "超长合集": "chao chang he ji", "元素附着": "yuan su fu zhuo",
+            "完美弹反": "wan mei tan fan", "随机关卡": "sui ji guan qia",
+            "重开投票": "chong kai tou piao", "重映射按键": "chong ying she an jian",
+            "一会儿要下雨": "yi hui er yao xia yu", "手机没电了": "shou ji mei dian le",
         }
         for word, code in expected.items():
             with self.subTest(word=word):

@@ -10,7 +10,9 @@ Android 使用[共享开发词库快照](../data/lexicon-expansion/android-runti
 
 另附 [420 条影视与游戏专名](../data/lexicon-expansion/android-names/README.md)，由 Wikidata 固定修订和开发侧校对读音生成，随 APK 离线更新。三种方案沿用原有用户词典，无联机查词或专题包下载。实测分别见 [首版验证](../docs/android-offline-names-validation.md) 与 [作品名补录验证](../docs/android-offline-names-supplement-validation.md)。
 
-另有 [1,000 条日常、网络和游戏补充词组](rime/study_phrases.dict.yaml)：网络 250 条、游戏 300 条、日常表达 250 条、生活场景 200 条，均为基础快照和影视／游戏专名之外的词形。词组由开发侧筛选并参考 wordfreq 3.1.1，拼音参考现有 CC-CEDICT 快照，以 CC BY-SA 4.0 提供；统一权重 1,000 是排序用的固定初值，不代表实测词频。这些词只提供中文候选，不增加英文释义；三种方案共用附加词典和原有用户词频。
+另有 [7,000 条中文补充词组](rime/study_phrases.dict.yaml)。在前一批 1,000 条的基础上新增常见词组 4,656 条、日常生活表达 231 条、网络用语 518 条、游戏用语 595 条，按词形与基础快照、影视／游戏专名和内置词去重。全拼、自然码和小鹤共用这张表，词条提供离线中文候选。
+
+补充词典以 CC BY-SA 4.0 提供。选词参考 wordfreq 3.1.1 和 [amzxyz 的万象基础词库](https://github.com/amzxyz/rime-wanxiang-data/blob/92b32292f36285a8ddf98efcfb8b371fddc0b225/dicts/jichu.dict.yaml)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。参考万象与现有 CC-CEDICT 快照确定拼音，选取简体词形并去掉声调。排序沿用上一批的固定初始权重 1,000，实际输入后的词频由本机学习更新。
 
 ## 单词详情
 

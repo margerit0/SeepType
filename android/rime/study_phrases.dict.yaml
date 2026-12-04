@@ -1,9 +1,13 @@
 # Curated everyday, internet and game phrases for Android.
 # Selection references wordfreq 3.1.1; readings reference CC-CEDICT. CC BY-SA 4.0.
+# The 20261130 additions also adapt amzxyz's Wanxiang base dictionary (CC BY 4.0).
+# https://github.com/amzxyz/rime-wanxiang-data/blob/92b32292f36285a8ddf98efcfb8b371fddc0b225/dicts/jichu.dict.yaml
+# https://creativecommons.org/licenses/by/4.0/
+# Adaptation: select simplified headwords, remove tones, check readings, and set a fixed weight.
 # Fixed weight is a ranking prior, not a measured frequency.
 ---
 name: study_phrases
-version: '20261127-1'
+version: '20261130-1'
 sort: by_weight
 use_preset_vocabulary: false
 ...
@@ -1011,3 +1015,6007 @@ use_preset_vocabulary: false
 提交成功	ti jiao cheng gong	1000
 提交失败	ti jiao shi bai	1000
 修改失败	xiu gai shi bai	1000
+# 新增 · 网络
+电子布洛芬	dian zi bu luo fen	1000
+电子解压	dian zi jie ya	1000
+电子包浆	dian zi bao jiang	1000
+电子陪伴	dian zi pei ban	1000
+电子垃圾食品	dian zi la ji shi pin	1000
+电子牛马	dian zi niu ma	1000
+电子木鱼	dian zi mu yu	1000
+纸片人老公	zhi pian ren lao gong	1000
+纸片人老婆	zhi pian ren lao po	1000
+赛博功德	sai bo gong de	1000
+赛博算命	sai bo suan ming	1000
+赛博占卜	sai bo zhan bu	1000
+赛博玄学	sai bo xuan xue	1000
+赛博朋克风	sai bo peng ke feng	1000
+赛博整活	sai bo zheng huo	1000
+赛博盘包浆	sai bo pan bao jiang	1000
+云监工	yun jian gong	1000
+云种菜	yun zhong cai	1000
+云养宠	yun yang chong	1000
+云养狗	yun yang gou	1000
+云认养	yun ren yang	1000
+云看展	yun kan zhan	1000
+云追星	yun zhui xing	1000
+云逛展	yun guang zhan	1000
+云围观	yun wei guan	1000
+云办公	yun ban gong	1000
+云喝酒	yun he jiu	1000
+鼠鼠文学	shu shu wen xue	1000
+发疯文学	fa feng wen xue	1000
+宿舍文学	su she wen xue	1000
+废话文学	fei hua wen xue	1000
+摆烂文学	bai lan wen xue	1000
+过期热梗	guo qi re geng	1000
+抽象文学	chou xiang wen xue	1000
+日常发疯	ri chang fa feng	1000
+发疯现场	fa feng xian chang	1000
+精神状态美丽	jing shen zhuang tai mei li	1000
+我的精神状态	wo de jing shen zhuang tai	1000
+人类迷惑行为	ren lei mi huo xing wei	1000
+迷惑发言	mi huo fa yan	1000
+迷惑瞬间	mi huo shun jian	1000
+迷惑操作	mi huo cao zuo	1000
+赛博迷惑	sai bo mi huo	1000
+躺平族	tang ping zu	1000
+集体躺平	ji ti tang ping	1000
+慢就业	man jiu ye	1000
+灵活就业	ling huo jiu ye	1000
+上岸成功	shang an cheng gong	1000
+上岸了	shang an le	1000
+宇宙的尽头	yu zhou de jin tou	1000
+裸辞跑路	luo ci pao lu	1000
+全职儿女	quan zhi er nv	1000
+脱产备考	tuo chan bei kao	1000
+脱产学习	tuo chan xue xi	1000
+考公考编	kao gong kao bian	1000
+有编制了	you bian zhi le	1000
+社畜日常	she chu ri chang	1000
+打工日历	da gong ri li	1000
+牛马人生	niu ma ren sheng	1000
+办公室牛马	ban gong shi niu ma	1000
+活人感	huo ren gan	1000
+偷感很重	tou gan hen zhong	1000
+偷感十足	tou gan shi zu	1000
+班味十足	ban wei shi zu	1000
+一身班味	yi shen ban wei	1000
+班味太重	ban wei tai zhong	1000
+班味淡了	ban wei dan le	1000
+脱下工装	tuo xia gong zhuang	1000
+把班味洗掉	ba ban wei xi diao	1000
+去班味	qu ban wei	1000
+搬砖现场	ban zhuan xian chang	1000
+工位文学	gong wei wen xue	1000
+工位摸鱼	gong wei mo yu	1000
+工位吃瓜	gong wei chi gua	1000
+工位美学	gong wei mei xue	1000
+把工位坐穿	ba gong wei zuo chuan	1000
+周一综合征	zhou yi zong he zheng	1000
+周五效应	zhou wu xiao ying	1000
+高敏感人群	gao min gan ren qun	1000
+低能量人群	di neng liang ren qun	1000
+高能量人群	gao neng liang ren qun	1000
+周末回血	zhou mo hui xue	1000
+学会独处	xue hui du chu	1000
+自洽感	zi qia gan	1000
+松弛有度	song chi you du	1000
+好好爱自己	hao hao ai zi ji	1000
+收拾心情	shou shi xin qing	1000
+课题分离	ke ti fen li	1000
+换个活法	huan ge huo fa	1000
+低配人生	di pei ren sheng	1000
+容貌焦虑	rong mao jiao lv	1000
+身材焦虑	shen cai jiao lv	1000
+时间焦虑	shi jian jiao lv	1000
+健康焦虑	jian kang jiao lv	1000
+成就感爆棚	cheng jiu gan bao peng	1000
+自我感动	zi wo gan dong	1000
+自我和解	zi wo he jie	1000
+情绪缓冲	qing xu huan chong	1000
+情绪出口	qing xu chu kou	1000
+情绪搭子	qing xu da zi	1000
+硬控我	ying kong wo	1000
+硬控全场	ying kong quan chang	1000
+硬控几秒	ying kong ji miao	1000
+一秒沦陷	yi miao lun xian	1000
+一秒入戏	yi miao ru xi	1000
+一秒下头	yi miao xia tou	1000
+下头操作	xia tou cao zuo	1000
+下头发言	xia tou fa yan	1000
+越看越上头	yue kan yue shang tou	1000
+情绪拉满	qing xu la man	1000
+情绪输出	qing xu shu chu	1000
+情绪爆发	qing xu bao fa	1000
+体验拉满	ti yan la man	1000
+反差萌感	fan cha meng gan	1000
+治愈向	zhi yu xiang	1000
+温柔暴击	wen rou bao ji	1000
+可爱暴击	ke ai bao ji	1000
+可爱超标	ke ai chao biao	1000
+可爱犯规	ke ai fan gui	1000
+想揉一把	xiang rou yi ba	1000
+不装了	bu zhuang le	1000
+摊牌啦	tan pai la	1000
+浑身是梗	hun shen shi geng	1000
+梗图出处	geng tu chu chu	1000
+梗图合集	geng tu he ji	1000
+原梗出处	yuan geng chu chu	1000
+塞进表情包	sai jin biao qing bao	1000
+截图留念	jie tu liu nian	1000
+截图收藏	jie tu shou cang	1000
+做成表情包	zuo cheng biao qing bao	1000
+梗图分享	geng tu fen xiang	1000
+梗图制造	geng tu zhi zao	1000
+斗图必备	dou tu bi bei	1000
+到处玩梗	dao chu wan geng	1000
+冷门梗	leng men geng	1000
+热梗合集	re geng he ji	1000
+梗百科	geng bai ke	1000
+接不上梗	jie bu shang geng	1000
+梗太密	geng tai mi	1000
+强行玩梗	qiang xing wan geng	1000
+虚空对线	xu kong dui xian	1000
+对线现场	dui xian xian chang	1000
+对线成功	dui xian cheng gong	1000
+战斗爽	zhan dou shuang	1000
+抽象派	chou xiang pai	1000
+抽象天赋	chou xiang tian fu	1000
+抽象选手	chou xiang xuan shou	1000
+抽象之神	chou xiang zhi shen	1000
+抽象大师	chou xiang da shi	1000
+疯感	feng gan	1000
+逆天发言	ni tian fa yan	1000
+逆天改命	ni tian gai ming	1000
+逆天操作	ni tian cao zuo	1000
+离大谱	li da pu	1000
+太抽象了	tai chou xiang le	1000
+这个真抽象	zhe ge zhen chou xiang	1000
+整活天花板	zheng huo tian hua ban	1000
+整活主播	zheng huo zhu bo	1000
+整活大赏	zheng huo da shang	1000
+整活失败	zheng huo shi bai	1000
+纯属整活	chun shu zheng huo	1000
+整点花活	zheng dian hua huo	1000
+当场去世	dang chang qu shi	1000
+原地裂开	yuan di lie kai	1000
+无语凝噎	wu yu ning ye	1000
+人快没了	ren kuai mei le	1000
+笑到捶桌	xiao dao chui zhuo	1000
+笑到打鸣	xiao dao da ming	1000
+笑不活啦	xiao bu huo la	1000
+给我笑醒了	gei wo xiao xing le	1000
+绷不住啦	beng bu zhu la	1000
+彻底绷不住	che di beng bu zhu	1000
+脚趾抠地	jiao zhi kou di	1000
+脚趾扣地	jiao zhi kou di	1000
+尴尬到抠脚	gan ga dao kou jiao	1000
+踩中笑点	cai zhong xiao dian	1000
+长在笑点上	zhang zai xiao dian shang	1000
+精准踩点	jing zhun cai dian	1000
+笑点过密	xiao dian guo mi	1000
+眼里没活	yan li mei huo	1000
+好有画面感	hao you hua mian gan	1000
+这题超纲了	zhe ti chao gang le	1000
+画面有了	hua mian you le	1000
+截图自证	jie tu zi zheng	1000
+图文无关	tu wen wu guan	1000
+仅供娱乐	jin gong yu le	1000
+开心最重要	kai xin zui zhong yao	1000
+都不容易	dou bu rong yi	1000
+欢迎收看	huan ying shou kan	1000
+片尾彩蛋	pian wei cai dan	1000
+彩蛋解析	cai dan jie xi	1000
+彩蛋合集	cai dan he ji	1000
+正片开始	zheng pian kai shi	1000
+正片来啦	zheng pian lai la	1000
+看点十足	kan dian shi zu	1000
+看看实力	kan kan shi li	1000
+太有节目了	tai you jie mu le	1000
+好有节目效果	hao you jie mu xiao guo	1000
+都能上热搜	dou neng shang re sou	1000
+热搜体质	re sou ti zhi	1000
+热搜常客	re sou chang ke	1000
+感觉会火	gan jue hui huo	1000
+火速围观	huo su wei guan	1000
+吃瓜吃到撑	chi gua chi dao cheng	1000
+把瓜吃明白	ba gua chi ming bai	1000
+瓜田搬运	gua tian ban yun	1000
+瓜都吃不完	gua dou chi bu wan	1000
+带我吃瓜	dai wo chi gua	1000
+补瓜	bu gua	1000
+路过吃瓜	lu guo chi gua	1000
+放个板凳	fang ge ban deng	1000
+搬好板凳	ban hao ban deng	1000
+小板凳坐好	xiao ban deng zuo hao	1000
+留下脚印	liu xia jiao yin	1000
+后排围观	hou pai wei guan	1000
+收藏留名	shou cang liu ming	1000
+点个订阅	dian ge ding yue	1000
+点个关注	dian ge guan zhu	1000
+点个收藏	dian ge shou cang	1000
+直播回看	zhi bo hui kan	1000
+直播切片	zhi bo qie pian	1000
+高光切片	gao guang qie pian	1000
+直播复盘	zhi bo fu pan	1000
+正在直播中	zheng zai zhi bo zhong	1000
+预约直播	yu yue zhi bo	1000
+连麦直播	lian mai zhi bo	1000
+连麦互动	lian mai hu dong	1000
+连麦请求	lian mai qing qiu	1000
+关闭连麦	guan bi lian mai	1000
+匿名连麦	ni ming lian mai	1000
+发条动态	fa tiao dong tai	1000
+挂在主页	gua zai zhu ye	1000
+主页文案	zhu ye wen an	1000
+主页装修	zhu ye zhuang xiu	1000
+偷看主页	tou kan zhu ye	1000
+翻到主页	fan dao zhu ye	1000
+头像框到期	tou xiang kuang dao qi	1000
+情头一对	qing tou yi dui	1000
+换个头像	huan ge tou xiang	1000
+匿名头像	ni ming tou xiang	1000
+自定义头像	zi ding yi tou xiang	1000
+头像蒙版	tou xiang meng ban	1000
+动态封面	dong tai feng mian	1000
+壁纸自取	bi zhi zi qu	1000
+壁纸分享	bi zhi fen xiang	1000
+移步主页	yi bu zhu ye	1000
+评论区捞人	ping lun qu lao ren	1000
+评论抢沙发	ping lun qiang sha fa	1000
+评论里接力	ping lun li jie li	1000
+点赞狂魔	dian zan kuang mo	1000
+点赞列表	dian zan lie biao	1000
+点赞成功	dian zan cheng gong	1000
+取消收藏	qu xiao shou cang	1000
+收藏合集	shou cang he ji	1000
+自动播放下集	zi dong bo fang xia ji	1000
+取消置顶	qu xiao zhi ding	1000
+短剧上头	duan ju shang tou	1000
+短剧追更	duan ju zhui geng	1000
+带节奏了	dai jie zou le	1000
+引战发言	yin zhan fa yan	1000
+理性吃瓜	li xing chi gua	1000
+谨慎站队	jin shen zhan dui	1000
+在线辟谣	zai xian pi yao	1000
+恶评如潮	e ping ru chao	1000
+地图炮来了	di tu pao lai le	1000
+叠个甲	die ge jia	1000
+免责声明先放	mian ze sheng ming xian fang	1000
+心态爆炸	xin tai bao zha	1000
+互喷现场	hu pen xian chang	1000
+流量陷阱	liu liang xian jing	1000
+内容农场	nei rong nong chang	1000
+批量洗稿	pi liang xi gao	1000
+矩阵营销	ju zhen ying xiao	1000
+流量分发	liu liang fen fa	1000
+流量运营	liu liang yun ying	1000
+自来水推荐	zi lai shui tui jian	1000
+路人好感	lu ren hao gan	1000
+野生粉丝	ye sheng fen si	1000
+粉丝画像	fen si hua xiang	1000
+粉丝经济	fen si jing ji	1000
+核心粉丝	he xin fen si	1000
+双向取关	shuang xiang qu guan	1000
+互关一下	hu guan yi xia	1000
+已经回关	yi jing hui guan	1000
+借楼打听	jie lou da ting	1000
+借楼问问	jie lou wen wen	1000
+插眼等答案	cha yan deng da an	1000
+蹲个后续	dun ge hou xu	1000
+蹲后续	dun hou xu	1000
+考古现场	kao gu xian chang	1000
+古早网文	gu zao wang wen	1000
+古早视频	gu zao shi pin	1000
+冷门佳作	leng men jia zuo	1000
+埋藏好久	mai cang hao jiu	1000
+失传梗图	shi chuan geng tu	1000
+出处考据	chu chu kao ju	1000
+课代表来啦	ke dai biao lai la	1000
+小本本记下	xiao ben ben ji xia	1000
+先码后看	xian ma hou kan	1000
+码住了	ma zhu le	1000
+推荐同款	tui jian tong kuan	1000
+同款来啦	tong kuan lai la	1000
+平替推荐	ping ti tui jian	1000
+平替好物	ping ti hao wu	1000
+平替版本	ping ti ban ben	1000
+避雷清单	bi lei qing dan	1000
+快速拔草	kuai su ba cao	1000
+彻底拔草	che di ba cao	1000
+无广测评	wu guang ce ping	1000
+实测分享	shi ce fen xiang	1000
+亲测有效	qin ce you xiao	1000
+真诚分享	zhen cheng fen xiang	1000
+同步更新	tong bu geng xin	1000
+更新提醒	geng xin ti xing	1000
+催更啦	cui geng la	1000
+今晚加更	jin wan jia geng	1000
+在线催更	zai xian cui geng	1000
+断更通知	duan geng tong zhi	1000
+久违更新	jiu wei geng xin	1000
+镇站之宝	zhen zhan zhi bao	1000
+全网首发	quan wang shou fa	1000
+超长合集	chao chang he ji	1000
+资源失效	zi yuan shi xiao	1000
+补档合集	bu dang he ji	1000
+视频搬运	shi pin ban yun	1000
+自动续播	zi dong xu bo	1000
+连播合集	lian bo he ji	1000
+追更提醒	zhui geng ti xing	1000
+视频封面	shi pin feng mian	1000
+高清封面	gao qing feng mian	1000
+分辨率拉满	fen bian lv la man	1000
+超清画质	chao qing hua zhi	1000
+自动调画质	zi dong diao hua zhi	1000
+手动选画质	shou dong xuan hua zhi	1000
+竖屏播放	shu ping bo fang	1000
+横屏全屏	heng ping quan ping	1000
+横屏画幅	heng ping hua fu	1000
+画面裁切	hua mian cai qie	1000
+首屏展示	shou ping zhan shi	1000
+取消全屏	qu xiao quan ping	1000
+清晰度切换	qing xi du qie huan	1000
+倍速看完	bei su kan wan	1000
+开启弹幕	kai qi dan mu	1000
+关闭弹幕	guan bi dan mu	1000
+弹幕设置	dan mu she zhi	1000
+名场面弹幕	ming chang mian dan mu	1000
+弹幕护体	dan mu hu ti	1000
+弹幕飘过	dan mu piao guo	1000
+弹幕刷屏	dan mu shua ping	1000
+弹幕刷疯了	dan mu shua feng le	1000
+弹幕太好笑	dan mu tai hao xiao	1000
+同时在线	tong shi zai xian	1000
+十万在线	shi wan zai xian	1000
+禁言套餐	jin yan tao can	1000
+解除禁言	jie chu jin yan	1000
+禁言名单	jin yan ming dan	1000
+小黑屋见	xiao hei wu jian	1000
+把我拉黑了	ba wo la hei le	1000
+已被拉黑	yi bei la hei	1000
+拉黑提示	la hei ti shi	1000
+清理关注	qing li guan zhu	1000
+清理粉丝	qing li fen si	1000
+退出粉丝群	tui chu fen si qun	1000
+粉丝牌子	fen si pai zi	1000
+剪辑踩点	jian ji cai dian	1000
+节奏踩点	jie zou cai dian	1000
+一键卡点	yi jian ka dian	1000
+跟着节奏剪	gen zhe jie zou jian	1000
+双机位拍摄	shuang ji wei pai she	1000
+画中画布局	hua zhong hua bu ju	1000
+音画不同步	yin hua bu tong bu	1000
+音量标准化	yin liang biao zhun hua	1000
+自动加字幕	zi dong jia zi mu	1000
+智能字幕	zhi neng zi mu	1000
+硬字幕	ying zi mu	1000
+软字幕	ruan zi mu	1000
+逐帧对齐	zhu zhen dui qi	1000
+高清原片	gao qing yuan pian	1000
+原片分享	yuan pian fen xiang	1000
+直出原图	zhi chu yuan tu	1000
+纯色背景	chun se bei jing	1000
+自制封面	zi zhi feng mian	1000
+多图预警	duo tu yu jing	1000
+九宫格拼图	jiu gong ge pin tu	1000
+曝光拉满	bao guang la man	1000
+降噪处理	jiang zao chu li	1000
+色彩校正	se cai jiao zheng	1000
+肤色校正	fu se jiao zheng	1000
+虚化背景	xu hua bei jing	1000
+背景抠图	bei jing kou tu	1000
+一键抠图	yi jian kou tu	1000
+智能抠图	zhi neng kou tu	1000
+去除水印	qu chu shui yin	1000
+水印挡脸	shui yin dang lian	1000
+一键去重	yi jian qu zhong	1000
+照片压缩	zhao pian ya suo	1000
+图片比例	tu pian bi li	1000
+图片放大	tu pian fang da	1000
+批量重命名	pi liang chong ming ming	1000
+统一画幅	tong yi hua fu	1000
+封面比例	feng mian bi li	1000
+字幕时间轴	zi mu shi jian zhou	1000
+存到网盘	cun dao wang pan	1000
+转存成功	zhuan cun cheng gong	1000
+网盘链接	wang pan lian jie	1000
+网盘限速	wang pan xian su	1000
+资源补发	zi yuan bu fa	1000
+在线转码	zai xian zhuan ma	1000
+转码好了	zhuan ma hao le	1000
+文件分享码	wen jian fen xiang ma	1000
+提取码失效	ti qu ma shi xiao	1000
+下载过期	xia zai guo qi	1000
+自动备份照片	zi dong bei fen zhao pian	1000
+导出原文件	dao chu yuan wen jian	1000
+保存失败	bao cun shi bai	1000
+压缩后上传	ya suo hou shang chuan	1000
+文件过大	wen jian guo da	1000
+空间不足	kong jian bu zu	1000
+库存告急	ku cun gao ji	1000
+恢复预售	hui fu yu shou	1000
+分批发货	fen pi fa huo	1000
+同款比价	tong kuan bi jia	1000
+情绪按摩	qing xu an mo	1000
+灵魂共振	ling hun gong zhen	1000
+不愧是我	bu kui shi wo	1000
+就是这个味儿	jiu shi zhe ge wei er	1000
+这味太冲	zhe wei tai chong	1000
+味儿太正	wei er tai zheng	1000
+屏幕前的我	ping mu qian de wo	1000
+就吃这一套	jiu chi zhe yi tao	1000
+看完沉默了	kan wan chen mo le	1000
+看完破防了	kan wan po fang le	1000
+全网同款	quan wang tong kuan	1000
+意满离	yi man li	1000
+完结撒花	wan jie sa hua	1000
+正式完结	zheng shi wan jie	1000
+番外上线	fan wai shang xian	1000
+刀片警告	dao pian jing gao	1000
+替身文学	ti shen wen xue	1000
+救赎文学	jiu shu wen xue	1000
+群像文	qun xiang wen	1000
+群像感	qun xiang gan	1000
+群像剧	qun xiang ju	1000
+反套路打脸	fan tao lu da lian	1000
+追妻火葬场	zhui qi huo zang chang	1000
+强制爱文	qiang zhi ai wen	1000
+双向救赎	shuang xiang jiu shu	1000
+先虐后甜	xian nve hou tian	1000
+偏爱与例外	pian ai yu li wai	1000
+纯情男主	chun qing nan zhu	1000
+群像刻画	qun xiang ke hua	1000
+女主滤镜	nv zhu lv jing	1000
+主角成长线	zhu jue cheng zhang xian	1000
+感情进展快	gan qing jin zhan kuai	1000
+副本剧情	fu ben ju qing	1000
+主角配角	zhu jue pei jue	1000
+大男主戏	da nan zhu xi	1000
+冷圈自嗨	leng quan zi hai	1000
+冷圈太太	leng quan tai tai	1000
+冷门圈子	leng men quan zi	1000
+圈地自萌	quan di zi meng	1000
+入圈指南	ru quan zhi nan	1000
+自割腿肉	zi ge tui rou	1000
+圈内黑话	quan nei hei hua	1000
+粮仓满满	liang cang man man	1000
+在线产粮	zai xian chan liang	1000
+为爱发电了	wei ai fa dian le	1000
+同人二创	tong ren er chuang	1000
+混剪拉郎	hun jian la lang	1000
+拉郎配对	la lang pei dui	1000
+精准安利	jing zhun an li	1000
+原作设定	yuan zuo she ding	1000
+设定补完	she ding bu wan	1000
+原设复刻	yuan she fu ke	1000
+立绘预览	li hui yu lan	1000
+官方谷子	guan fang gu zi	1000
+逛谷店	guang gu dian	1000
+吃谷人	chi gu ren	1000
+买谷子	mai gu zi	1000
+谷子店	gu zi dian	1000
+谷子预售	gu zi yu shou	1000
+谷子到货	gu zi dao huo	1000
+开箱晒谷	kai xiang shai gu	1000
+痛包展示	tong bao zhan shi	1000
+联网搜索	lian wang sou suo	1000
+深度思考	shen du si kao	1000
+深度检索	shen du jian suo	1000
+自然语言指令	zi ran yu yan zhi ling	1000
+生成式搜索	sheng cheng shi sou suo	1000
+提示词模板	ti shi ci mu ban	1000
+懒人提示词	lan ren ti shi ci	1000
+一键生成文案	yi jian sheng cheng wen an	1000
+人设提示词	ren she ti shi ci	1000
+模型上下文	mo xing shang xia wen	1000
+上下文窗口	shang xia wen chuang kou	1000
+多轮对话记录	duo lun dui hua ji lu	1000
+模型幻觉率	mo xing huan jue lv	1000
+幻觉检测	huan jue jian ce	1000
+生图模型	sheng tu mo xing	1000
+文生视频	wen sheng shi pin	1000
+图生视频	tu sheng shi pin	1000
+文生音频	wen sheng yin pin	1000
+图像提示词	tu xiang ti shi ci	1000
+语音克隆	yu yin ke long	1000
+语音合成模型	yu yin he cheng mo xing	1000
+提示词注入	ti shi ci zhu ru	1000
+多模态模型	duo mo tai mo xing	1000
+推理模型	tui li mo xing	1000
+聊天机器人	liao tian ji qi ren	1000
+个人知识库	ge ren zhi shi ku	1000
+文档问答	wen dang wen da	1000
+联网回答	lian wang hui da	1000
+爆改视频	bao gai shi pin	1000
+端侧模型	duan ce mo xing	1000
+本地大模型	ben di da mo xing	1000
+本地推理	ben di tui li	1000
+智能体工作流	zhi neng ti gong zuo liu	1000
+智能体编排	zhi neng ti bian pai	1000
+# 新增 · 游戏
+阵容刚需	zhen rong gang xu	1000
+配队思路	pei dui si lu	1000
+配队公式	pei dui gong shi	1000
+配队作业	pei dui zuo ye	1000
+阵容轮换	zhen rong lun huan	1000
+一个队伍位	yi ge dui wu wei	1000
+副战场	fu zhan chang	1000
+主力队伍	zhu li dui wu	1000
+二队练度	er dui lian du	1000
+跨属性配队	kua shu xing pei dui	1000
+同属性加成	tong shu xing jia cheng	1000
+元素伤害加成	yuan su shang hai jia cheng	1000
+元素附着	yuan su fu zhuo	1000
+内置冷却	nei zhi leng que	1000
+后台挂元素	hou tai gua yuan su	1000
+后台输出	hou tai shu chu	1000
+前台输出	qian tai shu chu	1000
+站场输出	zhan chang shu chu	1000
+双人联机	shuang ren lian ji	1000
+匹配联机	pi pei lian ji	1000
+大地图锚点	da di tu mao dian	1000
+自动寻路失败	zi dong xun lu shi bai	1000
+自动标记	zi dong biao ji	1000
+自动采集	zi dong cai ji	1000
+野外探索	ye wai tan suo	1000
+藏宝点坐标	cang bao dian zuo biao	1000
+地图传送点	di tu chuan song dian	1000
+区域委托	qu yu wei tuo	1000
+每日委托	mei ri wei tuo	1000
+周常任务	zhou chang ren wu	1000
+体力溢出	ti li yi chu	1000
+刷体力本	shua ti li ben	1000
+材料缺口	cai liao que kou	1000
+周本材料	zhou ben cai liao	1000
+平民开荒	ping min kai huang	1000
+新手开荒	xin shou kai huang	1000
+开荒队伍	kai huang dui wu	1000
+开荒流程	kai huang liu cheng	1000
+开荒首选	kai huang shou xuan	1000
+开荒进度	kai huang jin du	1000
+有手就能打	you shou jiu neng da	1000
+懒人打法	lan ren da fa	1000
+无伤打法	wu shang da fa	1000
+无伤挑战	wu shang tiao zhan	1000
+极限无伤	ji xian wu shang	1000
+限时击杀	xian shi ji sha	1000
+跳过剧情	tiao guo ju qing	1000
+关卡跳过	guan qia tiao guo	1000
+花式连招	hua shi lian zhao	1000
+连招取消	lian zhao qu xiao	1000
+连招衔接	lian zhao xian jie	1000
+停手等机制	ting shou deng ji zhi	1000
+稳定容错	wen ding rong cuo	1000
+临界血线	lin jie xue xian	1000
+打满伤害	da man shang hai	1000
+伤害溢出	shang hai yi chu	1000
+伤害刮痧	shang hai gua sha	1000
+独立乘区	du li cheng qu	1000
+增伤乘区	zeng shang cheng qu	1000
+伤害稀释	shang hai xi shi	1000
+面板伤害	mian ban shang hai	1000
+面板数值	mian ban shu zhi	1000
+附魔词条	fu mo ci tiao	1000
+附魔等级	fu mo deng ji	1000
+随机词条	sui ji ci tiao	1000
+固定词条	gu ding ci tiao	1000
+词条替换	ci tiao ti huan	1000
+词条锁定	ci tiao suo ding	1000
+词条升级	ci tiao sheng ji	1000
+小词条	xiao ci tiao	1000
+主词条	zhu ci tiao	1000
+副词条	fu ci tiao	1000
+有效词条	you xiao ci tiao	1000
+无效词条	wu xiao ci tiao	1000
+完美词条	wan mei ci tiao	1000
+暴击头	bao ji tou	1000
+暴伤头	bao shang tou	1000
+双暴头	shuang bao tou	1000
+双暴词条	shuang bao ci tiao	1000
+双暴面板	shuang bao mian ban	1000
+满暴击	man bao ji	1000
+暴击拐	bao ji guai	1000
+爆伤拐	bao shang guai	1000
+掉落率提升	diao luo lv ti sheng	1000
+橙装掉落	cheng zhuang diao luo	1000
+十连必出	shi lian bi chu	1000
+攒够一井	zan gou yi jing	1000
+一井资源	yi jing zi yuan	1000
+连抽保底	lian chou bao di	1000
+小保底歪了	xiao bao di wai le	1000
+大保底出了	da bao di chu le	1000
+歪得离谱	wai de li pu	1000
+垫了几抽	dian le ji chou	1000
+抽卡规划	chou ka gui hua	1000
+抽取规划	chou qu gui hua	1000
+十连出了	shi lian chu le	1000
+垫抽次数	dian chou ci shu	1000
+战令等级	zhan ling deng ji	1000
+战令任务	zhan ling ren wu	1000
+战令皮肤	zhan ling pi fu	1000
+战令积分	zhan ling ji fen	1000
+首充翻倍	shou chong fan bei	1000
+首充重置	shou chong chong zhi	1000
+每日补给	mei ri bu ji	1000
+每月签到	mei yue qian dao	1000
+版本卡池	ban ben ka chi	1000
+武器卡池	wu qi ka chi	1000
+卡池轮换	ka chi lun huan	1000
+卡池保底	ka chi bao di	1000
+卡池共享	ka chi gong xiang	1000
+兑换商店	dui huan shang dian	1000
+商店刷新	shang dian shua xin	1000
+限时商店	xian shi shang dian	1000
+积分兑换	ji fen dui huan	1000
+周常商店	zhou chang shang dian	1000
+活动复刻	huo dong fu ke	1000
+复刻卡池	fu ke ka chi	1000
+复刻时间	fu ke shi jian	1000
+复刻活动	fu ke huo dong	1000
+常驻活动	chang zhu huo dong	1000
+上线领	shang xian ling	1000
+累计登录	lei ji deng lu	1000
+回归奖励	hui gui jiang li	1000
+回归玩家	hui gui wan jia	1000
+好友回归	hao you hui gui	1000
+新区开服	xin qu kai fu	1000
+区服列表	qu fu lie biao	1000
+跨服匹配	kua fu pi pei	1000
+合区公告	he qu gong gao	1000
+海外区服	hai wai qu fu	1000
+国服上线	guo fu shang xian	1000
+国际服上线	guo ji fu shang xian	1000
+服务器波动	fu wu qi bo dong	1000
+掉线重连	diao xian zhong lian	1000
+快速重连	kuai su zhong lian	1000
+断线保护	duan xian bao hu	1000
+掉线补偿	diao xian bu chang	1000
+跨区开黑	kua qu kai hei	1000
+对局异常	dui ju yi chang	1000
+对局作废	dui ju zuo fei	1000
+等待重连	deng dai zhong lian	1000
+角色转服	jue se zhuan fu	1000
+跨端存档	kua duan cun dang	1000
+云端存档	yun duan cun dang	1000
+自动存档点	zi dong cun dang dian	1000
+手动存档	shou dong cun dang	1000
+继续存档	ji xu cun dang	1000
+读取旧档	du qu jiu dang	1000
+存档槽位	cun dang cao wei	1000
+本地存档	ben di cun dang	1000
+存档覆盖	cun dang fu gai	1000
+记得存档	ji de cun dang	1000
+读档重来	du dang zhong lai	1000
+回档重打	hui dang zhong da	1000
+回档补偿	hui dang bu chang	1000
+关卡重置	guan qia chong zhi	1000
+再开一周目	zai kai yi zhou mu	1000
+继承存档	ji cheng cun dang	1000
+多周目	duo zhou mu	1000
+通关评价	tong guan ping jia	1000
+全收集道具	quan shou ji dao ju	1000
+全收集路线	quan shou ji lu xian	1000
+漏拿道具	lou na dao ju	1000
+图鉴收满	tu jian shou man	1000
+图鉴补全	tu jian bu quan	1000
+成就全开	cheng jiu quan kai	1000
+成就解锁	cheng jiu jie suo	1000
+成就达成	cheng jiu da cheng	1000
+全成就路线	quan cheng jiu lu xian	1000
+白金攻略	bai jin gong lve	1000
+隐藏门	yin cang men	1000
+无伤过关	wu shang guo guan	1000
+满星通关	man xing tong guan	1000
+隐藏房间	yin cang fang jian	1000
+速通路线	su tong lu xian	1000
+速通纪录	su tong ji lu	1000
+跳关技巧	tiao guan ji qiao	1000
+邪道速通	xie dao su tong	1000
+邪道路线	xie dao lu xian	1000
+地图边界	di tu bian jie	1000
+空气墙外	kong qi qiang wai	1000
+卡墙里	ka qiang li	1000
+卡进地图	ka jin di tu	1000
+掉进虚空	diao jin xu kong	1000
+卡出地图	ka chu di tu	1000
+脱离卡死	tuo li ka si	1000
+起手快慢	qi shou kuai man	1000
+取消后摇	qu xiao hou yao	1000
+攻击前摇	gong ji qian yao	1000
+普攻后摇	pu gong hou yao	1000
+普攻循环	pu gong xun huan	1000
+普攻段数	pu gong duan shu	1000
+技能出手	ji neng chu shou	1000
+帧数窗口	zhen shu chuang kou	1000
+弹反窗口	tan fan chuang kou	1000
+延时弹反	yan shi tan fan	1000
+弹反判定	tan fan pan ding	1000
+完美弹反	wan mei tan fan	1000
+完美闪避	wan mei shan bi	1000
+取消蓄力	qu xiao xu li	1000
+空中连击	kong zhong lian ji	1000
+蓄力重击	xu li zhong ji	1000
+下落攻击	xia luo gong ji	1000
+衔接追击	xian jie zhui ji	1000
+无限连击	wu xian lian ji	1000
+极限闪避	ji xian shan bi	1000
+翻滚无敌	fan gun wu di	1000
+受击硬直	shou ji ying zhi	1000
+受身时机	shou shen shi ji	1000
+空中受身	kong zhong shou shen	1000
+攻击判定	gong ji pan ding	1000
+判定范围	pan ding fan wei	1000
+碰撞箱	peng zhuang xiang	1000
+碰撞体	peng zhuang ti	1000
+受击箱	shou ji xiang	1000
+命中判定	ming zhong pan ding	1000
+反击判定	fan ji pan ding	1000
+无敌结束	wu di jie shu	1000
+无敌状态	wu di zhuang tai	1000
+翻滚体力	fan gun ti li	1000
+背刺处决	bei ci chu jue	1000
+盾反处决	dun fan chu jue	1000
+破防处决	po fang chu jue	1000
+强制击倒	qiang zhi ji dao	1000
+虚弱倒地	xu ruo dao di	1000
+削韧值	xue ren zhi	1000
+处决窗口	chu jue chuang kou	1000
+霸体抗打断	ba ti kang da duan	1000
+硬直打断	ying zhi da duan	1000
+韧性削减	ren xing xue jian	1000
+受击无敌	shou ji wu di	1000
+破韧打断	po ren da duan	1000
+控线打法	kong xian da fa	1000
+囤线进塔	dun xian jin ta	1000
+卡线	ka xian	1000
+补尾刀	bu wei dao	1000
+控河蟹	kong he xie	1000
+蹲河道	dun he dao	1000
+草丛视野	cao cong shi ye	1000
+真眼假眼	zhen yan jia yan	1000
+开视野	kai shi ye	1000
+反野成功	fan ye cheng gong	1000
+换资源	huan zi yuan	1000
+放线支援	fang xian zhi yuan	1000
+偷家失败	tou jia shi bai	1000
+提前卡位	ti qian ka wei	1000
+先手开团	xian shou kai tuan	1000
+后手开团	hou shou kai tuan	1000
+强开阵容	qiang kai zhen rong	1000
+拉扯团战	la che tuan zhan	1000
+侧面开团	ce mian kai tuan	1000
+绕后开团	rao hou kai tuan	1000
+切断退路	qie duan tui lu	1000
+塔下反杀	ta xia fan sha	1000
+传送绕后	chuan song rao hou	1000
+开团时机	kai tuan shi ji	1000
+支援速度	zhi yuan su du	1000
+跟团输出	gen tuan shu chu	1000
+队友跟不上	dui you gen bu shang	1000
+队友被秒	dui you bei miao	1000
+补位选手	bu wei xuan shou	1000
+主玩位置	zhu wan wei zhi	1000
+副玩位置	fu wan wei zhi	1000
+预选分路	yu xuan fen lu	1000
+对线压制	dui xian ya zhi	1000
+抢线权	qiang xian quan	1000
+线上反打	xian shang fan da	1000
+逆风翻盘了	ni feng fan pan le	1000
+顺风浪了	shun feng lang le	1000
+绝境翻盘	jue jing fan pan	1000
+最后一波团	zui hou yi bo tuan	1000
+五杀收尾	wu sha shou wei	1000
+无人守塔	wu ren shou ta	1000
+带线牵制	dai xian qian zhi	1000
+兵线带过去	bing xian dai guo qu	1000
+打完这波团	da wan zhe bo tuan	1000
+蹭个助攻	ceng ge zhu gong	1000
+让个击杀	rang ge ji sha	1000
+送温暖局	song wen nuan ju	1000
+福利局	fu li ju	1000
+渡劫局	du jie ju	1000
+保段赛	bao duan sai	1000
+连败保护	lian bai bao hu	1000
+段位继承	duan wei ji cheng	1000
+赛季继承	sai ji ji cheng	1000
+赛季初冲分	sai ji chu chong fen	1000
+赛季末冲分	sai ji mo chong fen	1000
+赛季结算奖励	sai ji jie suan jiang li	1000
+巅峰积分	dian feng ji fen	1000
+排位分差	pai wei fen cha	1000
+匹配均分	pi pei jun fen	1000
+陪练车队	pei lian che dui	1000
+五排车队	wu pai che dui	1000
+三排上分	san pai shang fen	1000
+双排冲分	shuang pai chong fen	1000
+缺个上单	que ge shang dan	1000
+缺个打野	que ge da ye	1000
+缺个辅助	que ge fu zhu	1000
+辅助跟我	fu zhu gen wo	1000
+中路集合	zhong lu ji he	1000
+野区集合	ye qu ji he	1000
+高地集合	gao di ji he	1000
+集合反野	ji he fan ye	1000
+复活倒计时	fu huo dao ji shi	1000
+技能真空期	ji neng zhen kong qi	1000
+技能冷却差	ji neng leng que cha	1000
+交完保命技	jiao wan bao ming ji	1000
+没交闪现	mei jiao shan xian	1000
+打野没惩戒	da ye mei cheng jie	1000
+惩戒抢龙	cheng jie qiang long	1000
+换龙换塔	huan long huan ta	1000
+高地翻盘	gao di fan pan	1000
+掉两路高地	diao liang lu gao di	1000
+一波推平	yi bo tui ping	1000
+推上高地	tui shang gao di	1000
+点基地	dian ji di	1000
+速推阵容	su tui zhen rong	1000
+速推打法	su tui da fa	1000
+反向闪现	fan xiang shan xian	1000
+预判闪现	yu pan shan xian	1000
+闪现撞墙	shan xian zhuang qiang	1000
+蹲人失败	dun ren shi bai	1000
+钓鱼战术	diao yu zhan shu	1000
+塔下补刀	ta xia bu dao	1000
+无兵线偷塔	wu bing xian tou ta	1000
+兵线压力	bing xian ya li	1000
+中期发力	zhong qi fa li	1000
+后期强势	hou qi qiang shi	1000
+三路线权	san lu xian quan	1000
+一级团灭	yi ji tuan mie	1000
+开局崩盘	kai ju beng pan	1000
+无视野盲射	wu shi ye mang she	1000
+盲狙一枪	mang ju yi qiang	1000
+拉枪定位	la qiang ding wei	1000
+快速拉枪	kuai su la qiang	1000
+急停开枪	ji ting kai qiang	1000
+急停点射	ji ting dian she	1000
+压枪练习	ya qiang lian xi	1000
+练习靶场	lian xi ba chang	1000
+压枪手感	ya qiang shou gan	1000
+跳枪对枪	tiao qiang dui qiang	1000
+对枪赢了	dui qiang ying le	1000
+对枪失误	dui qiang shi wu	1000
+腰射准星	yao she zhun xing	1000
+准星抖动	zhun xing dou dong	1000
+提前预瞄	ti qian yu miao	1000
+预瞄角度	yu miao jiao du	1000
+爆头线	bao tou xian	1000
+爆头击杀	bao tou ji sha	1000
+对枪位	dui qiang wei	1000
+反架枪	fan jia qiang	1000
+快速架点	kuai su jia dian	1000
+枪线交叉	qiang xian jiao cha	1000
+交叉火力点	jiao cha huo li dian	1000
+回防路线	hui fang lu xian	1000
+提前回防	ti qian hui fang	1000
+二次回防	er ci hui fang	1000
+假回防	jia hui fang	1000
+挂机惩罚	gua ji cheng fa	1000
+暂停时间	zan ting shi jian	1000
+申请暂停	shen qing zan ting	1000
+重开投票	chong kai tou piao	1000
+投降票	tou xiang piao	1000
+经济补偿	jing ji bu chang	1000
+强起回合	qiang qi hui he	1000
+纯省钱局	chun sheng qian ju	1000
+经济回合	jing ji hui he	1000
+奖励回合	jiang li hui he	1000
+强起翻盘	qiang qi fan pan	1000
+猛冲包点	meng chong bao dian	1000
+拆包时间	chai bao shi jian	1000
+偷拆成功	tou chai cheng gong	1000
+假拆骗枪	jia chai pian qiang	1000
+反清闪光	fan qing shan guang	1000
+进点烟雾	jin dian yan wu	1000
+烟雾弹穿射	yan wu dan chuan she	1000
+穿烟爆头	chuan yan bao tou	1000
+听声辨位	ting sheng bian wei	1000
+枪声定位	qiang sheng ding wei	1000
+没有脚步	mei you jiao bu	1000
+残局开打	can ju kai da	1000
+残局教学	can ju jiao xue	1000
+残局反杀	can ju fan sha	1000
+残局处理	can ju chu li	1000
+一打多	yi da duo	1000
+残血逃生	can xue tao sheng	1000
+对面满甲	dui mian man jia	1000
+三级头	san ji tou	1000
+三级甲	san ji jia	1000
+护甲耐久	hu jia nai jiu	1000
+头甲全碎	tou jia quan sui	1000
+只剩一丝血	zhi sheng yi si xue	1000
+补满护甲	bu man hu jia	1000
+快速打药	kuai su da yao	1000
+急救包满了	ji jiu bao man le	1000
+医疗物资	yi liao wu zi	1000
+毒圈边缘	du quan bian yuan	1000
+跑毒路线	pao du lu xian	1000
+抗毒打药	kang du da yao	1000
+缩圈时间	suo quan shi jian	1000
+缩圈刷新	suo quan shua xin	1000
+空投争夺	kong tou zheng duo	1000
+决赛圈刷哪里	jue sai quan shua na li	1000
+安全区中心	an quan qu zhong xin	1000
+无伤吃鸡	wu shang chi ji	1000
+出生岛集结	chu sheng dao ji jie	1000
+搜完整栋楼	sou wan zheng dong lou	1000
+搜刮物资	sou gua wu zi	1000
+物资分配	wu zi fen pei	1000
+捡装备去	jian zhuang bei qu	1000
+闪击落点	shan ji luo dian	1000
+抱团推进	bao tuan tui jin	1000
+野外载具	ye wai zai ju	1000
+载具损坏	zai ju sun huai	1000
+跳车倒地	tiao che dao di	1000
+扶队友	fu dui you	1000
+救队友	jiu dui you	1000
+堵桥战术	du qiao zhan shu	1000
+偷袭得手	tou xi de shou	1000
+封烟救人	feng yan jiu ren	1000
+烟雾弹没了	yan wu dan mei le	1000
+丢个烟雾	diu ge yan wu	1000
+开镜灵敏度	kai jing ling min du	1000
+腰射灵敏度	yao she ling min du	1000
+垂直灵敏度	chui zhi ling min du	1000
+开枪抖动	kai qiang dou dong	1000
+瞄具倍率	miao ju bei lv	1000
+倍率镜	bei lv jing	1000
+开镜延迟	kai jing yan chi	1000
+伏地吃鸡	fu di chi ji	1000
+伏地藏车	fu di cang che	1000
+加装消音器	jia zhuang xiao yin qi	1000
+弹鼓容量	dan gu rong liang	1000
+散布控制	san bu kong zhi	1000
+子弹散布	zi dan san bu	1000
+子弹下坠	zi dan xia zhui	1000
+导弹锁定	dao dan suo ding	1000
+雷达锁定	lei da suo ding	1000
+随机关卡	sui ji guan qia	1000
+随机事件池	sui ji shi jian chi	1000
+随机刷怪	sui ji shua guai	1000
+刷怪笼	shua guai long	1000
+刷怪上限	shua guai shang xian	1000
+随机道具	sui ji dao ju	1000
+随机掉宝	sui ji diao bao	1000
+无限重开	wu xian chong kai	1000
+快速开局	kuai su kai ju	1000
+重开刷词条	chong kai shua ci tiao	1000
+刷开局种子	shua kai ju zhong zi	1000
+刷初始号	shua chu shi hao	1000
+完美开局	wan mei kai ju	1000
+开局资源	kai ju zi yuan	1000
+新手保护期	xin shou bao hu qi	1000
+开启练习模式	kai qi lian xi mo shi	1000
+卡牌构筑	ka pai gou zhu	1000
+牌库构筑	pai ku gou zhu	1000
+牌库污染	pai ku wu ran	1000
+弃牌堆	qi pai dui	1000
+洗回牌库	xi hui pai ku	1000
+抽牌顺序	chou pai shun xu	1000
+抽牌上限	chou pai shang xian	1000
+过牌组件	guo pai zu jian	1000
+过牌能力	guo pai neng li	1000
+过牌引擎	guo pai yin qing	1000
+卡手了	ka shou le	1000
+牌型成型	pai xing cheng xing	1000
+成型阵容	cheng xing zhen rong	1000
+核心组件	he xin zu jian	1000
+追三星	zhui san xing	1000
+赌三星	du san xing	1000
+慢慢追星	man man zhui xing	1000
+快速升本	kuai su sheng ben	1000
+连胜利息	lian sheng li xi	1000
+利息上限	li xi shang xian	1000
+卡住利息	ka zhu li xi	1000
+控血吃连败	kong xue chi lian bai	1000
+速升人口	su sheng ren kou	1000
+前期打工	qian qi da gong	1000
+打工阵容	da gong zhen rong	1000
+换阵成型	huan zhen cheng xing	1000
+正反手切换	zheng fan shou qie huan	1000
+双人合体	shuang ren he ti	1000
+皮肤碎片	pi fu sui pian	1000
+绝版外观	jue ban wai guan	1000
+外观预览	wai guan yu lan	1000
+角色换装	jue se huan zhuang	1000
+幻化外观	huan hua wai guan	1000
+外观染色	wai guan ran se	1000
+时装染色	shi zhuang ran se	1000
+武器幻化	wu qi huan hua	1000
+解锁动作	jie suo dong zuo	1000
+待机动作	dai ji dong zuo	1000
+专属动作	zhuan shu dong zuo	1000
+角色演示	jue se yan shi	1000
+实机演示	shi ji yan shi	1000
+云游戏排队	yun you xi pai dui	1000
+下载分包	xia zai fen bao	1000
+资源校验	zi yuan jiao yan	1000
+游戏预载	you xi yu zai	1000
+全量更新	quan liang geng xin	1000
+增量更新	zeng liang geng xin	1000
+帧率上限	zhen lv shang xian	1000
+帧数锁定	zhen shu suo ding	1000
+低帧率运行	di zhen lv yun xing	1000
+性能预设	xing neng yu she	1000
+图形预设	tu xing yu she	1000
+特效品质	te xiao pin zhi	1000
+同屏人数	tong ping ren shu	1000
+动态分辨率	dong tai fen bian lv	1000
+超分辨率模式	chao fen bian lv mo shi	1000
+渲染比例	xuan ran bi li	1000
+视野距离	shi ye ju li	1000
+垂直同步	chui zhi tong bu	1000
+取消锁帧	qu xiao suo zhen	1000
+反向视角	fan xiang shi jiao	1000
+右摇杆	you yao gan	1000
+灵敏度曲线	ling min du qu xian	1000
+死区设置	si qu she zhi	1000
+加速曲线	jia su qu xian	1000
+按住瞄准	an zhu miao zhun	1000
+切换瞄准	qie huan miao zhun	1000
+震动反馈	zhen dong fan kui	1000
+单手操作	dan shou cao zuo	1000
+手柄连发	shou bing lian fa	1000
+连发宏	lian fa hong	1000
+重映射按键	chong ying she an jian	1000
+切换键位	qie huan jian wei	1000
+快捷键冲突	kuai jie jian chong tu	1000
+支持键鼠	zhi chi jian shu	1000
+预设键位	yu she jian wei	1000
+自定义键位	zi ding yi jian wei	1000
+键位布局	jian wei bu ju	1000
+无障碍模式	wu zhang ai mo shi	1000
+打本时间	da ben shi jian	1000
+下本组队	xia ben zu dui	1000
+团本开荒	tuan ben kai huang	1000
+团本车队	tuan ben che dui	1000
+团本首通	tuan ben shou tong	1000
+公会团本	gong hui tuan ben	1000
+组队副本	zu dui fu ben	1000
+随机团本	sui ji tuan ben	1000
+英雄副本	ying xiong fu ben	1000
+精英副本	jing ying fu ben	1000
+地城副本	di cheng fu ben	1000
+挂机刷本	gua ji shua ben	1000
+刷本掉线	shua ben diao xian	1000
+金团团长	jin tuan tuan zhang	1000
+金团分红	jin tuan fen hong	1000
+拍装备	pai zhuang bei	1000
+装备分配	zhuang bei fen pei	1000
+进组报职业	jin zu bao zhi ye	1000
+开团缺个奶	kai tuan que ge nai	1000
+缺个坦克	que ge tan ke	1000
+奶量不足	nai liang bu zu	1000
+仇恨乱了	chou hen luan le	1000
+主坦倒地	zhu tan dao di	1000
+稳住仇恨	wen zhu chou hen	1000
+强制嘲讽	qiang zhi chao feng	1000
+仇恨列表	chou hen lie biao	1000
+拉双怪	la shuang guai	1000
+破盾机制	po dun ji zhi	1000
+破盾阶段	po dun jie duan	1000
+转火优先	zhuan huo you xian	1000
+集合分摊	ji he fen tan	1000
+点名躲开	dian ming duo kai	1000
+提前驱散	ti qian qu san	1000
+连锁伤害	lian suo shang hai	1000
+驱散顺序	qu san shun xu	1000
+挂治疗链	gua zhi liao lian	1000
+主奶切换	zhu nai qie huan	1000
+交减伤	jiao jian shang	1000
+大减伤	da jian shang	1000
+集体吃盾	ji ti chi dun	1000
+直接团灭	zhi jie tuan mie	1000
+机制杀	ji zhi sha	1000
+机制熟练	ji zhi shu lian	1000
+机制失误	ji zhi shi wu	1000
+压轴机制	ya zhou ji zhi	1000
+大范围击退	da fan wei ji tui	1000
+脱战重打	tuo zhan chong da	1000
+贴脸输出	tie lian shu chu	1000
+拉开距离	la kai ju li	1000
+风筝打法	feng zheng da fa	1000
+场地伤害	chang di shang hai	1000
+地板伤害	di ban shang hai	1000
+地板技能	di ban ji neng	1000
+站进安全区	zhan jin an quan qu	1000
+复活读条	fu huo du tiao	1000
+瞬发技能	shun fa ji neng	1000
+技能卡手	ji neng ka shou	1000
+读条打断	du tiao da duan	1000
+保人技能	bao ren ji neng	1000
+斩杀血线	zhan sha xue xian	1000
+越级打怪	yue ji da guai	1000
+扛住伤害	kang zhu shang hai	1000
+# 新增 · 日常与生活
+改天再聊	gai tian zai liao	1000
+改天约饭	gai tian yue fan	1000
+我再想想	wo zai xiang xiang	1000
+让我想想	rang wo xiang xiang	1000
+我回头看	wo hui tou kan	1000
+回头联系	hui tou lian xi	1000
+等我回复	deng wo hui fu	1000
+晚点回你	wan dian hui ni	1000
+晚点再说	wan dian zai shuo	1000
+我在路上了	wo zai lu shang le	1000
+马上到家	ma shang dao jia	1000
+到家报平安	dao jia bao ping an	1000
+到了说一声	dao le shuo yi sheng	1000
+安全到家了	an quan dao jia le	1000
+路上小心点	lu shang xiao xin dian	1000
+今天辛苦了	jin tian xin ku le	1000
+你先去忙	ni xian qu mang	1000
+我接着来	wo jie zhe lai	1000
+我来收尾	wo lai shou wei	1000
+我去看看	wo qu kan kan	1000
+我帮你问问	wo bang ni wen wen	1000
+先不用回复	xian bu yong hui fu	1000
+你有空再看	ni you kong zai kan	1000
+不着急回	bu zhao ji hui	1000
+有事随时说	you shi sui shi shuo	1000
+有事发消息	you shi fa xiao xi	1000
+方便接电话吗	fang bian jie dian hua ma	1000
+我打过去	wo da guo qu	1000
+电话没接到	dian hua mei jie dao	1000
+刚在开会	gang zai kai hui	1000
+刚下电梯	gang xia dian ti	1000
+刚吃过饭	gang chi guo fan	1000
+刚醒过来	gang xing guo lai	1000
+刚看到消息	gang kan dao xiao xi	1000
+现在方便吗	xian zai fang bian ma	1000
+我们明天见	wo men ming tian jian	1000
+明天老地方	ming tian lao di fang	1000
+一会儿见	yi hui er jian	1000
+楼下见	lou xia jian	1000
+门口见	men kou jian	1000
+车站见	che zhan jian	1000
+先说一声	xian shuo yi sheng	1000
+晚一点到	wan yi dian dao	1000
+迟到几分钟	chi dao ji fen zhong	1000
+行程有变	xing cheng you bian	1000
+不用等我	bu yong deng wo	1000
+我先试试	wo xian shi shi	1000
+先试试看	xian shi shi kan	1000
+还在处理	hai zai chu li	1000
+已经弄好了	yi jing nong hao le	1000
+马上处理	ma shang chu li	1000
+麻烦确认	ma fan que ren	1000
+麻烦查一下	ma fan cha yi xia	1000
+随手发给我	sui shou fa gei wo	1000
+我发给你了	wo fa gei ni le	1000
+再发我一次	zai fa wo yi ci	1000
+刚才没收到	gang cai mei shou dao	1000
+谢谢提醒	xie xie ti xing	1000
+收到请回复	shou dao qing hui fu	1000
+有问题再说	you wen ti zai shuo	1000
+准备出门了	zhun bei chu men le	1000
+晚上一起吃	wan shang yi qi chi	1000
+吃完再聊	chi wan zai liao	1000
+我请你吃饭	wo qing ni chi fan	1000
+吃过了吗	chi guo le ma	1000
+我还没吃	wo hai mei chi	1000
+就在这儿吃	jiu zai zhe er chi	1000
+换一家试试	huan yi jia shi shi	1000
+还有座位吗	hai you zuo wei ma	1000
+能拼个桌吗	neng pin ge zhuo ma	1000
+找个靠窗的	zhao ge kao chuang de	1000
+先点个菜	xian dian ge cai	1000
+都不要太辣	dou bu yao tai la	1000
+辣椒另外放	la jiao ling wai fang	1000
+麻烦少放盐	ma fan shao fang yan	1000
+少加点冰	shao jia dian bing	1000
+去冰少糖	qu bing shao tang	1000
+奶茶全糖	nai cha quan tang	1000
+无糖去冰	wu tang qu bing	1000
+这个打包	zhe ge da bao	1000
+剩下的打包	sheng xia de da bao	1000
+餐具放一起	can ju fang yi qi	1000
+不用放餐具	bu yong fang can ju	1000
+筷子多放一双	kuai zi duo fang yi shuang	1000
+再加一双筷子	zai jia yi shuang kuai zi	1000
+够吃就好	gou chi jiu hao	1000
+这顿我请	zhe dun wo qing	1000
+一起结账	yi qi jie zhang	1000
+分开结账	fen kai jie zhang	1000
+快递放门口	kuai di fang men kou	1000
+放门卫那里	fang men wei na li	1000
+放快递柜	fang kuai di gui	1000
+请放自提点	qing fang zi ti dian	1000
+我下楼来拿	wo xia lou lai na	1000
+到楼下了吗	dao lou xia le ma	1000
+在几号楼	zai ji hao lou	1000
+从哪个门进	cong na ge men jin	1000
+麻烦送上楼	ma fan song shang lou	1000
+敲门就行	qiao men jiu xing	1000
+门铃坏了	men ling huai le	1000
+自提点取件	zi ti dian qu jian	1000
+取件码在哪	qu jian ma zai na	1000
+忘带身份证	wang dai shen fen zheng	1000
+手机没电了	shou ji mei dian le	1000
+手表没充电	shou biao mei chong dian	1000
+先借我一下	xian jie wo yi xia	1000
+带条充电线	dai tiao chong dian xian	1000
+别忘带伞	bie wang dai san	1000
+出门戴口罩	chu men dai kou zhao	1000
+洗衣机在响	xi yi ji zai xiang	1000
+洗衣液快用完了	xi yi ye kuai yong wan le	1000
+窗户关好了吗	chuang hu guan hao le ma	1000
+记得关空调	ji de guan kong tiao	1000
+走之前关灯	zou zhi qian guan deng	1000
+记得关燃气	ji de guan ran qi	1000
+太阳快下山了	tai yang kuai xia shan le	1000
+下雨了没有	xia yu le mei you	1000
+一会儿要下雨	yi hui er yao xia yu	1000
+外面风很大	wai mian feng hen da	1000
+气温降了	qi wen jiang le	1000
+要不要加件衣服	yao bu yao jia jian yi fu	1000
+今天有点冷	jin tian you dian leng	1000
+把外套穿上	ba wai tao chuan shang	1000
+换双干袜子	huan shuang gan wa zi	1000
+晒被子了吗	shai bei zi le ma	1000
+帮我收衣服	bang wo shou yi fu	1000
+被套要换了	bei tao yao huan le	1000
+床单洗过了	chuang dan xi guo le	1000
+热水烧好了	re shui shao hao le	1000
+杯子洗过了	bei zi xi guo le	1000
+喝点热水	he dian re shui	1000
+纸巾用完了	zhi jin yong wan le	1000
+导航到哪里	dao hang dao na li	1000
+提前下车	ti qian xia che	1000
+下个路口转弯	xia ge lu kou zhuan wan	1000
+从后门上车	cong hou men shang che	1000
+从前门下车	cong qian men xia che	1000
+车门要关了	che men yao guan le	1000
+坐过站了	zuo guo zhan le	1000
+上错一班车	shang cuo yi ban che	1000
+这边能掉头吗	zhe bian neng diao tou ma	1000
+到前面停车	dao qian mian ting che	1000
+停在路边吧	ting zai lu bian ba	1000
+去地铁口接我	qu di tie kou jie wo	1000
+等下一班吧	deng xia yi ban ba	1000
+还要等多久	hai yao deng duo jiu	1000
+车还有多久到	che hai you duo jiu dao	1000
+换乘走哪边	huan cheng zou na bian	1000
+这条线停运	zhe tiao xian ting yun	1000
+走人工通道	zou ren gong tong dao	1000
+电梯在检修	dian ti zai jian xiu	1000
+电梯在左边	dian ti zai zuo bian	1000
+门口等一下	men kou deng yi xia	1000
+帮我占个位	bang wo zhan ge wei	1000
+到门口了	dao men kou le	1000
+给我开个门	gei wo kai ge men	1000
+门忘锁了	men wang suo le	1000
+房门反锁了	fang men fan suo le	1000
+单元门开了	dan yuan men kai le	1000
+打卡忘记了	da ka wang ji le	1000
+我去补个卡	wo qu bu ge ka	1000
+线上会议	xian shang hui yi	1000
+截图做记录	jie tu zuo ji lu	1000
+会议链接	hui yi lian jie	1000
+换个会议室	huan ge hui yi shi	1000
+会议室满了	hui yi shi man le	1000
+会议取消了	hui yi qu xiao le	1000
+我先共享屏幕	wo xian gong xiang ping mu	1000
+共享浏览器窗口	gong xiang liu lan qi chuang kou	1000
+关一下麦克风	guan yi xia mai ke feng	1000
+麦克风静音	mai ke feng jing yin	1000
+摄像头没开	she xiang tou mei kai	1000
+麦克风听不见	mai ke feng ting bu jian	1000
+听得到我吗	ting de dao wo ma	1000
+声音有延迟	sheng yin you yan chi	1000
+网络卡了一下	wang luo ka le yi xia	1000
+我重新进一下	wo chong xin jin yi xia	1000
+我们先开始	wo men xian kai shi	1000
+先同步一下	xian tong bu yi xia	1000
+过一下进度	guo yi xia jin du	1000
+更新一下进度	geng xin yi xia jin du	1000
+发个会议纪要	fa ge hui yi ji yao	1000
+排一下优先级	pai yi xia you xian ji	1000
+事项待确认	shi xiang dai que ren	1000
+我明天补上	wo ming tian bu shang	1000
+最终确认后	zui zhong que ren hou	1000
+批量替换	pi liang ti huan	1000
+文件名重复	wen jian ming chong fu	1000
+修改后提交	xiu gai hou ti jiao	1000
+发我源文件	fa wo yuan wen jian	1000
+请查收附件	qing cha shou fu jian	1000
+再发个截图	zai fa ge jie tu	1000
+上传后检查	shang chuan hou jian cha	1000
+导出为图片	dao chu wei tu pian	1000
+周末再安排	zhou mo zai an pai	1000
+我约好时间了	wo yue hao shi jian le	1000
+下次提前说	xia ci ti qian shuo	1000
+我帮你留着	wo bang ni liu zhe	1000
+你看着安排	ni kan zhe an pai	1000
+我尽量早点	wo jin liang zao dian	1000
+没问题就行	mei wen ti jiu xing	1000
+这个先放着	zhe ge xian fang zhe	1000
+我已经改好了	wo yi jing gai hao le	1000
+这两天有空	zhe liang tian you kong	1000
+最近忙完了	zui jin mang wan le	1000
+临时有点事	lin shi you dian shi	1000
+我有点来不及	wo you dian lai bu ji	1000
+请晚点联系	qing wan dian lian xi	1000
+尽快给你答复	jin kuai gei ni da fu	1000
+还没想好呢	hai mei xiang hao ne	1000
+按你说的办	an ni shuo de ban	1000
+我稍后再看	wo shao hou zai kan	1000
+拿不定主意	na bu ding zhu yi	1000
+我都忘记了	wo dou wang ji le	1000
+别放在心上	bie fang zai xin shang	1000
+你别太在意	ni bie tai zai yi	1000
+一起想办法	yi qi xiang ban fa	1000
+晚点我来找你	wan dian wo lai zhao ni	1000
+我们边走边说	wo men bian zou bian shuo	1000
+先听我说完	xian ting wo shuo wan	1000
+你慢慢说吧	ni man man shuo ba	1000
+请再说一遍	qing zai shuo yi bian	1000
+麻烦小声一点	ma fan xiao sheng yi dian	1000
+能再慢一点吗	neng zai man yi dian ma	1000
+可以等一会儿	ke yi deng yi hui er	1000
+我去旁边等	wo qu pang bian deng	1000
+你就在这儿等	ni jiu zai zhe er deng	1000
+别走太远	bie zou tai yuan	1000
+把定位发给我	ba ding wei fa gei wo	1000
+位置没发对	wei zhi mei fa dui	1000
+我跟着导航走	wo gen zhe dao hang zou	1000
+# 新增 · 常见词组
+很多	hen duo	1000
+这是	zhe shi	1000
+来说	lai shuo	1000
+最大	zui da	1000
+这次	zhe ci	1000
+还要	hai yao	1000
+一年	yi nian	1000
+一天	yi tian	1000
+来看	lai kan	1000
+很大	hen da	1000
+有个	you ge	1000
+一位	yi wei	1000
+这一	zhe yi	1000
+甚么	shen me	1000
+放在	fang zai	1000
+看着	kan zhe	1000
+我会	wo hui	1000
+很难	hen nan	1000
+更好	geng hao	1000
+我要	wo yao	1000
+很快	hen kuai	1000
+还会	hai hui	1000
+做好	zuo hao	1000
+两年	liang nian	1000
+只会	zhi hui	1000
+一款	yi kuan	1000
+万元	wan yuan	1000
+三年	san nian	1000
+不敢	bu gan	1000
+看过	kan guo	1000
+这点	zhe dian	1000
+所说	suo shuo	1000
+一群	yi qun	1000
+试试	shi shi	1000
+一件	yi jian	1000
+像是	xiang shi	1000
+想想	xiang xiang	1000
+最早	zui zao	1000
+想着	xiang zhe	1000
+更大	geng da	1000
+坐在	zuo zai	1000
+对此	dui ci	1000
+一把	yi ba	1000
+是从	shi cong	1000
+一片	yi pian	1000
+这场	zhe chang	1000
+给出	gei chu	1000
+我家	wo jia	1000
+两位	liang wei	1000
+手中	shou zhong	1000
+这家	zhe jia	1000
+留在	liu zai	1000
+这份	zhe fen	1000
+第四	di si	1000
+更高	geng gao	1000
+已有	yi you	1000
+全是	quan shi	1000
+脸上	lian shang	1000
+亿元	yi yuan	1000
+五年	wu nian	1000
+一步	yi bu	1000
+这张	zhe zhang	1000
+我妈	wo ma	1000
+放到	fang dao	1000
+总会	zong hui	1000
+不让	bu rang	1000
+这项	zhe xiang	1000
+眼里	yan li	1000
+两天	liang tian	1000
+本书	ben shu	1000
+这块	zhe kuai	1000
+一首	yi shou	1000
+他会	ta hui	1000
+找个	zhao ge	1000
+最强	zui qiang	1000
+这篇	zhe pian	1000
+就行	jiu xing	1000
+这部	zhe bu	1000
+我能	wo neng	1000
+我来	wo lai	1000
+很小	hen xiao	1000
+这件	zhe jian	1000
+还能	hai neng	1000
+做成	zuo cheng	1000
+做个	zuo ge	1000
+不太	bu tai	1000
+中有	zhong you	1000
+一组	yi zu	1000
+做过	zuo guo	1000
+手上	shou shang	1000
+一番	yi fan	1000
+三天	san tian	1000
+那位	na wei	1000
+不去	bu qu	1000
+用到	yong dao	1000
+一大	yi da	1000
+这套	zhe tao	1000
+块钱	kuai qian	1000
+一副	yi fu	1000
+里的	li de	1000
+很强	hen qiang	1000
+我用	wo yong	1000
+三大	san da	1000
+各大	ge da	1000
+写出	xie chu	1000
+各项	ge xiang	1000
+一根	yi gen	1000
+见过	jian guo	1000
+不说	bu shuo	1000
+送到	song dao	1000
+本次	ben ci	1000
+家中	jia zhong	1000
+多人	duo ren	1000
+说完	shuo wan	1000
+还在	hai zai	1000
+两家	liang jia	1000
+则是	ze shi	1000
+不高	bu gao	1000
+最快	zui kuai	1000
+有过	you guo	1000
+一门	yi men	1000
+一看	yi kan	1000
+一顿	yi dun	1000
+几位	ji wei	1000
+这句	zhe ju	1000
+这款	zhe kuan	1000
+真想	zhen xiang	1000
+越是	yue shi	1000
+一是	yi shi	1000
+先是	xian shi	1000
+问问	wen wen	1000
+打出	da chu	1000
+这本	zhe ben	1000
+很棒	hen bang	1000
+两点	liang dian	1000
+一支	yi zhi	1000
+床上	chuang shang	1000
+很长	hen chang	1000
+这话	zhe hua	1000
+这才	zhe cai	1000
+一部	yi bu	1000
+只想	zhi xiang	1000
+听过	ting guo	1000
+越大	yue da	1000
+他家	ta jia	1000
+下图	xia tu	1000
+你家	ni jia	1000
+不难	bu nan	1000
+几种	ji zhong	1000
+听听	ting ting	1000
+一所	yi suo	1000
+几句	ji ju	1000
+读完	du wan	1000
+给我	gei wo	1000
+太晚	tai wan	1000
+不远	bu yuan	1000
+一枚	yi mei	1000
+就让	jiu rang	1000
+写成	xie cheng	1000
+书中	shu zhong	1000
+这座	zhe zuo	1000
+最小	zui xiao	1000
+最长	zui chang	1000
+店里	dian li	1000
+一杯	yi bei	1000
+一到	yi dao	1000
+三点	san dian	1000
+带到	dai dao	1000
+那年	na nian	1000
+墙上	qiang shang	1000
+车上	che shang	1000
+这首	zhe shou	1000
+六年	liu nian	1000
+走上	zou shang	1000
+去过	qu guo	1000
+不肯	bu ken	1000
+生于	sheng yu	1000
+越高	yue gao	1000
+文中	wen zhong	1000
+这也	zhe ye	1000
+四年	si nian	1000
+万吨	wan dun	1000
+几张	ji zhang	1000
+学着	xue zhe	1000
+几遍	ji bian	1000
+靠着	kao zhe	1000
+口中	kou zhong	1000
+不吃	bu chi	1000
+多万	duo wan	1000
+两大	liang da	1000
+一分	yi fen	1000
+一站	yi zhan	1000
+高三	gao san	1000
+才行	cai xing	1000
+更强	geng qiang	1000
+买个	mai ge	1000
+只用	zhi yong	1000
+我刚	wo gang	1000
+太高	tai gao	1000
+几百	ji bai	1000
+三位	san wei	1000
+首个	shou ge	1000
+而成	er cheng	1000
+换个	huan ge	1000
+给你	gei ni	1000
+很想	hen xiang	1000
+八年	ba nian	1000
+答题	da ti	1000
+几家	ji jia	1000
+一幕	yi mu	1000
+他俩	ta lia	1000
+更能	geng neng	1000
+十大	shi da	1000
+发了	fa le	1000
+原版	yuan ban	1000
+那段	na duan	1000
+此人	ci ren	1000
+来个	lai ge	1000
+最有	zui you	1000
+自考	zi kao	1000
+七年	qi nian	1000
+先说	xian shuo	1000
+一脸	yi lian	1000
+多家	duo jia	1000
+一瓶	yi ping	1000
+聊聊	liao liao	1000
+还没	hai mei	1000
+用过	yong guo	1000
+柯南	ke nan	1000
+哪有	na you	1000
+一万	yi wan	1000
+那次	na ci	1000
+很差	hen cha	1000
+两周	liang zhou	1000
+这笔	zhe bi	1000
+五大	wu da	1000
+某一	mou yi	1000
+第六	di liu	1000
+船上	chuan shang	1000
+转为	zhuan wei	1000
+邦尼	bang ni	1000
+一出	yi chu	1000
+评测	ping ce	1000
+这会	zhe hui	1000
+这段	zhe duan	1000
+指着	zhi zhe	1000
+边上	bian shang	1000
+一双	yi shuang	1000
+打着	da zhe	1000
+一夜	yi ye	1000
+岛上	dao shang	1000
+想过	xiang guo	1000
+山上	shan shang	1000
+建于	jian yu	1000
+所用	suo yong	1000
+这群	zhe qun	1000
+写过	xie guo	1000
+手持	shou chi	1000
+不看	bu kan	1000
+请来	qing lai	1000
+如图	ru tu	1000
+一百	yi bai	1000
+真有	zhen you	1000
+几万	ji wan	1000
+短短	duan duan	1000
+用药	yong yao	1000
+当你	dang ni	1000
+这片	zhe pian	1000
+这支	zhe zhi	1000
+一期	yi qi	1000
+场上	chang shang	1000
+过的	guo de	1000
+写给	xie gei	1000
+八千	ba qian	1000
+过了	guo le	1000
+本片	ben pian	1000
+再有	zai you	1000
+太小	tai xiao	1000
+各家	ge jia	1000
+水中	shui zhong	1000
+太久	tai jiu	1000
+嫁给	jia gei	1000
+早早	zao zao	1000
+讲讲	jiang jiang	1000
+极高	ji gao	1000
+多名	duo ming	1000
+书上	shu shang	1000
+两类	liang lei	1000
+不上	bu shang	1000
+传到	chuan dao	1000
+买来	mai lai	1000
+图中	tu zhong	1000
+多岁	duo sui	1000
+般的	ban de	1000
+屋里	wu li	1000
+给他	gei ta	1000
+这回	zhe hui	1000
+二字	er zi	1000
+最美	zui mei	1000
+烦死	fan si	1000
+玩过	wan guo	1000
+三家	san jia	1000
+那条	na tiao	1000
+一两	yi liang	1000
+再用	zai yong	1000
+天猫	tian mao	1000
+便会	bian hui	1000
+人能	ren neng	1000
+桌上	zhuo shang	1000
+使人	shi ren	1000
+各有	ge you	1000
+开出	kai chu	1000
+该国	gai guo	1000
+开个	kai ge	1000
+两部	liang bu	1000
+摆在	bai zai	1000
+都行	dou xing	1000
+趁着	chen zhe	1000
+之意	zhi yi	1000
+群里	qun li	1000
+城里	cheng li	1000
+说过	shuo guo	1000
+二年	er nian	1000
+找人	zhao ren	1000
+降到	jiang dao	1000
+就别	jiu bie	1000
+第七	di qi	1000
+那场	na chang	1000
+本案	ben an	1000
+之子	zhi zi	1000
+多为	duo wei	1000
+用手	yong shou	1000
+一千	yi qian	1000
+引来	yin lai	1000
+一侧	yi ce	1000
+出过	chu guo	1000
+德军	de jun	1000
+学了	xue le	1000
+给钱	gei qian	1000
+一封	yi feng	1000
+之地	zhi di	1000
+不小	bu xiao	1000
+踢球	ti qiu	1000
+号线	hao xian	1000
+这帮	zhe bang	1000
+带入	dai ru	1000
+题型	ti xing	1000
+两款	liang kuan	1000
+那会	na hui	1000
+一碗	yi wan	1000
+不谈	bu tan	1000
+英美	ying mei	1000
+一脚	yi jiao	1000
+几条	ji tiao	1000
+学过	xue guo	1000
+一帮	yi bang	1000
+做些	zuo xie	1000
+我俩	wo lia	1000
+高一	gao yi	1000
+那句	na ju	1000
+所示	suo shi	1000
+写得	xie de	1000
+不死	bu si	1000
+这台	zhe tai	1000
+二是	er shi	1000
+它会	ta hui	1000
+常说	chang shuo	1000
+短篇	duan pian	1000
+各省	ge sheng	1000
+喝水	he shui	1000
+两级	liang ji	1000
+并在	bing zai	1000
+远比	yuan bi	1000
+超强	chao qiang	1000
+窗外	chuang wai	1000
+一串	yi chuan	1000
+三者	san zhe	1000
+这批	zhe pi	1000
+所学	suo xue	1000
+多点	duo dian	1000
+好点	hao dian	1000
+本校	ben xiao	1000
+不爱	bu ai	1000
+会上	hui shang	1000
+您好	nin hao	1000
+买点	mai dian	1000
+小明	xiao ming	1000
+苏宁	su ning	1000
+最具	zui ju	1000
+三千	san qian	1000
+哪家	na jia	1000
+战神	zhan shen	1000
+美团	mei tuan	1000
+二楼	er lou	1000
+冲着	chong zhe	1000
+八大	ba da	1000
+每种	mei zhong	1000
+并用	bing yong	1000
+图文	tu wen	1000
+一秒	yi miao	1000
+几十	ji shi	1000
+此举	ci ju	1000
+常有	chang you	1000
+原宿	yuan su	1000
+一笔	yi bi	1000
+大盘	da pan	1000
+何种	he zhong	1000
+我怕	wo pa	1000
+站上	zhan shang	1000
+这条	zhe tiao	1000
+我先	wo xian	1000
+万多	wan duo	1000
+仅为	jin wei	1000
+身旁	shen pang	1000
+新车	xin che	1000
+握把	wo ba	1000
+较强	jiao qiang	1000
+一集	yi ji	1000
+还得	hai dei	1000
+照着	zhao zhe	1000
+一事	yi shi	1000
+人有	ren you	1000
+一趟	yi tang	1000
+化为	hua wei	1000
+背上	bei shang	1000
+之王	zhi wang	1000
+有位	you wei	1000
+极具	ji ju	1000
+新品	xin pin	1000
+首歌	shou ge	1000
+极强	ji qiang	1000
+做起	zuo qi	1000
+给了	gei le	1000
+一间	yi jian	1000
+多好	duo hao	1000
+一倍	yi bei	1000
+各路	ge lu	1000
+送来	song lai	1000
+始于	shi yu	1000
+大涨	da zhang	1000
+再来	zai lai	1000
+献给	xian gei	1000
+就够	jiu gou	1000
+换上	huan shang	1000
+给人	gei ren	1000
+两地	liang di	1000
+看吧	kan ba	1000
+处以	chu yi	1000
+科大	ke da	1000
+全靠	quan kao	1000
+次年	ci nian	1000
+我市	wo shi	1000
+过大	guo da	1000
+题主	ti zhu	1000
+现已	xian yi	1000
+不起	bu qi	1000
+高点	gao dian	1000
+多出	duo chu	1000
+超大	chao da	1000
+用水	yong shui	1000
+之战	zhi zhan	1000
+前去	qian qu	1000
+买车	mai che	1000
+面上	mian shang	1000
+不配	bu pei	1000
+更难	geng nan	1000
+哪位	na wei	1000
+不买	bu mai	1000
+一票	yi piao	1000
+中小	zhong xiao	1000
+二载	er zai	1000
+这名	zhe ming	1000
+赛后	sai hou	1000
+那张	na zhang	1000
+打人	da ren	1000
+一招	yi zhao	1000
+市级	shi ji	1000
+不发	bu fa	1000
+一团	yi tuan	1000
+救人	jiu ren	1000
+一键	yi jian	1000
+趴在	pa zai	1000
+留着	liu zhe	1000
+一派	yi pai	1000
+所述	suo shu	1000
+人多	ren duo	1000
+五千	wu qian	1000
+大好	da hao	1000
+太低	tai di	1000
+这门	zhe men	1000
+中说	zhong shuo	1000
+更要	geng yao	1000
+确有	que you	1000
+四位	si wei	1000
+两万	liang wan	1000
+此书	ci shu	1000
+终将	zhong jiang	1000
+没人	mei ren	1000
+以示	yi shi	1000
+点半	dian ban	1000
+几下	ji xia	1000
+怀着	huai zhe	1000
+三方	san fang	1000
+被判	bei pan	1000
+大德	da de	1000
+有误	you wu	1000
+一书	yi shu	1000
+先看	xian kan	1000
+更具	geng ju	1000
+书里	shu li	1000
+最能	zui neng	1000
+这对	zhe dui	1000
+第八	di ba	1000
+会以	hui yi	1000
+推向	tui xiang	1000
+最棒	zui bang	1000
+弱者	ruo zhe	1000
+举个	ju ge	1000
+印有	yin you	1000
+问过	wen guo	1000
+说来	shuo lai	1000
+加成	jia cheng	1000
+护身	hu shen	1000
+人声	ren sheng	1000
+围着	wei zhe	1000
+太快	tai kuai	1000
+四点	si dian	1000
+三类	san lei	1000
+我校	wo xiao	1000
+开来	kai lai	1000
+不提	bu ti	1000
+几款	ji kuan	1000
+很累	hen lei	1000
+一盘	yi pan	1000
+改了	gai le	1000
+威尔	wei er	1000
+踏入	ta ru	1000
+凭着	ping zhe	1000
+一章	yi zhang	1000
+取自	qu zi	1000
+谁家	shui jia	1000
+五天	wu tian	1000
+华纳	hua na	1000
+漫威	man wei	1000
+戴着	dai zhe	1000
+每一	mei yi	1000
+赛前	sai qian	1000
+出个	chu ge	1000
+五百	wu bai	1000
+本周	ben zhou	1000
+本该	ben gai	1000
+应是	ying shi	1000
+日晚	ri wan	1000
+换来	huan lai	1000
+当我	dang wo	1000
+一角	yi jiao	1000
+落到	luo dao	1000
+此种	ci zhong	1000
+之夜	zhi ye	1000
+购入	gou ru	1000
+喝杯	he bei	1000
+之手	zhi shou	1000
+一档	yi dang	1000
+每秒	mei miao	1000
+七天	qi tian	1000
+能为	neng wei	1000
+一幅	yi fu	1000
+每位	mei wei	1000
+亦可	yi ke	1000
+一节	yi jie	1000
+十天	shi tian	1000
+定为	ding wei	1000
+两套	liang tao	1000
+一枪	yi qiang	1000
+九年	jiu nian	1000
+该书	gai shu	1000
+为名	wei ming	1000
+之道	zhi dao	1000
+之分	zhi fen	1000
+已读	yi du	1000
+两千	liang qian	1000
+韩剧	han ju	1000
+班里	ban li	1000
+高通	gao tong	1000
+却说	que shuo	1000
+她家	ta jia	1000
+对人	dui ren	1000
+几步	ji bu	1000
+较长	jiao chang	1000
+学学	xue xue	1000
+新书	xin shu	1000
+全校	quan xiao	1000
+车里	che li	1000
+画出	hua chu	1000
+一斤	yi jin	1000
+爱的	ai de	1000
+某位	mou wei	1000
+共建	gong jian	1000
+写入	xie ru	1000
+低频	di pin	1000
+亏了	kui le	1000
+童鞋	tong xie	1000
+升至	sheng zhi	1000
+那点	na dian	1000
+一队	yi dui	1000
+国军	guo jun	1000
+数千	shu qian	1000
+放着	fang zhe	1000
+干过	gan guo	1000
+美美	mei mei	1000
+三百	san bai	1000
+之美	zhi mei	1000
+树上	shu shang	1000
+就连	jiu lian	1000
+活在	huo zai	1000
+剧中	ju zhong	1000
+那套	na tao	1000
+竟是	jing shi	1000
+尚有	shang you	1000
+应为	ying wei	1000
+两委	liang wei	1000
+砍掉	kan diao	1000
+地说	de shuo	1000
+太难	tai nan	1000
+将其	jiang qi	1000
+讲过	jiang guo	1000
+要花	yao hua	1000
+这有	zhe you	1000
+极低	ji di	1000
+送上	song shang	1000
+讲的	jiang de	1000
+镇上	zhen shang	1000
+超高	chao gao	1000
+内有	nei you	1000
+大法	da fa	1000
+一桶	yi tong	1000
+万达	wan da	1000
+本是	ben shi	1000
+讲得	jiang de	1000
+几片	ji pian	1000
+按住	an zhu	1000
+真能	zhen neng	1000
+打个	da ge	1000
+课上	ke shang	1000
+做点	zuo dian	1000
+一文	yi wen	1000
+不全	bu quan	1000
+数个	shu ge	1000
+快到	kuai dao	1000
+会变	hui bian	1000
+不靠	bu kao	1000
+三万	san wan	1000
+点到	dian dao	1000
+一包	yi bao	1000
+乐吧	le ba	1000
+太远	tai yuan	1000
+这事	zhe shi	1000
+六一	liu yi	1000
+而定	er ding	1000
+已成	yi cheng	1000
+几部	ji bu	1000
+一箱	yi xiang	1000
+几本	ji ben	1000
+收钱	shou qian	1000
+很早	hen zao	1000
+两组	liang zu	1000
+少于	shao yu	1000
+最差	zui cha	1000
+一听	yi ting	1000
+肺部	fei bu	1000
+不玩	bu wan	1000
+两杯	liang bei	1000
+十点	shi dian	1000
+入驻	ru zhu	1000
+实录	shi lu	1000
+浙大	zhe da	1000
+若有	ruo you	1000
+这颗	zhe ke	1000
+这波	zhe bo	1000
+而来	er lai	1000
+贴子	tie zi	1000
+他妈	ta ma	1000
+龙珠	long zhu	1000
+五次	wu ci	1000
+太重	tai zhong	1000
+二期	er qi	1000
+没说	mei shuo	1000
+省内	sheng nei	1000
+必有	bi you	1000
+更长	geng chang	1000
+一中	yi zhong	1000
+一刀	yi dao	1000
+展场	zhan chang	1000
+要学	yao xue	1000
+逃出	tao chu	1000
+多处	duo chu	1000
+增至	zeng zhi	1000
+整车	zheng che	1000
+二位	er wei	1000
+那群	na qun	1000
+上千	shang qian	1000
+两队	liang dui	1000
+很深	hen shen	1000
+先到	xian dao	1000
+五点	wu dian	1000
+发来	fa lai	1000
+会为	hui wei	1000
+可控	ke kong	1000
+之旅	zhi lv	1000
+年里	nian li	1000
+图库	tu ku	1000
+场外	chang wai	1000
+有天	you tian	1000
+迈克	mai ke	1000
+鸣人	ming ren	1000
+写诗	xie shi	1000
+几秒	ji miao	1000
+初学	chu xue	1000
+买过	mai guo	1000
+亿次	yi ci	1000
+各式	ge shi	1000
+六级	liu ji	1000
+五位	wu wei	1000
+很酷	hen ku	1000
+原话	yuan hua	1000
+对错	dui cuo	1000
+亮化	liang hua	1000
+大招	da zhao	1000
+读过	du guo	1000
+种养	zhong yang	1000
+热火	re huo	1000
+计入	ji ru	1000
+发到	fa dao	1000
+不缺	bu que	1000
+离家	li jia	1000
+之物	zhi wu	1000
+一盒	yi he	1000
+拿个	na ge	1000
+仅限	jin xian	1000
+方可	fang ke	1000
+六百	liu bai	1000
+说句	shuo ju	1000
+很爽	hen shuang	1000
+年版	nian ban	1000
+军中	jun zhong	1000
+梦里	meng li	1000
+并将	bing jiang	1000
+花花	hua hua	1000
+签了	qian le	1000
+第九	di jiu	1000
+原厂	yuan chang	1000
+次次	ci ci	1000
+作词	zuo ci	1000
+多远	duo yuan	1000
+记下	ji xia	1000
+之争	zhi zheng	1000
+两支	liang zhi	1000
+变小	bian xiao	1000
+签下	qian xia	1000
+本场	ben chang	1000
+满是	man shi	1000
+强于	qiang yu	1000
+算上	suan shang	1000
+最最	zui zui	1000
+本篇	ben pian	1000
+小点	xiao dian	1000
+新旧	xin jiu	1000
+完后	wan hou	1000
+考了	kao le	1000
+手握	shou wo	1000
+一笑	yi xiao	1000
+四天	si tian	1000
+一环	yi huan	1000
+小额	xiao e	1000
+范文	fan wen	1000
+总在	zong zai	1000
+两件	liang jian	1000
+一伙	yi huo	1000
+玩玩	wan wan	1000
+魔兽	mo shou	1000
+还真	hai zhen	1000
+一局	yi ju	1000
+大树	da shu	1000
+你别	ni bie	1000
+二成	er cheng	1000
+挑出	tiao chu	1000
+千元	qian yuan	1000
+拍拍	pai pai	1000
+倒入	dao ru	1000
+场内	chang nei	1000
+嘉靖	jia jing	1000
+点的	dian de	1000
+小黑	xiao hei	1000
+直说	zhi shuo	1000
+不给	bu gei	1000
+说点	shuo dian	1000
+每组	mei zu	1000
+问我	wen wo	1000
+他于	ta yu	1000
+拉姆	la mu	1000
+能比	neng bi	1000
+挖出	wa chu	1000
+听得	ting de	1000
+五万	wu wan	1000
+四千	si qian	1000
+学家	xue jia	1000
+群力	qun li	1000
+用电	yong dian	1000
+小熊	xiao xiong	1000
+爱看	ai kan	1000
+六点	liu dian	1000
+觉着	jue zhe	1000
+走来	zou lai	1000
+睡前	shui qian	1000
+城内	cheng nei	1000
+太慢	tai man	1000
+狗头	gou tou	1000
+身在	shen zai	1000
+自已	zi yi	1000
+本省	ben sheng	1000
+每场	mei chang	1000
+山里	shan li	1000
+多加	duo jia	1000
+两遍	liang bian	1000
+八点	ba dian	1000
+我哥	wo ge	1000
+真像	zhen xiang	1000
+啪啪	pa pa	1000
+日起	ri qi	1000
+聊到	liao dao	1000
+太贵	tai gui	1000
+我心	wo xin	1000
+几类	ji lei	1000
+交到	jiao dao	1000
+会想	hui xiang	1000
+带点	dai dian	1000
+有氧	you yang	1000
+之死	zhi si	1000
+说个	shuo ge	1000
+此案	ci an	1000
+之力	zhi li	1000
+之多	zhi duo	1000
+六大	liu da	1000
+当他	dang ta	1000
+之声	zhi sheng	1000
+掘金	jue jin	1000
+贴着	tie zhe	1000
+不干	bu gan	1000
+很近	hen jin	1000
+多条	duo tiao	1000
+用车	yong che	1000
+写个	xie ge	1000
+三部	san bu	1000
+耳边	er bian	1000
+每张	mei zhang	1000
+换掉	huan diao	1000
+大江	da jiang	1000
+战警	zhan jing	1000
+人脑	ren nao	1000
+只求	zhi qiu	1000
+购并	gou bing	1000
+有何	you he	1000
+躲过	duo guo	1000
+脑中	nao zhong	1000
+送回	song hui	1000
+大叫	da jiao	1000
+我还	wo hai	1000
+能带	neng dai	1000
+两分	liang fen	1000
+哈维	ha wei	1000
+只靠	zhi kao	1000
+火影	huo ying	1000
+送入	song ru	1000
+场均	chang jun	1000
+这道	zhe dao	1000
+时至	shi zhi	1000
+分出	fen chu	1000
+咋样	za yang	1000
+换了	huan le	1000
+多位	duo wei	1000
+烧掉	shao diao	1000
+持球	chi qiu	1000
+稳住	wen zhu	1000
+别提	bie ti	1000
+没完	mei wan	1000
+不需	bu xu	1000
+副总	fu zong	1000
+两根	liang gen	1000
+一匹	yi pi	1000
+串连	chuan lian	1000
+两门	liang men	1000
+圆圆	yuan yuan	1000
+发过	fa guo	1000
+无忧	wu you	1000
+几场	ji chang	1000
+梨花	li hua	1000
+一国	yi guo	1000
+坐坐	zuo zuo	1000
+此文	ci wen	1000
+此生	ci sheng	1000
+笑笑	xiao xiao	1000
+点上	dian shang	1000
+上百	shang bai	1000
+之歌	zhi ge	1000
+仅有	jin you	1000
+前十	qian shi	1000
+点位	dian wei	1000
+两步	liang bu	1000
+余人	yu ren	1000
+静静	jing jing	1000
+拉着	la zhe	1000
+瞧瞧	qiao qiao	1000
+排位	pai wei	1000
+提了	ti le	1000
+小兵	xiao bing	1000
+站场	zhan chang	1000
+那片	na pian	1000
+听歌	ting ge	1000
+魅族	mei zu	1000
+还不	hai bu	1000
+而战	er zhan	1000
+站位	zhan wei	1000
+嘟嘟	du du	1000
+几只	ji zhi	1000
+一粒	yi li	1000
+好书	hao shu	1000
+小国	xiao guo	1000
+两道	liang dao	1000
+宫中	gong zhong	1000
+喝完	he wan	1000
+一班	yi ban	1000
+将在	jiang zai	1000
+脑部	nao bu	1000
+机芯	ji xin	1000
+回乡	hui xiang	1000
+省下	sheng xia	1000
+西蒙	xi meng	1000
+该是	gai shi	1000
+之光	zhi guang	1000
+查查	cha cha	1000
+比克	bi ke	1000
+还想	hai xiang	1000
+还算	hai suan	1000
+维他	wei ta	1000
+九点	jiu dian	1000
+建有	jian you	1000
+看个	kan ge	1000
+事发	shi fa	1000
+课后	ke hou	1000
+欣泰	xin tai	1000
+延时	yan shi	1000
+仙剑	xian jian	1000
+我军	wo jun	1000
+几周	ji zhou	1000
+太强	tai qiang	1000
+最受	zui shou	1000
+算作	suan zuo	1000
+武大	wu da	1000
+地被	di bei	1000
+无果	wu guo	1000
+极速	ji su	1000
+点多	dian duo	1000
+已到	yi dao	1000
+加个	jia ge	1000
+无畏	wu wei	1000
+已达	yi da	1000
+买到	mai dao	1000
+去学	qu xue	1000
+左脚	zuo jiao	1000
+前场	qian chang	1000
+错题	cuo ti	1000
+小站	xiao zhan	1000
+山中	shan zhong	1000
+安迪	an di	1000
+我该	wo gai	1000
+这算	zhe suan	1000
+两百	liang bai	1000
+太好	tai hao	1000
+全在	quan zai	1000
+那般	na ban	1000
+切开	qie kai	1000
+一职	yi zhi	1000
+一记	yi ji	1000
+搞懂	gao dong	1000
+脑洞	nao dong	1000
+黑点	hei dian	1000
+答道	da dao	1000
+大成	da cheng	1000
+之用	zhi yong	1000
+拦下	lan xia	1000
+说成	shuo cheng	1000
+小到	xiao dao	1000
+收起	shou qi	1000
+这起	zhe qi	1000
+为荣	wei rong	1000
+三楼	san lou	1000
+送往	song wang	1000
+几首	ji shou	1000
+门下	men xia	1000
+鲜有	xian you	1000
+进群	jin qun	1000
+几名	ji ming	1000
+十次	shi ci	1000
+我选	wo xuan	1000
+也将	ye jiang	1000
+全名	quan ming	1000
+苏军	su jun	1000
+最短	zui duan	1000
+一端	yi duan	1000
+想当	xiang dang	1000
+吃点	chi dian	1000
+没能	mei neng	1000
+将以	jiang yi	1000
+小猪	xiao zhu	1000
+计委	ji wei	1000
+一开	yi kai	1000
+飞往	fei wang	1000
+满地	man di	1000
+我爹	wo die	1000
+一曲	yi qu	1000
+五分	wu fen	1000
+翻翻	fan fan	1000
+肩上	jian shang	1000
+没带	mei dai	1000
+过长	guo chang	1000
+新开	xin kai	1000
+长长	chang chang	1000
+棋牌	qi pai	1000
+多长	duo chang	1000
+郭靖	guo jing	1000
+哪种	na zhong	1000
+音源	yin yuan	1000
+很烂	hen lan	1000
+日剧	ri ju	1000
+几块	ji kuai	1000
+被盗	bei dao	1000
+豆豆	dou dou	1000
+投向	tou xiang	1000
+不留	bu liu	1000
+大到	da dao	1000
+一卷	yi juan	1000
+每条	mei tiao	1000
+仅剩	jin sheng	1000
+曾任	ceng ren	1000
+说些	shuo xie	1000
+真话	zhen hua	1000
+区内	qu nei	1000
+一词	yi ci	1000
+西岸	xi an	1000
+一袋	yi dai	1000
+最难	zui nan	1000
+江东	jiang dong	1000
+而出	er chu	1000
+追着	zhui zhe	1000
+混混	hun hun	1000
+单机	dan ji	1000
+一升	yi sheng	1000
+别想	bie xiang	1000
+流过	liu guo	1000
+最牛	zui niu	1000
+年仅	nian jin	1000
+小鱼	xiao yu	1000
+多天	duo tian	1000
+强者	qiang zhe	1000
+一桩	yi zhuang	1000
+写写	xie xie	1000
+分值	fen zhi	1000
+多有	duo you	1000
+大额	da e	1000
+有奖	you jiang	1000
+骗钱	pian qian	1000
+黑豹	hei bao	1000
+问及	wen ji	1000
+三步	san bu	1000
+几件	ji jian	1000
+那本	na ben	1000
+才刚	cai gang	1000
+因在	yin zai	1000
+让给	rang gei	1000
+妥妥	tuo tuo	1000
+装在	zhuang zai	1000
+大增	da zeng	1000
+一朵	yi duo	1000
+很惨	hen can	1000
+太郎	tai lang	1000
+他还	ta hai	1000
+被害	bei hai	1000
+高二	gao er	1000
+这招	zhe zhao	1000
+抱住	bao zhu	1000
+教给	jiao gei	1000
+秦军	qin jun	1000
+还说	hai shuo	1000
+之处	zhi chu	1000
+寄给	ji gei	1000
+三杯	san bei	1000
+七点	qi dian	1000
+很赞	hen zan	1000
+这货	zhe huo	1000
+干得	gan de	1000
+加装	jia zhuang	1000
+掺杂	chan za	1000
+熬过	ao guo	1000
+该项	gai xiang	1000
+警长	jing zhang	1000
+河里	he li	1000
+按着	an zhe	1000
+在手	zai shou	1000
+变强	bian qiang	1000
+人用	ren yong	1000
+会先	hui xian	1000
+不写	bu xie	1000
+求求	qiu qiu	1000
+这根	zhe gen	1000
+眼部	yan bu	1000
+美梦	mei meng	1000
+白马	bai ma	1000
+中来	zhong lai	1000
+随著	sui zhu	1000
+用地	yong di	1000
+没空	mei kong	1000
+新药	xin yao	1000
+之余	zhi yu	1000
+低位	di wei	1000
+何来	he lai	1000
+勇者	yong zhe	1000
+纸上	zhi shang	1000
+加水	jia shui	1000
+将是	jiang shi	1000
+老马	lao ma	1000
+未满	wei man	1000
+前作	qian zuo	1000
+睡得	shui de	1000
+扔进	reng jin	1000
+刚到	gang dao	1000
+更惨	geng can	1000
+他来	ta lai	1000
+亿吨	yi dun	1000
+屋内	wu nei	1000
+换下	huan xia	1000
+那颗	na ke	1000
+举着	ju zhe	1000
+败给	bai gei	1000
+走走	zou zou	1000
+爹妈	die ma	1000
+太早	tai zao	1000
+多发	duo fa	1000
+总说	zong shuo	1000
+三遍	san bian	1000
+此项	ci xiang	1000
+大鱼	da yu	1000
+八百	ba bai	1000
+整场	zheng chang	1000
+讲完	jiang wan	1000
+会给	hui gei	1000
+酱汁	jiang zhi	1000
+带个	dai ge	1000
+玩命	wan ming	1000
+玩个	wan ge	1000
+两把	liang ba	1000
+会用	hui yong	1000
+被俘	bei fu	1000
+上图	shang tu	1000
+撕开	si kai	1000
+神龙	shen long	1000
+别来	bie lai	1000
+免去	mian qu	1000
+店内	dian nei	1000
+现为	xian wei	1000
+放个	fang ge	1000
+鲍勃	bao bo	1000
+还未	hai wei	1000
+几把	ji ba	1000
+爱着	ai zhe	1000
+三周	san zhou	1000
+新区	xin qu	1000
+首场	shou chang	1000
+这届	zhe jie	1000
+几段	ji duan	1000
+启德	qi de	1000
+展厅	zhan ting	1000
+快快	kuai kuai	1000
+举出	ju chu	1000
+日均	ri jun	1000
+全片	quan pian	1000
+两代	liang dai	1000
+华商	hua shang	1000
+人少	ren shao	1000
+抽到	chou dao	1000
+这让	zhe rang	1000
+不卖	bu mai	1000
+某次	mou ci	1000
+搞个	gao ge	1000
+骑着	qi zhe	1000
+月入	yue ru	1000
+光靠	guang kao	1000
+万块	wan kuai	1000
+信中	xin zhong	1000
+那帮	na bang	1000
+别急	bie ji	1000
+购房	gou fang	1000
+题为	ti wei	1000
+街边	jie bian	1000
+化成	hua cheng	1000
+划出	hua chu	1000
+越小	yue xiao	1000
+很帅	hen shuai	1000
+人脸	ren lian	1000
+顺丰	shun feng	1000
+三块	san kuai	1000
+杨凌	yang ling	1000
+万家	wan jia	1000
+三款	san kuan	1000
+已死	yi si	1000
+三期	san qi	1000
+两片	liang pian	1000
+三成	san cheng	1000
+数十	shu shi	1000
+别问	bie wen	1000
+装着	zhuang zhe	1000
+一季	yi ji	1000
+之名	zhi ming	1000
+说错	shuo cuo	1000
+偷走	tou zou	1000
+转过	zhuan guo	1000
+多到	duo dao	1000
+大字	da zi	1000
+该次	gai ci	1000
+不认	bu ren	1000
+哪来	na lai	1000
+快去	kuai qu	1000
+一问	yi wen	1000
+高定	gao ding	1000
+新鞋	xin xie	1000
+流经	liu jing	1000
+高高	gao gao	1000
+这组	zhe zu	1000
+万次	wan ci	1000
+亲亲	qin qin	1000
+弄个	nong ge	1000
+初代	chu dai	1000
+时许	shi xu	1000
+可为	ke wei	1000
+白衣	bai yi	1000
+很会	hen hui	1000
+院里	yuan li	1000
+右脚	you jiao	1000
+之心	zhi xin	1000
+人眼	ren yan	1000
+馆长	guan zhang	1000
+飞来	fei lai	1000
+问他	wen ta	1000
+图源	tu yuan	1000
+不应	bu ying	1000
+中队	zhong dui	1000
+兜里	dou li	1000
+变差	bian cha	1000
+我将	wo jiang	1000
+一坨	yi tuo	1000
+镜面	jing mian	1000
+前有	qian you	1000
+算算	suan suan	1000
+涂上	tu shang	1000
+一列	yi lie	1000
+咋办	za ban	1000
+小手	xiao shou	1000
+根部	gen bu	1000
+大船	da chuan	1000
+之星	zhi xing	1000
+较弱	jiao ruo	1000
+极佳	ji jia	1000
+最深	zui shen	1000
+自闭	zi bi	1000
+我学	wo xue	1000
+找过	zhao guo	1000
+车头	che tou	1000
+三到	san dao	1000
+四中	si zhong	1000
+尝到	chang dao	1000
+真名	zhen ming	1000
+原题	yuan ti	1000
+并无	bing wu	1000
+有声	you sheng	1000
+爱是	ai shi	1000
+报送	bao song	1000
+瑞克	rui ke	1000
+明说	ming shuo	1000
+入市	ru shi	1000
+挂掉	gua diao	1000
+猜猜	cai cai	1000
+畅游	chang you	1000
+两所	liang suo	1000
+日版	ri ban	1000
+综上	zong shang	1000
+控球	kong qiu	1000
+战果	zhan guo	1000
+好大	hao da	1000
+老三	lao san	1000
+选聘	xuan pin	1000
+三四	san si	1000
+瑞德	rui de	1000
+申花	shen hua	1000
+全境	quan jing	1000
+选人	xuan ren	1000
+没关	mei guan	1000
+更广	geng guang	1000
+留个	liu ge	1000
+闲着	xian zhe	1000
+抓起	zhua qi	1000
+格里	ge li	1000
+搬出	ban chu	1000
+投了	tou le	1000
+更佳	geng jia	1000
+售出	shou chu	1000
+一有	yi you	1000
+通篇	tong pian	1000
+三餐	san can	1000
+压在	ya zai	1000
+天呐	tian na	1000
+问起	wen qi	1000
+打打	da da	1000
+盯上	ding shang	1000
+撑起	cheng qi	1000
+万笔	wan bi	1000
+手部	shou bu	1000
+拿掉	na diao	1000
+转到	zhuan dao	1000
+门上	men shang	1000
+当属	dang shu	1000
+拆掉	chai diao	1000
+吃个	chi ge	1000
+杀光	sha guang	1000
+本想	ben xiang	1000
+各科	ge ke	1000
+换回	huan hui	1000
+整年	zheng nian	1000
+四门	si men	1000
+进屋	jin wu	1000
+全区	quan qu	1000
+点此	dian ci	1000
+伊利	yi li	1000
+猛龙	meng long	1000
+没钱	mei qian	1000
+计费	ji fei	1000
+这在	zhe zai	1000
+运到	yun dao	1000
+院系	yuan xi	1000
+这能	zhe neng	1000
+最惨	zui can	1000
+之时	zhi shi	1000
+是因为	shi yin wei	1000
+无论是	wu lun shi	1000
+或者说	huo zhe shuo	1000
+一段时间	yi duan shi jian	1000
+看不到	kan bu dao	1000
+万美元	wan mei yuan	1000
+解决方案	jie jue fang an	1000
+保险公司	bao xian gong si	1000
+这方面	zhe fang mian	1000
+并没有	bing mei you	1000
+长时间	chang shi jian	1000
+哈哈哈	ha ha ha	1000
+小小的	xiao xiao de	1000
+知识点	zhi shi dian	1000
+这部分	zhe bu fen	1000
+不同于	bu tong yu	1000
+好几个	hao ji ge	1000
+更何况	geng he kuang	1000
+第一天	di yi tian	1000
+一开始	yi kai shi	1000
+玩游戏	wan you xi	1000
+一大堆	yi da dui	1000
+不论是	bu lun shi	1000
+几分钟	ji fen zhong	1000
+第三次	di san ci	1000
+这一点	zhe yi dian	1000
+数据分析	shu ju fen xi	1000
+第一位	di yi wei	1000
+二十年	er shi nian	1000
+浪费时间	lang fei shi jian	1000
+专业课	zhuan ye ke	1000
+千万别	qian wan bie	1000
+不足以	bu zu yi	1000
+还没有	hai mei you	1000
+每一个	mei yi ge	1000
+我爱你	wo ai ni	1000
+这两个	zhe liang ge	1000
+十几年	shi ji nian	1000
+美国政府	mei guo zheng fu	1000
+日常生活	ri chang sheng huo	1000
+微博上	wei bo shang	1000
+留下来	liu xia lai	1000
+职业生涯	zhi ye sheng ya	1000
+第二季	di er ji	1000
+第一季	di yi ji	1000
+搞清楚	gao qing chu	1000
+这本书	zhe ben shu	1000
+第二年	di er nian	1000
+一步步	yi bu bu	1000
+一切都是	yi qie dou shi	1000
+中国队	zhong guo dui	1000
+这辈子	zhe bei zi	1000
+无数次	wu shu ci	1000
+这么久	zhe me jiu	1000
+管理者	guan li zhe	1000
+中文版	zhong wen ban	1000
+管理层	guan li ceng	1000
+几十万	ji shi wan	1000
+好消息	hao xiao xi	1000
+第一年	di yi nian	1000
+不利于	bu li yu	1000
+很多年	hen duo nian	1000
+最起码	zui qi ma	1000
+一首歌	yi shou ge	1000
+官方网站	guan fang wang zhan	1000
+呈现出	cheng xian chu	1000
+多一点	duo yi dian	1000
+三十年	san shi nian	1000
+当地人	dang di ren	1000
+有什么	you shen me	1000
+老老实实	lao lao shi shi	1000
+小男孩	xiao nan hai	1000
+第一部	di yi bu	1000
+几百万	ji bai wan	1000
+篇文章	pian wen zhang	1000
+完整版	wan zheng ban	1000
+绝不会	jue bu hui	1000
+中国政府	zhong guo zheng fu	1000
+角度看	jiao du kan	1000
+目前为止	mu qian wei zhi	1000
+第二部	di er bu	1000
+翻译成	fan yi cheng	1000
+主教练	zhu jiao lian	1000
+一分钱	yi fen qian	1000
+哈哈哈哈	ha ha ha ha	1000
+毫无意义	hao wu yi yi	1000
+等同于	deng tong yu	1000
+一次次	yi ci ci	1000
+大学毕业	da xue bi ye	1000
+五月天	wu yue tian	1000
+满满的	man man de	1000
+想一想	xiang yi xiang	1000
+几十个	ji shi ge	1000
+第二步	di er bu	1000
+刚开始	gang kai shi	1000
+十几个	shi ji ge	1000
+越来越少	yue lai yue shao	1000
+多一些	duo yi xie	1000
+看电视	kan dian shi	1000
+算不上	suan bu shang	1000
+睡不着	shui bu zhao	1000
+做不了	zuo bu liao	1000
+更进一步	geng jin yi bu	1000
+小游戏	xiao you xi	1000
+新世界	xin shi jie	1000
+前两天	qian liang tian	1000
+家里人	jia li ren	1000
+字幕组	zi mu zu	1000
+不愿意	bu yuan yi	1000
+并不多	bing bu duo	1000
+非常适合	fei chang shi he	1000
+被誉为	bei yu wei	1000
+同学们	tong xue men	1000
+隶属于	li shu yu	1000
+然后再	ran hou zai	1000
+一大批	yi da pi	1000
+相对来说	xiang dui lai shuo	1000
+展现出	zhan xian chu	1000
+十多年	shi duo nian	1000
+比较简单	bi jiao jian dan	1000
+一个多月	yi ge duo yue	1000
+根本无法	gen ben wu fa	1000
+第一集	di yi ji	1000
+不太可能	bu tai ke neng	1000
+起源于	qi yuan yu	1000
+并不需要	bing bu xu yao	1000
+只能靠	zhi neng kao	1000
+第三季	di san ji	1000
+不介意	bu jie yi	1000
+很难说	hen nan shuo	1000
+事实证明	shi shi zheng ming	1000
+第一代	di yi dai	1000
+有太多	you tai duo	1000
+很漂亮	hen piao liang	1000
+当我们	dang wo men	1000
+几千年	ji qian nian	1000
+十五年	shi wu nian	1000
+许多人	xu duo ren	1000
+第三天	di san tian	1000
+家门口	jia men kou	1000
+克里斯	ke li si	1000
+脑海中	nao hai zhong	1000
+电话号码	dian hua hao ma	1000
+根本就是	gen ben jiu shi	1000
+算不算	suan bu suan	1000
+政府部门	zheng fu bu men	1000
+万美金	wan mei jin	1000
+设计院	she ji yuan	1000
+更多人	geng duo ren	1000
+在生活中	zai sheng huo zhong	1000
+转换成	zhuan huan cheng	1000
+热衷于	re zhong yu	1000
+买不到	mai bu dao	1000
+短期内	duan qi nei	1000
+几百年	ji bai nian	1000
+这段话	zhe duan hua	1000
+一百万	yi bai wan	1000
+优越感	you yue gan	1000
+讲故事	jiang gu shi	1000
+原作者	yuan zuo zhe	1000
+管理器	guan li qi	1000
+个人信息	ge ren xin xi	1000
+受够了	shou gou le	1000
+本赛季	ben sai ji	1000
+等等等等	deng deng deng deng	1000
+数十年	shu shi nian	1000
+产品线	chan pin xian	1000
+并不一定	bing bu yi ding	1000
+第一阶段	di yi jie duan	1000
+仅限于	jin xian yu	1000
+淡淡的	dan dan de	1000
+万左右	wan zuo you	1000
+服务商	fu wu shang	1000
+第二代	di er dai	1000
+这几年	zhe ji nian	1000
+真不知道	zhen bu zhi dao	1000
+六个月	liu ge yue	1000
+看清楚	kan qing chu	1000
+小女孩	xiao nv hai	1000
+根本原因	gen ben yuan yin	1000
+几千万	ji qian wan	1000
+不可否认	bu ke fou ren	1000
+新东方	xin dong fang	1000
+英文版	ying wen ban	1000
+单机游戏	dan ji you xi	1000
+时间段	shi jian duan	1000
+相结合	xiang jie he	1000
+哪一天	na yi tian	1000
+独立性	du li xing	1000
+特殊性	te shu xing	1000
+研究成果	yan jiu cheng guo	1000
+依赖于	yi lai yu	1000
+高强度	gao qiang du	1000
+最合适	zui he shi	1000
+喝咖啡	he ka fei	1000
+大革命	da ge ming	1000
+被称作	bei cheng zuo	1000
+货币政策	huo bi zheng ce	1000
+第三步	di san bu	1000
+一段话	yi duan hua	1000
+啊啊啊	a a a	1000
+聪明人	cong ming ren	1000
+控制器	kong zhi qi	1000
+第二十	di er shi	1000
+第一章	di yi zhang	1000
+毋庸置疑	wu yong zhi yi	1000
+开放式	kai fang shi	1000
+几句话	ji ju hua	1000
+发生变化	fa sheng bian hua	1000
+两三年	liang san nian	1000
+剧场版	ju chang ban	1000
+误以为	wu yi wei	1000
+业内人士	ye nei ren shi	1000
+第二点	di er dian	1000
+老先生	lao xian sheng	1000
+影视剧	ying shi ju	1000
+出去玩	chu qu wan	1000
+并不会	bing bu hui	1000
+文学作品	wen xue zuo pin	1000
+全人类	quan ren lei	1000
+非常容易	fei chang rong yi	1000
+成交量	cheng jiao liang	1000
+关键在于	guan jian zai yu	1000
+两件事	liang jian shi	1000
+另一方	ling yi fang	1000
+申请者	shen qing zhe	1000
+手机号	shou ji hao	1000
+感受一下	gan shou yi xia	1000
+最新消息	zui xin xiao xi	1000
+工作岗位	gong zuo gang wei	1000
+生产商	sheng chan shang	1000
+一整套	yi zheng tao	1000
+第一期	di yi qi	1000
+这几个	zhe ji ge	1000
+总面积	zong mian ji	1000
+分不清	fen bu qing	1000
+第四次	di si ci	1000
+关键点	guan jian dian	1000
+就是指	jiu shi zhi	1000
+长长的	chang chang de	1000
+会导致	hui dao zhi	1000
+第一家	di yi jia	1000
+圈子里	quan zi li	1000
+三分之二	san fen zhi er	1000
+看一遍	kan yi bian	1000
+一个点	yi ge dian	1000
+全过程	quan guo cheng	1000
+屋子里	wu zi li	1000
+爱情故事	ai qing gu shi	1000
+既然如此	ji ran ru ci	1000
+不远处	bu yuan chu	1000
+第三代	di san dai	1000
+清清楚楚	qing qing chu chu	1000
+追溯到	zhui su dao	1000
+一两年	yi liang nian	1000
+弄清楚	nong qing chu	1000
+做手术	zuo shou shu	1000
+永远都是	yong yuan dou shi	1000
+这群人	zhe qun ren	1000
+再也不会	zai ye bu hui	1000
+一百年	yi bai nian	1000
+花钱买	hua qian mai	1000
+可见一斑	ke jian yi ban	1000
+很明显	hen ming xian	1000
+亿美金	yi mei jin	1000
+多长时间	duo chang shi jian	1000
+没人能	mei ren neng	1000
+软件测试	ruan jian ce shi	1000
+新世纪	xin shi ji	1000
+无数个	wu shu ge	1000
+恢复正常	hui fu zheng chang	1000
+亿美元	yi mei yuan	1000
+转化成	zhuan hua cheng	1000
+一辆车	yi liang che	1000
+经济法	jing ji fa	1000
+最高点	zui gao dian	1000
+让玩家	rang wan jia	1000
+管理人员	guan li ren yuan	1000
+个人观点	ge ren guan dian	1000
+护肤品	hu fu pin	1000
+掉下来	diao xia lai	1000
+网络游戏	wang luo you xi	1000
+在历史上	zai li shi shang	1000
+第一句	di yi ju	1000
+小视频	xiao shi pin	1000
+市场需求	shi chang xu qiu	1000
+本科毕业	ben ke bi ye	1000
+背单词	bei dan ci	1000
+新一轮	xin yi lun	1000
+第一节	di yi jie	1000
+交易系统	jiao yi xi tong	1000
+近两年	jin liang nian	1000
+个人感觉	ge ren gan jue	1000
+啥时候	sha shi hou	1000
+打篮球	da lan qiu	1000
+艺术性	yi shu xing	1000
+打不开	da bu kai	1000
+游戏规则	you xi gui ze	1000
+付出代价	fu chu dai jia	1000
+十几万	shi ji wan	1000
+真是太	zhen shi tai	1000
+习惯于	xi guan yu	1000
+试一下	shi yi xia	1000
+第二阶段	di er jie duan	1000
+好多年	hao duo nian	1000
+中年人	zhong nian ren	1000
+数十万	shu shi wan	1000
+上百万	shang bai wan	1000
+经济效益	jing ji xiao yi	1000
+幸福感	xing fu gan	1000
+台湾人	tai wan ren	1000
+成正比	cheng zheng bi	1000
+随之而来	sui zhi er lai	1000
+干干净净	gan gan jing jing	1000
+希腊人	xi la ren	1000
+升级版	sheng ji ban	1000
+真实情况	zhen shi qing kuang	1000
+另一面	ling yi mian	1000
+讲道理	jiang dao li	1000
+会产生	hui chan sheng	1000
+需求量	xu qiu liang	1000
+从根本上	cong gen ben shang	1000
+承担责任	cheng dan ze ren	1000
+这三个	zhe san ge	1000
+太多人	tai duo ren	1000
+不负责任	bu fu ze ren	1000
+第二位	di er wei	1000
+密切相关	mi qie xiang guan	1000
+最常见	zui chang jian	1000
+绝不能	jue bu neng	1000
+近些年	jin xie nian	1000
+即便如此	ji bian ru ci	1000
+带我去	dai wo qu	1000
+随随便便	sui sui bian bian	1000
+第一款	di yi kuan	1000
+攻击性	gong ji xing	1000
+第三部	di san bu	1000
+创业板	chuang ye ban	1000
+入门级	ru men ji	1000
+充分利用	chong fen li yong	1000
+安德森	an de sen	1000
+二十多年	er shi duo nian	1000
+人类文明	ren lei wen ming	1000
+点点头	dian dian tou	1000
+保健品	bao jian pin	1000
+发挥作用	fa hui zuo yong	1000
+不建议	bu jian yi	1000
+值得注意	zhi de zhu yi	1000
+在世界上	zai shi jie shang	1000
+传送门	chuan song men	1000
+远高于	yuan gao yu	1000
+近十年	jin shi nian	1000
+演变成	yan bian cheng	1000
+媒体报道	mei ti bao dao	1000
+十二年	shi er nian	1000
+斯科特	si ke te	1000
+然后就	ran hou jiu	1000
+交通事故	jiao tong shi gu	1000
+非常低	fei chang di	1000
+无异于	wu yi yu	1000
+视觉效果	shi jue xiao guo	1000
+中后期	zhong hou qi	1000
+负面影响	fu mian ying xiang	1000
+高中毕业	gao zhong bi ye	1000
+美少女	mei shao nv	1000
+好好学习	hao hao xue xi	1000
+荷兰人	he lan ren	1000
+管理系统	guan li xi tong	1000
+然后在	ran hou zai	1000
+一千万	yi qian wan	1000
+第一印象	di yi yin xiang	1000
+闭上眼睛	bi shang yan jing	1000
+最后一个	zui hou yi ge	1000
+解决不了	jie jue bu liao	1000
+心理准备	xin li zhun bei	1000
+讲清楚	jiang qing chu	1000
+营业执照	ying ye zhi zhao	1000
+蓬勃发展	peng bo fa zhan	1000
+浓浓的	nong nong de	1000
+非常明显	fei chang ming xian	1000
+昨天晚上	zuo tian wan shang	1000
+不复存在	bu fu cun zai	1000
+微信群	wei xin qun	1000
+节目组	jie mu zu	1000
+世界冠军	shi jie guan jun	1000
+该不该	gai bu gai	1000
+古埃及	gu ai ji	1000
+怎样才能	zen yang cai neng	1000
+基础知识	ji chu zhi shi	1000
+自然环境	zi ran huan jing	1000
+上赛季	shang sai ji	1000
+平均水平	ping jun shui ping	1000
+挑出来	tiao chu lai	1000
+各个方面	ge ge fang mian	1000
+编辑部	bian ji bu	1000
+持续性	chi xu xing	1000
+打广告	da guang gao	1000
+许许多多	xu xu duo duo	1000
+与其说	yu qi shuo	1000
+刚刚开始	gang gang kai shi	1000
+有用吗	you yong ma	1000
+经常出现	jing chang chu xian	1000
+分割线	fen ge xian	1000
+故事情节	gu shi qing jie	1000
+当地政府	dang di zheng fu	1000
+第五次	di wu ci	1000
+宗教信仰	zong jiao xin yang	1000
+右上角	you shang jiao	1000
+高水平	gao shui ping	1000
+普遍认为	pu bian ren wei	1000
+卖出去	mai chu qu	1000
+因果关系	yin guo guan xi	1000
+表达方式	biao da fang shi	1000
+金融学	jin rong xue	1000
+不太会	bu tai hui	1000
+总冠军	zong guan jun	1000
+改编自	gai bian zi	1000
+艺术作品	yi shu zuo pin	1000
+远大于	yuan da yu	1000
+产品设计	chan pin she ji	1000
+具体来说	ju ti lai shuo	1000
+临床试验	lin chuang shi yan	1000
+信息量	xin xi liang	1000
+观众们	guan zhong men	1000
+刑事案件	xing shi an jian	1000
+迟早会	chi zao hui	1000
+回忆起	hui yi qi	1000
+毕业证	bi ye zheng	1000
+八十年代	ba shi nian dai	1000
+一巴掌	yi ba zhang	1000
+几百个	ji bai ge	1000
+察觉到	cha jue dao	1000
+奇怪的是	qi guai de shi	1000
+这两种	zhe liang zhong	1000
+课题组	ke ti zu	1000
+今天下午	jin tian xia wu	1000
+新闻报道	xin wen bao dao	1000
+努力学习	nu li xue xi	1000
+大大提高	da da ti gao	1000
+中国移动	zhong guo yi dong	1000
+深入研究	shen ru yan jiu	1000
+归功于	gui gong yu	1000
+高难度	gao nan du	1000
+仅仅只是	jin jin zhi shi	1000
+难免会	nan mian hui	1000
+公开课	gong kai ke	1000
+选择权	xuan ze quan	1000
+厚厚的	hou hou de	1000
+全自动	quan zi dong	1000
+并不大	bing bu da	1000
+怪怪的	guai guai de	1000
+无一例外	wu yi li wai	1000
+静静地	jing jing de	1000
+第三年	di san nian	1000
+宣传片	xuan chuan pian	1000
+强制性	qiang zhi xing	1000
+进不去	jin bu qu	1000
+三年级	san nian ji	1000
+非常少	fei chang shao	1000
+一季度	yi ji du	1000
+给我们	gei wo men	1000
+买回来	mai hui lai	1000
+工程学院	gong cheng xue yuan	1000
+放进去	fang jin qu	1000
+二十万	er shi wan	1000
+聊天记录	liao tian ji lu	1000
+四六级	si liu ji	1000
+非常复杂	fei chang fu za	1000
+五十年	wu shi nian	1000
+不如说	bu ru shuo	1000
+每分钟	mei fen zhong	1000
+两本书	liang ben shu	1000
+伪装成	wei zhuang cheng	1000
+想得到	xiang de dao	1000
+好久没	hao jiu mei	1000
+一年级	yi nian ji	1000
+打个比方	da ge bi fang	1000
+远远不够	yuan yuan bu gou	1000
+结果显示	jie guo xian shi	1000
+经历过	jing li guo	1000
+食品安全	shi pin an quan	1000
+心理咨询	xin li zi xun	1000
+误认为	wu ren wei	1000
+别以为	bie yi wei	1000
+沉迷于	chen mi yu	1000
+并非如此	bing fei ru ci	1000
+总成绩	zong cheng ji	1000
+营业部	ying ye bu	1000
+工商局	gong shang ju	1000
+系统化	xi tong hua	1000
+除此以外	chu ci yi wai	1000
+看不下去	kan bu xia qu	1000
+编程语言	bian cheng yu yan	1000
+一大半	yi da ban	1000
+受制于	shou zhi yu	1000
+强烈建议	qiang lie jian yi	1000
+新鲜感	xin xian gan	1000
+以下几点	yi xia ji dian	1000
+第二遍	di er bian	1000
+啥意思	sha yi si	1000
+关注点	guan zhu dian	1000
+曾多次	ceng duo ci	1000
+相似之处	xiang si zhi chu	1000
+几百块	ji bai kuai	1000
+金融服务	jin rong fu wu	1000
+智能化	zhi neng hua	1000
+两三天	liang san tian	1000
+明明白白	ming ming bai bai	1000
+发展趋势	fa zhan qu shi	1000
+聊聊天	liao liao tian	1000
+系列赛	xi lie sai	1000
+全家人	quan jia ren	1000
+切入点	qie ru dian	1000
+合法权益	he fa quan yi	1000
+满脑子	man nao zi	1000
+搞不清楚	gao bu qing chu	1000
+最高峰	zui gao feng	1000
+学术研究	xue shu yan jiu	1000
+不超过	bu chao guo	1000
+信息安全	xin xi an quan	1000
+转变成	zhuan bian cheng	1000
+如此一来	ru ci yi lai	1000
+判决书	pan jue shu	1000
+让你在	rang ni zai	1000
+这两年	zhe liang nian	1000
+控制系统	kong zhi xi tong	1000
+这些年来	zhe xie nian lai	1000
+主营业务	zhu ying ye wu	1000
+颁奖典礼	ban jiang dian li	1000
+新专辑	xin zhuan ji	1000
+球场上	qiu chang shang	1000
+持有者	chi you zhe	1000
+一百多	yi bai duo	1000
+理财产品	li cai chan pin	1000
+复杂度	fu za du	1000
+毕业论文	bi ye lun wen	1000
+无法忍受	wu fa ren shou	1000
+化学物质	hua xue wu zhi	1000
+东北部	dong bei bu	1000
+轻轻松松	qing qing song song	1000
+侧重于	ce zhong yu	1000
+四十年	si shi nian	1000
+不尽相同	bu jin xiang tong	1000
+没用过	mei yong guo	1000
+积极参与	ji ji can yu	1000
+总体而言	zong ti er yan	1000
+同一时间	tong yi shi jian	1000
+成本低	cheng ben di	1000
+在校生	zai xiao sheng	1000
+上个世纪	shang ge shi ji	1000
+如图所示	ru tu suo shi	1000
+某种程度	mou zhong cheng du	1000
+捕捉到	bu zhuo dao	1000
+电动汽车	dian dong qi che	1000
+回想起来	hui xiang qi lai	1000
+全明星	quan ming xing	1000
+这里面	zhe li mian	1000
+本职工作	ben zhi gong zuo	1000
+普遍存在	pu bian cun zai	1000
+完全相同	wan quan xiang tong	1000
+好孩子	hao hai zi	1000
+电影里	dian ying li	1000
+配不上	pei bu shang	1000
+降低成本	jiang di cheng ben	1000
+角落里	jiao luo li	1000
+带回家	dai hui jia	1000
+结构化	jie gou hua	1000
+中国区	zhong guo qu	1000
+十八年	shi ba nian	1000
+销售量	xiao shou liang	1000
+美国大学	mei guo da xue	1000
+表达出来	biao da chu lai	1000
+一封信	yi feng xin	1000
+自由人	zi you ren	1000
+大屏幕	da ping mu	1000
+给他们	gei ta men	1000
+德国队	de guo dui	1000
+休息时间	xiu xi shi jian	1000
+膝关节	xi guan jie	1000
+得出结论	de chu jie lun	1000
+嘿嘿嘿	hei hei hei	1000
+价格便宜	jia ge pian yi	1000
+与其说是	yu qi shuo shi	1000
+实际操作	shi ji cao zuo	1000
+就读于	jiu du yu	1000
+很感兴趣	hen gan xing qu	1000
+尽量避免	jin liang bi mian	1000
+敏感度	min gan du	1000
+影视作品	ying shi zuo pin	1000
+后半段	hou ban duan	1000
+中华书局	zhong hua shu ju	1000
+右下角	you xia jiao	1000
+管理局	guan li ju	1000
+东北地区	dong bei di qu	1000
+发行量	fa xing liang	1000
+必定会	bi ding hui	1000
+集团公司	ji tuan gong si	1000
+两者之间	liang zhe zhi jian	1000
+虚拟世界	xu ni shi jie	1000
+近现代	jin xian dai	1000
+第二章	di er zhang	1000
+意外险	yi wai xian	1000
+理论知识	li lun zhi shi	1000
+文化产业	wen hua chan ye	1000
+没人管	mei ren guan	1000
+看不上	kan bu shang	1000
+项目经理	xiang mu jing li	1000
+动画电影	dong hua dian ying	1000
+第三章	di san zhang	1000
+坐飞机	zuo fei ji	1000
+交易量	jiao yi liang	1000
+交易平台	jiao yi ping tai	1000
+以下内容	yi xia nei rong	1000
+先不说	xian bu shuo	1000
+一两天	yi liang tian	1000
+有别于	you bie yu	1000
+中小型	zhong xiao xing	1000
+技术含量	ji shu han liang	1000
+对外开放	dui wai kai fang	1000
+身体素质	shen ti su zhi	1000
+人大代表	ren da dai biao	1000
+大半年	da ban nian	1000
+软件工程	ruan jian gong cheng	1000
+净资产	jing zi chan	1000
+期末考试	qi mo kao shi	1000
+够不够	gou bu gou	1000
+副局长	fu ju zhang	1000
+排名第	pai ming di	1000
+长篇大论	chang pian da lun	1000
+段时间	duan shi jian	1000
+经常会	jing chang hui	1000
+更为重要	geng wei zhong yao	1000
+另一家	ling yi jia	1000
+大打折扣	da da zhe kou	1000
+各有不同	ge you bu tong	1000
+公立医院	gong li yi yuan	1000
+财政收入	cai zheng shou ru	1000
+九十年代	jiu shi nian dai	1000
+意义上	yi yi shang	1000
+第二类	di er lei	1000
+常见于	chang jian yu	1000
+家庭教育	jia ting jiao yu	1000
+现代医学	xian dai yi xue	1000
+好得多	hao de duo	1000
+充分发挥	chong fen fa hui	1000
+冷静下来	leng jing xia lai	1000
+阴阳师	yin yang shi	1000
+二十四	er shi si	1000
+大儿子	da er zi	1000
+不如说是	bu ru shuo shi	1000
+大大增加	da da zeng jia	1000
+最底层	zui di ceng	1000
+英文名	ying wen ming	1000
+吃完饭	chi wan fan	1000
+盈利模式	ying li mo shi	1000
+第一件	di yi jian	1000
+爬起来	pa qi lai	1000
+一两次	yi liang ci	1000
+职业道德	zhi ye dao de	1000
+说得好	shuo de hao	1000
+一万多	yi wan duo	1000
+广告公司	guang gao gong si	1000
+老实人	lao shi ren	1000
+反对者	fan dui zhe	1000
+中文字幕	zhong wen zi mu	1000
+基本工资	ji ben gong zi	1000
+万人次	wan ren ci	1000
+关注度	guan zhu du	1000
+仔细观察	zi xi guan cha	1000
+中英文	zhong ying wen	1000
+用人单位	yong ren dan wei	1000
+统治阶级	tong zhi jie ji	1000
+尽全力	jin quan li	1000
+研究室	yan jiu shi	1000
+年轻一代	nian qing yi dai	1000
+发邮件	fa you jian	1000
+一天天	yi tian tian	1000
+这一个	zhe yi ge	1000
+古建筑	gu jian zhu	1000
+监管部门	jian guan bu men	1000
+爷爷奶奶	ye ye nai nai	1000
+游牧民族	you mu min zu	1000
+调查报告	diao cha bao gao	1000
+最高分	zui gao fen	1000
+这么晚	zhe me wan	1000
+关键性	guan jian xing	1000
+随身携带	sui shen xie dai	1000
+一棵树	yi ke shu	1000
+经常性	jing chang xing	1000
+十几分钟	shi ji fen zhong	1000
+不知情	bu zhi qing	1000
+十二点	shi er dian	1000
+第一类	di yi lei	1000
+咨询师	zi xun shi	1000
+第一点	di yi dian	1000
+建筑设计	jian zhu she ji	1000
+看得懂	kan de dong	1000
+比较严重	bi jiao yan zhong	1000
+一千多	yi qian duo	1000
+想尽办法	xiang jin ban fa	1000
+大学教授	da xue jiao shou	1000
+第二集	di er ji	1000
+十三年	shi san nian	1000
+大事记	da shi ji	1000
+左上角	zuo shang jiao	1000
+想不出	xiang bu chu	1000
+记忆里	ji yi li	1000
+中华文化	zhong hua wen hua	1000
+中医药	zhong yi yao	1000
+在我心中	zai wo xin zhong	1000
+心路历程	xin lu li cheng	1000
+数据量	shu ju liang	1000
+做什么	zuo shen me	1000
+马路上	ma lu shang	1000
+十几岁	shi ji sui	1000
+第二期	di er qi	1000
+聚集地	ju ji di	1000
+生活习惯	sheng huo xi guan	1000
+不成问题	bu cheng wen ti	1000
+还不够	hai bu gou	1000
+高等院校	gao deng yuan xiao	1000
+倒不如	dao bu ru	1000
+安安静静	an an jing jing	1000
+开了个	kai le ge	1000
+网络平台	wang luo ping tai	1000
+经理人	jing li ren	1000
+称不上	cheng bu shang	1000
+用户数	yong hu shu	1000
+宫颈癌	gong jing ai	1000
+归咎于	gui jiu yu	1000
+想不起来	xiang bu qi lai	1000
+大大降低	da da jiang di	1000
+另一端	ling yi duan	1000
+不值一提	bu zhi yi ti	1000
+投资方	tou zi fang	1000
+从何而来	cong he er lai	1000
+远不如	yuan bu ru	1000
+平衡点	ping heng dian	1000
+各个领域	ge ge ling yu	1000
+凭借着	ping jie zhe	1000
+医疗机构	yi liao ji gou	1000
+局外人	ju wai ren	1000
+悄悄地	qiao qiao de	1000
+独立思考	du li si kao	1000
+来来来	lai lai lai	1000
+比较复杂	bi jiao fu za	1000
+亲密关系	qin mi guan xi	1000
+毫无关系	hao wu guan xi	1000
+自由选择	zi you xuan ze	1000
+停不下来	ting bu xia lai	1000
+可说是	ke shuo shi	1000
+自动识别	zi dong shi bie	1000
+英语水平	ying yu shui ping	1000
+数学系	shu xue xi	1000
+数百年	shu bai nian	1000
+学生们	xue sheng men	1000
+其实不然	qi shi bu ran	1000
+国家标准	guo jia biao zhun	1000
+物理系	wu li xi	1000
+教育资源	jiao yu zi yuan	1000
+万英镑	wan ying bang	1000
+兴趣爱好	xing qu ai hao	1000
+中长期	zhong chang qi	1000
+二年级	er nian ji	1000
+省政府	sheng zheng fu	1000
+优越性	you yue xing	1000
+信不信	xin bu xin	1000
+控制力	kong zhi li	1000
+真实世界	zhen shi shi jie	1000
+一个班	yi ge ban	1000
+买得起	mai de qi	1000
+技术水平	ji shu shui ping	1000
+第三位	di san wei	1000
+小儿子	xiao er zi	1000
+饱和度	bao he du	1000
+共同努力	gong tong nu li	1000
+亲戚朋友	qin qi peng you	1000
+一条街	yi tiao jie	1000
+音乐人	yin yue ren	1000
+心理压力	xin li ya li	1000
+吐出来	tu chu lai	1000
+老祖宗	lao zu zong	1000
+能看懂	neng kan dong	1000
+即使如此	ji shi ru ci	1000
+复仇者	fu chou zhe	1000
+很不错	hen bu cuo	1000
+一条线	yi tiao xian	1000
+万年前	wan nian qian	1000
+角色扮演	jue se ban yan	1000
+平均分	ping jun fen	1000
+商品房	shang pin fang	1000
+不在少数	bu zai shao shu	1000
+参考价值	can kao jia zhi	1000
+静静的	jing jing de	1000
+整体性	zheng ti xing	1000
+市场部	shi chang bu	1000
+并不比	bing bu bi	1000
+流行歌曲	liu xing ge qu	1000
+中国大学	zhong guo da xue	1000
+认真对待	ren zhen dui dai	1000
+小东西	xiao dong xi	1000
+十余年	shi yu nian	1000
+接电话	jie dian hua	1000
+关键因素	guan jian yin su	1000
+受限于	shou xian yu	1000
+可比性	ke bi xing	1000
+项目组	xiang mu zu	1000
+交界处	jiao jie chu	1000
+下结论	xia jie lun	1000
+信托公司	xin tuo gong si	1000
+多得多	duo de duo	1000
+不管怎么	bu guan zen me	1000
+记下来	ji xia lai	1000
+数千年	shu qian nian	1000
+维克多	wei ke duo	1000
+取得成功	qu de cheng gong	1000
+出了名	chu le ming	1000
+设计图	she ji tu	1000
+十一点	shi yi dian	1000
+打造出	da zao chu	1000
+个人资料	ge ren zi liao	1000
+学习成绩	xue xi cheng ji	1000
+半年前	ban nian qian	1000
+最佳影片	zui jia ying pian	1000
+非理性	fei li xing	1000
+生命体	sheng ming ti	1000
+统计局	tong ji ju	1000
+不影响	bu ying xiang	1000
+从头开始	cong tou kai shi	1000
+十一年	shi yi nian	1000
+历史记录	li shi ji lu	1000
+聊一聊	liao yi liao	1000
+女主播	nv zhu bo	1000
+参加考试	can jia kao shi	1000
+关联性	guan lian xing	1000
+然后把	ran hou ba	1000
+打麻将	da ma jiang	1000
+事业部	shi ye bu	1000
+看电影	kan dian ying	1000
+准确度	zhun que du	1000
+戴眼镜	dai yan jing	1000
+根本性	gen ben xing	1000
+技术支持	ji shu zhi chi	1000
+三十万	san shi wan	1000
+党委书记	dang wei shu ji	1000
+主动性	zhu dong xing	1000
+被忽视	bei hu shi	1000
+五十万	wu shi wan	1000
+交通运输	jiao tong yun shu	1000
+表现形式	biao xian xing shi	1000
+有足够	you zu gou	1000
+不如意	bu ru yi	1000
+出不来	chu bu lai	1000
+逻辑思维	luo ji si wei	1000
+香香的	xiang xiang de	1000
+招商银行	zhao shang yin hang	1000
+娱乐性	yu le xing	1000
+最喜欢	zui xi huan	1000
+凌驾于	ling jia yu	1000
+工业界	gong ye jie	1000
+文化部	wen hua bu	1000
+团结起来	tuan jie qi lai	1000
+正因如此	zheng yin ru ci	1000
+做广告	zuo guang gao	1000
+不足之处	bu zu zhi chu	1000
+发工资	fa gong zi	1000
+金融体系	jin rong ti xi	1000
+最让人	zui rang ren	1000
+第四天	di si tian	1000
+教学质量	jiao xue zhi liang	1000
+小分队	xiao fen dui	1000
+价格上涨	jia ge shang zhang	1000
+广为流传	guang wei liu chuan	1000
+散发出	san fa chu	1000
+趣味性	qu wei xing	1000
+这两点	zhe liang dian	1000
+广告费	guang gao fei	1000
+挺不错	ting bu cuo	1000
+舒适度	shu shi du	1000
+沃尔特	wo er te	1000
+医药费	yi yao fei	1000
+一节课	yi jie ke	1000
+推特上	tui te shang	1000
+跑过来	pao guo lai	1000
+价格比	jia ge bi	1000
+一毛钱	yi mao qian	1000
+十七年	shi qi nian	1000
+二等奖	er deng jiang	1000
+重大事件	zhong da shi jian	1000
+不听话	bu ting hua	1000
+建筑面积	jian zhu mian ji	1000
+一切顺利	yi qie shun li	1000
+踢足球	ti zu qiu	1000
+格里芬	ge li fen	1000
+法律法规	fa lv fa gui	1000
+这东西	zhe dong xi	1000
+几千块	ji qian kuai	1000
+业余时间	ye yu shi jian	1000
+另一侧	ling yi ce	1000
+专升本	zhuan sheng ben	1000
+没见过	mei jian guo	1000
+出货量	chu huo liang	1000
+美国公司	mei guo gong si	1000
+谈一谈	tan yi tan	1000
+从未见过	cong wei jian guo	1000
+一小块	yi xiao kuai	1000
+没人敢	mei ren gan	1000
+公共场合	gong gong chang he	1000
+投入使用	tou ru shi yong	1000
+五百万	wu bai wan	1000
+查出来	cha chu lai	1000
+美国市场	mei guo shi chang	1000
+再进一步	zai jin yi bu	1000
+近几年来	jin ji nian lai	1000
+小家伙	xiao jia huo	1000
+想当年	xiang dang nian	1000
+干不了	gan bu liao	1000
+服务端	fu wu duan	1000
+节奏感	jie zou gan	1000
+优惠政策	you hui zheng ce	1000
+挖出来	wa chu lai	1000
+品牌形象	pin pai xing xiang	1000
+艺术创作	yi shu chuang zuo	1000
+我们将	wo men jiang	1000
+民国时期	min guo shi qi	1000
+大力支持	da li zhi chi	1000
+运动量	yun dong liang	1000
+电影版	dian ying ban	1000
+第一版	di yi ban	1000
+认认真真	ren ren zhen zhen	1000
+有血有肉	you xue you rou	1000
+计划书	ji hua shu	1000
+发消息	fa xiao xi	1000
+大幅提高	da fu ti gao	1000
+更是如此	geng shi ru ci	1000
+有效率	you xiao lv	1000
+大得多	da de duo	1000
+感谢您	gan xie nin	1000
+老师们	lao shi men	1000
+挡不住	dang bu zhu	1000
+保险业	bao xian ye	1000
+资金来源	zi jin lai yuan	1000
+其他同学	qi ta tong xue	1000
+服装设计	fu zhuang she ji	1000
+非常重视	fei chang zhong shi	1000
+成功率	cheng gong lv	1000
+南方人	nan fang ren	1000
+时间里	shi jian li	1000
+十四年	shi si nian	1000
+二十八	er shi ba	1000
+餐桌上	can zhuo shang	1000
+工商管理	gong shang guan li	1000
+经济损失	jing ji sun shi	1000
+当代艺术	dang dai yi shu	1000
+劳动法	lao dong fa	1000
+风景区	feng jing qu	1000
+运输机	yun shu ji	1000
+革命者	ge ming zhe	1000
+观察到	guan cha dao	1000
+不允许	bu yun xu	1000
+好多好多	hao duo hao duo	1000
+第六次	di liu ci	1000
+高高的	gao gao de	1000
+完成度	wan cheng du	1000
+进不了	jin bu liao	1000
+长此以往	chang ci yi wang	1000
+医学生	yi xue sheng	1000
+在政治上	zai zheng zhi shang	1000
+心理医生	xin li yi sheng	1000
+最爱的	zui ai de	1000
+中小学生	zhong xiao xue sheng	1000
+这么回事	zhe me hui shi	1000
+当一个	dang yi ge	1000
+不放过	bu fang guo	1000
+从上到下	cong shang dao xia	1000
+精神分裂	jing shen fen lie	1000
+中华文明	zhong hua wen ming	1000
+不晓得	bu xiao de	1000
+认同感	ren tong gan	1000
+第四代	di si dai	1000
+预料到	yu liao dao	1000
+第一任	di yi ren	1000
+文件系统	wen jian xi tong	1000
+暴露出	bao lu chu	1000
+小圈子	xiao quan zi	1000
+如是说	ru shi shuo	1000
+多公里	duo gong li	1000
+获得成功	huo de cheng gong	1000
+注册资本	zhu ce zi ben	1000
+陈先生	chen xian sheng	1000
+第一遍	di yi bian	1000
+这两项	zhe liang xiang	1000
+问题所在	wen ti suo zai	1000
+发表声明	fa biao sheng ming	1000
+哪几个	na ji ge	1000
+弹钢琴	tan gang qin	1000
+挑战性	tiao zhan xing	1000
+信息流	xin xi liu	1000
+没吃过	mei chi guo	1000
+这道题	zhe dao ti	1000
+西海岸	xi hai an	1000
+拍下来	pai xia lai	1000
+薄薄的	bao bao de	1000
+另一名	ling yi ming	1000
+服务中心	fu wu zhong xin	1000
+喝一杯	he yi bei	1000
+归结为	gui jie wei	1000
+依赖性	yi lai xing	1000
+泰国人	tai guo ren	1000
+不同之处	bu tong zhi chu	1000
+汽车行业	qi che hang ye	1000
+金融公司	jin rong gong si	1000
+财务管理	cai wu guan li	1000
+最大值	zui da zhi	1000
+写信给	xie xin gei	1000
+更让人	geng rang ren	1000
+高素质	gao su zhi	1000
+电子音乐	dian zi yin yue	1000
+谢谢您	xie xie nin	1000
+思考问题	si kao wen ti	1000
+拿不出	na bu chu	1000
+系统工程	xi tong gong cheng	1000
+广泛应用	guang fan ying yong	1000
+打了个	da le ge	1000
+有害物质	you hai wu zhi	1000
+手机游戏	shou ji you xi	1000
+第三点	di san dian	1000
+体育课	ti yu ke	1000
+科研成果	ke yan cheng guo	1000
+场比赛	chang bi sai	1000
+银行存款	yin hang cun kuan	1000
+音乐风格	yin yue feng ge	1000
+非专业	fei zhuan ye	1000
+认可度	ren ke du	1000
+实验性	shi yan xing	1000
+连在一起	lian zai yi qi	1000
+遇到困难	yu dao kun nan	1000
+观赏性	guan shang xing	1000
+甜甜的	tian tian de	1000
+少数几个	shao shu ji ge	1000
+二十五	er shi wu	1000
+决定权	jue ding quan	1000
+波兰人	bo lan ren	1000
+小宝宝	xiao bao bao	1000
+科技进步	ke ji jin bu	1000
+摇摇头	yao yao tou	1000
+上下游	shang xia you	1000
+词汇量	ci hui liang	1000
+音乐作品	yin yue zuo pin	1000
+说一说	shuo yi shuo	1000
+试图用	shi tu yong	1000
+发生冲突	fa sheng chong tu	1000
+同学会	tong xue hui	1000
+符合条件	fu he tiao jian	1000
+渗透到	shen tou dao	1000
+临死前	lin si qian	1000
+心理疾病	xin li ji bing	1000
+换衣服	huan yi fu	1000
+中文翻译	zhong wen fan yi	1000
+忠诚度	zhong cheng du	1000
+知名品牌	zhi ming pin pai	1000
+生存空间	sheng cun kong jian	1000
+若干个	ruo gan ge	1000
+买房子	mai fang zi	1000
+广为人知	guang wei ren zhi	1000
+掉下去	diao xia qu	1000
+同质化	tong zhi hua	1000
+旅游局	lv you ju	1000
+很久很久	hen jiu hen jiu	1000
+艺术类	yi shu lei	1000
+攻击者	gong ji zhe	1000
+打基础	da ji chu	1000
+不然的话	bu ran de hua	1000
+史蒂芬	shi di fen	1000
+究其原因	jiu qi yuan yin	1000
+记笔记	ji bi ji	1000
+一顿饭	yi dun fan	1000
+无所畏惧	wu suo wei ju	1000
+左下角	zuo xia jiao	1000
+银行贷款	yin hang dai kuan	1000
+高密度	gao mi du	1000
+醒过来	xing guo lai	1000
+短短的	duan duan de	1000
+人太多	ren tai duo	1000
+不良反应	bu liang fan ying	1000
+中文系	zhong wen xi	1000
+哈工大	ha gong da	1000
+坦白说	tan bai shuo	1000
+弥漫着	mi man zhe	1000
+守护者	shou hu zhe	1000
+生意人	sheng yi ren	1000
+迫切需要	po qie xu yao	1000
+希腊神话	xi la shen hua	1000
+司法解释	si fa jie shi	1000
+最新版	zui xin ban	1000
+搞不定	gao bu ding	1000
+本科专业	ben ke zhuan ye	1000
+在技术上	zai ji shu shang	1000
+脚步声	jiao bu sheng	1000
+许多年	xu duo nian	1000
+非常简单	fei chang jian dan	1000
+一体机	yi ti ji	1000
+坏习惯	huai xi guan	1000
+专利申请	zhuan li shen qing	1000
+没有勇气	mei you yong qi	1000
+最后是	zui hou shi	1000
+分析方法	fen xi fang fa	1000
+在实践中	zai shi jian zhong	1000
+完全免费	wan quan mian fei	1000
+第一周	di yi zhou	1000
+越多越好	yue duo yue hao	1000
+越来越近	yue lai yue jin	1000
+韩国队	han guo dui	1000
+抗氧化	kang yang hua	1000
+主管部门	zhu guan bu men	1000
+需不需要	xu bu xu yao	1000
+做作业	zuo zuo ye	1000
+月工资	yue gong zi	1000
+保持一致	bao chi yi zhi	1000
+高颜值	gao yan zhi	1000
+辩护律师	bian hu lv shi	1000
+接受度	jie shou du	1000
+抢走了	qiang zou le	1000
+使用寿命	shi yong shou ming	1000
+电路板	dian lu ban	1000
+女歌手	nv ge shou	1000
+每一项	mei yi xiang	1000
+无法解释	wu fa jie shi	1000
+势必会	shi bi hui	1000
+时代背景	shi dai bei jing	1000
+小天使	xiao tian shi	1000
+意义的	yi yi de	1000
+一定量	yi ding liang	1000
+几十亿	ji shi yi	1000
+尽量少	jin liang shao	1000
+传统意义	chuan tong yi yi	1000
+守望者	shou wang zhe	1000
+下学期	xia xue qi	1000
+广播电视	guang bo dian shi	1000
+科幻片	ke huan pian	1000
+山脚下	shan jiao xia	1000
+李先生	li xian sheng	1000
+一丝丝	yi si si	1000
+挑战赛	tiao zhan sai	1000
+十六年	shi liu nian	1000
+中科大	zhong ke da	1000
+麦克斯	mai ke si	1000
+坐落于	zuo luo yu	1000
+替换成	ti huan cheng	1000
+无差别	wu cha bie	1000
+关系密切	guan xi mi qie	1000
+必然性	bi ran xing	1000
+有理有据	you li you ju	1000
+第二款	di er kuan	1000
+实验班	shi yan ban	1000
+科学性	ke xue xing	1000
+衍生品	yan sheng pin	1000
+真心话	zhen xin hua	1000
+面向对象	mian xiang dui xiang	1000
+相匹配	xiang pi pei	1000
+加拿大人	jia na da ren	1000
+最出色	zui chu se	1000
+这一波	zhe yi bo	1000
+第三阶段	di san jie duan	1000
+国际版	guo ji ban	1000
+冷冰冰	leng bing bing	1000
+之日起	zhi ri qi	1000
+目的性	mu di xing	1000
+不容忽视	bu rong hu shi	1000
+文章内容	wen zhang nei rong	1000
+拍照片	pai zhao pian	1000
+执行者	zhi xing zhe	1000
+前三名	qian san ming	1000
+欧美国家	ou mei guo jia	1000
+流露出	liu lu chu	1000
+管理制度	guan li zhi du	1000
+完全符合	wan quan fu he	1000
+逻辑性	luo ji xing	1000
+最低价	zui di jia	1000
+高浓度	gao nong du	1000
+吃晚饭	chi wan fan	1000
+越南人	yue nan ren	1000
+到哪去	dao na qu	1000
+学术论文	xue shu lun wen	1000
+不单单是	bu dan dan shi	1000
+在短期内	zai duan qi nei	1000
+说不清楚	shuo bu qing chu	1000
+耍流氓	shua liu mang	1000
+人物形象	ren wu xing xiang	1000
+发送给	fa song gei	1000
+西北地区	xi bei di qu	1000
+航空航天	hang kong hang tian	1000
+农场主	nong chang zhu	1000
+理论体系	li lun ti xi	1000
+多层次	duo ceng ci	1000
+列出来	lie chu lai	1000
+个位数	ge wei shu	1000
+十九世纪	shi jiu shi ji	1000
+吓了一跳	xia le yi tiao	1000
+大功率	da gong lv	1000
+一个半月	yi ge ban yue	1000
+比得上	bi de shang	1000
+社会秩序	she hui zhi xu	1000
+男演员	nan yan yuan	1000
+金融中心	jin rong zhong xin	1000
+犯罪率	fan zui lv	1000
+签合同	qian he tong	1000
+只在乎	zhi zai hu	1000
+完全一致	wan quan yi zhi	1000
+老房子	lao fang zi	1000
+而产生	er chan sheng	1000
+演奏家	yan zou jia	1000
+来来回回	lai lai hui hui	1000
+呼吸困难	hu xi kun nan	1000
+西南地区	xi nan di qu	1000
+提取物	ti qu wu	1000
+几本书	ji ben shu	1000
+行为人	xing wei ren	1000
+最舒服	zui shu fu	1000
+体育老师	ti yu lao shi	1000
+控制不了	kong zhi bu liao	1000
+破坏力	po huai li	1000
+购房者	gou fang zhe	1000
+无穷的	wu qiong de	1000
+电子化	dian zi hua	1000
+受益者	shou yi zhe	1000
+决不能	jue bu neng	1000
+严格执行	yan ge zhi xing	1000
+心理治疗	xin li zhi liao	1000
+终究会	zhong jiu hui	1000
+尼古拉斯	ni gu la si	1000
+海洋生物	hai yang sheng wu	1000
+从无到有	cong wu dao you	1000
+教务处	jiao wu chu	1000
+专业技能	zhuan ye ji neng	1000
+统计分析	tong ji fen xi	1000
+几块钱	ji kuai qian	1000
+充满活力	chong man huo li	1000
+近三年	jin san nian	1000
+第一道	di yi dao	1000
+简简单单	jian jian dan dan	1000
+心理素质	xin li su zhi	1000
+扮演着	ban yan zhe	1000
+美国队	mei guo dui	1000
+半个世纪	ban ge shi ji	1000
+睡觉时	shui jiao shi	1000
+老同志	lao tong zhi	1000
+正式版	zheng shi ban	1000
+关键问题	guan jian wen ti	1000
+不好玩	bu hao wan	1000
+免费版	mian fei ban	1000
+包容性	bao rong xing	1000
+夹杂着	jia za zhe	1000
+第一卷	di yi juan	1000
+违法犯罪	wei fa fan zui	1000
+大酒店	da jiu dian	1000
+原以为	yuan yi wei	1000
+下雨天	xia yu tian	1000
+医学界	yi xue jie	1000
+大家族	da jia zu	1000
+封闭式	feng bi shi	1000
+利用率	li yong lv	1000
+下一场	xia yi chang	1000
+研究会	yan jiu hui	1000
+司法考试	si fa kao shi	1000
+几十块	ji shi kuai	1000
+连接起来	lian jie qi lai	1000
+证券化	zheng quan hua	1000
+损失惨重	sun shi can zhong	1000
+各种类型	ge zhong lei xing	1000
+小女儿	xiao nv er	1000
+寄希望于	ji xi wang yu	1000
+中心思想	zhong xin si xiang	1000
+无法自拔	wu fa zi ba	1000
+全系列	quan xi lie	1000
+集中精力	ji zhong jing li	1000
+第五章	di wu zhang	1000
+从那以后	cong na yi hou	1000
+文科生	wen ke sheng	1000
+喜不喜欢	xi bu xi huan	1000
+不断扩大	bu duan kuo da	1000
+工程技术	gong cheng ji shu	1000
+有三个	you san ge	1000
+雅各布	ya ge bu	1000
+日日夜夜	ri ri ye ye	1000
+两百万	liang bai wan	1000
+再次出现	zai ci chu xian	1000
+威尔斯	wei er si	1000
+计算方法	ji suan fang fa	1000
+十周年	shi zhou nian	1000
+基本知识	ji ben zhi shi	1000
+独特性	du te xing	1000
+发生过	fa sheng guo	1000
+明确规定	ming que gui ding	1000
+前些年	qian xie nian	1000
+多线程	duo xian cheng	1000
+好好学	hao hao xue	1000
+说不出来	shuo bu chu lai	1000
+主要矛盾	zhu yao mao dun	1000
+在校学生	zai xiao xue sheng	1000
+安全部	an quan bu	1000
+第四步	di si bu	1000
+喜羊羊	xi yang yang	1000
+赛亚人	sai ya ren	1000
+静下心来	jing xia xin lai	1000
+国家机关	guo jia ji guan	1000
+后现代	hou xian dai	1000
+找不出	zhao bu chu	1000
+彼此之间	bi ci zhi jian	1000
+不断进步	bu duan jin bu	1000
+女明星	nv ming xing	1000
+基础性	ji chu xing	1000
+财务报表	cai wu bao biao	1000
+祝你们	zhu ni men	1000
+格莱美	ge lai mei	1000
+甘道夫	gan dao fu	1000
+曾一度	ceng yi du	1000
+极其重要	ji qi zhong yao	1000
+个人利益	ge ren li yi	1000
+第三集	di san ji	1000
+严格控制	yan ge kong zhi	1000
+平均年龄	ping jun nian ling	1000
+正义感	zheng yi gan	1000
+党组织	dang zu zhi	1000
+十九年	shi jiu nian	1000
+制作组	zhi zuo zu	1000
+问卷调查	wen juan diao cha	1000
+始终保持	shi zhong bao chi	1000
+理工学院	li gong xue yuan	1000
+中文名	zhong wen ming	1000
+没话说	mei hua shuo	1000
+大胡子	da hu zi	1000
+公司员工	gong si yuan gong	1000
+并不认为	bing bu ren wei	1000
+电力系统	dian li xi tong	1000
+速度慢	su du man	1000
+课程内容	ke cheng nei rong	1000
+老友记	lao you ji	1000
+大乱斗	da luan dou	1000
+不出意外	bu chu yi wai	1000
+管理工作	guan li gong zuo	1000
+行政处罚	xing zheng chu fa	1000
+坐火车	zuo huo che	1000
+成功人士	cheng gong ren shi	1000
+奇奇怪怪	qi qi guai guai	1000
+商业价值	shang ye jia zhi	1000
+终极目标	zhong ji mu biao	1000
+同行业	tong hang ye	1000
+博士论文	bo shi lun wen	1000
+无论怎样	wu lun zen yang	1000
+文件名	wen jian ming	1000
+坐地铁	zuo di tie	1000
+给你个	gei ni ge	1000
+背负着	bei fu zhe	1000
+人力物力	ren li wu li	1000
+高智商	gao zhi shang	1000
+上一年	shang yi nian	1000
+前前后后	qian qian hou hou	1000
+好开心	hao kai xin	1000
+经济社会	jing ji she hui	1000
+高年级	gao nian ji	1000
+普通家庭	pu tong jia ting	1000
+城市群	cheng shi qun	1000
+语言表达	yu yan biao da	1000
+这一关	zhe yi guan	1000
+成不了	cheng bu liao	1000
+监事会	jian shi hui	1000
+做好事	zuo hao shi	1000
+历史系	li shi xi	1000
+菲尔德	fei er de	1000
+社会制度	she hui zhi du	1000
+三十多年	san shi duo nian	1000
+巅峰期	dian feng qi	1000
+一大笔钱	yi da bi qian	1000
+在后面	zai hou mian	1000
+某件事	mou jian shi	1000
+一字一句	yi zi yi ju	1000
+周年纪念	zhou nian ji nian	1000
+今年夏天	jin nian xia tian	1000
+死死的	si si de	1000
+不难理解	bu nan li jie	1000
+配置文件	pei zhi wen jian	1000
+喝啤酒	he pi jiu	1000
+零售业	ling shou ye	1000
+皮卡丘	pi ka qiu	1000
+发展史	fa zhan shi	1000
+带你去	dai ni qu	1000
+滚雪球	gun xue qiu	1000
+降下来	jiang xia lai	1000
+一百多年	yi bai duo nian	1000
+最开始	zui kai shi	1000
+今年年初	jin nian nian chu	1000
+产品质量	chan pin zhi liang	1000
+财务状况	cai wu zhuang kuang	1000
+先进性	xian jin xing	1000
+保险金	bao xian jin	1000
+小星星	xiao xing xing	1000
+文艺片	wen yi pian	1000
+一切正常	yi qie zheng chang	1000
+商业性	shang ye xing	1000
+好时机	hao shi ji	1000
+提问者	ti wen zhe	1000
+国际金融	guo ji jin rong	1000
+第四部	di si bu	1000
+去年同期	qu nian tong qi	1000
+安全隐患	an quan yin huan	1000
+理解能力	li jie neng li	1000
+一周年	yi zhou nian	1000
+归属于	gui shu yu	1000
+新产品	xin chan pin	1000
+表达能力	biao da neng li	1000
+成功者	cheng gong zhe	1000
+职业规划	zhi ye gui hua	1000
+干的事	gan de shi	1000
+文字游戏	wen zi you xi	1000
+古代人	gu dai ren	1000
+日本队	ri ben dui	1000
+有益于	you yi yu	1000
+基础理论	ji chu li lun	1000
+相互之间	xiang hu zhi jian	1000
+挖掘出	wa jue chu	1000
+平民百姓	ping min bai xing	1000
+碟中谍	die zhong die	1000
+中国台湾	zhong guo tai wan	1000
+用户群	yong hu qun	1000
+两句话	liang ju hua	1000
+仔细阅读	zi xi yue du	1000
+新政府	xin zheng fu	1000
+小女生	xiao nv sheng	1000
+技术手段	ji shu shou duan	1000
+节省时间	jie sheng shi jian	1000
+顺利完成	shun li wan cheng	1000
+法老王	fa lao wang	1000
+困难重重	kun nan chong chong	1000
+州政府	zhou zheng fu	1000
+犯错误	fan cuo wu	1000
+销售员	xiao shou yuan	1000
+文学院	wen xue yuan	1000
+这一类	zhe yi lei	1000
+商业街	shang ye jie	1000
+伸出手	shen chu shou	1000
+数学老师	shu xue lao shi	1000
+用不上	yong bu shang	1000
+恕我直言	shu wo zhi yan	1000
+科研机构	ke yan ji gou	1000
+奖得主	jiang de zhu	1000
+今天上午	jin tian shang wu	1000
+生命安全	sheng ming an quan	1000
+美好生活	mei hao sheng huo	1000
+三百年	san bai nian	1000
+男同学	nan tong xue	1000
+跳下去	tiao xia qu	1000
+百分之一	bai fen zhi yi	1000
+象征意义	xiang zheng yi yi	1000
+足球比赛	zu qiu bi sai	1000
+年青人	nian qing ren	1000
+回不去	hui bu qu	1000
+旅游区	lv you qu	1000
+尽量减少	jin liang jian shao	1000
+人才培养	ren cai pei yang	1000
+详细信息	xiang xi xin xi	1000
+五百年	wu bai nian	1000
+闪电侠	shan dian xia	1000
+创新性	chuang xin xing	1000
+终于在	zhong yu zai	1000
+当今世界	dang jin shi jie	1000
+然后我	ran hou wo	1000
+第二节	di er jie	1000
+好感度	hao gan du	1000
+发表意见	fa biao yi jian	1000
+改不了	gai bu liao	1000
+表示感谢	biao shi gan xie	1000
+限量版	xian liang ban	1000
+刑事责任	xing shi ze ren	1000
+经济性	jing ji xing	1000
+小团体	xiao tuan ti	1000
+建立联系	jian li lian xi	1000
+持续增长	chi xu zeng zhang	1000
+火箭队	huo jian dui	1000
+回报率	hui bao lv	1000
+没学过	mei xue guo	1000
+第一站	di yi zhan	1000
+好几倍	hao ji bei	1000
+违规行为	wei gui xing wei	1000
+真让人	zhen rang ren	1000
+邻居家	lin ju jia	1000
+比较稳定	bi jiao wen ding	1000
+间歇性	jian xie xing	1000
+考不上	kao bu shang	1000
+相关联	xiang guan lian	1000
+控制中心	kong zhi zhong xin	1000
+释放出来	shi fang chu lai	1000
+比较慢	bi jiao man	1000
+网络小说	wang luo xiao shuo	1000
+保持稳定	bao chi wen ding	1000
+钢琴曲	gang qin qu	1000
+欧美人	ou mei ren	1000
+情理之中	qing li zhi zhong	1000
+发送到	fa song dao	1000
+七八年	qi ba nian	1000
+练习曲	lian xi qu	1000
+塑造成	su zao cheng	1000
+四年级	si nian ji	1000
+女同学	nv tong xue	1000
+过段时间	guo duan shi jian	1000
+详细介绍	xiang xi jie shao	1000
+负面新闻	fu mian xin wen	1000
+智能家居	zhi neng jia ju	1000
+三四年	san si nian	1000
+国际标准	guo ji biao zhun	1000
+重复使用	chong fu shi yong	1000
+但他却	dan ta que	1000
+未完待续	wei wan dai xu	1000
+把握住	ba wo zhu	1000
+具体内容	ju ti nei rong	1000
+追不上	zhui bu shang	1000
+发展前景	fa zhan qian jing	1000
+保卫战	bao wei zhan	1000
+前十名	qian shi ming	1000
+自由民主	zi you min zhu	1000
+一片空白	yi pian kong bai	1000
+政治经济	zheng zhi jing ji	1000
+两千多	liang qian duo	1000
+自习室	zi xi shi	1000
+弗朗西斯	fu lang xi si	1000
+高层次	gao ceng ci	1000
+一千年	yi qian nian	1000
+翻出来	fan chu lai	1000
+中下游	zhong xia you	1000
+字面上	zi mian shang	1000
+大批量	da pi liang	1000
+一大笔	yi da bi	1000
+大大减少	da da jian shao	1000
+明确指出	ming que zhi chu	1000
+暖暖的	nuan nuan de	1000
+小霸王	xiao ba wang	1000
+纷纷表示	fen fen biao shi	1000
+专注于	zhuan zhu yu	1000
+无形资产	wu xing zi chan	1000
+退一步	tui yi bu	1000
+今年以来	jin nian yi lai	1000
+一大部分	yi da bu fen	1000
+精心设计	jing xin she ji	1000
+按计划	an ji hua	1000
+再也不能	zai ye bu neng	1000
+人均收入	ren jun shou ru	1000
+女同性恋	nv tong xing lian	1000
+不太能	bu tai neng	1000
+快节奏	kuai jie zou	1000
+开开心心	kai kai xin xin	1000
+夫妻俩	fu qi lia	1000
+不断更新	bu duan geng xin	1000
+这一块	zhe yi kuai	1000
+欢呼声	huan hu sheng	1000
+更有意义	geng you yi yi	1000
+现代汉语	xian dai han yu	1000
+法国队	fa guo dui	1000
+造出来	zao chu lai	1000
+三十多	san shi duo	1000
+最后再	zui hou zai	1000
+不懂事	bu dong shi	1000
+加在一起	jia zai yi qi	1000
+企业级	qi ye ji	1000
+业务部门	ye wu bu men	1000
+优秀作品	you xiu zuo pin	1000
+英文字母	ying wen zi mu	1000
+学位证	xue wei zheng	1000
+王老师	wang lao shi	1000
+没拿到	mei na dao	1000
+外行人	wai hang ren	1000
+黑寡妇	hei gua fu	1000
+给我发	gei wo fa	1000
+祝你好运	zhu ni hao yun	1000
+本世纪	ben shi ji	1000
+绝对优势	jue dui you shi	1000
+使用率	shi yong lv	1000
+没出息	mei chu xi	1000
+采取措施	cai qu cuo shi	1000
+消费量	xiao fei liang	1000
+新技术	xin ji shu	1000
+标准答案	biao zhun da an	1000
+人际交往	ren ji jiao wang	1000
+乍一看	zha yi kan	1000
+房间里	fang jian li	1000
+继续前进	ji xu qian jin	1000
+消费市场	xiao fei shi chang	1000
+社会底层	she hui di ceng	1000
+万分之一	wan fen zhi yi	1000
+过渡期	guo du qi	1000
+抓住机会	zhua zhu ji hui	1000
+高标准	gao biao zhun	1000
+中国香港	zhong guo xiang gang	1000
+娱乐活动	yu le huo dong	1000
+二十一	er shi yi	1000
+跌宕起伏	die dang qi fu	1000
+悄悄的	qiao qiao de	1000
+令人惊叹	ling ren jing tan	1000
+认真思考	ren zhen si kao	1000
+从那时起	cong na shi qi	1000
+睡一觉	shui yi jiao	1000
+入学考试	ru xue kao shi	1000
+玩起来	wan qi lai	1000
+税务机关	shui wu ji guan	1000
+五六年	wu liu nian	1000
+君不见	jun bu jian	1000
+候选者	hou xuan zhe	1000
+管理机构	guan li ji gou	1000
+发出声音	fa chu sheng yin	1000
+一上午	yi shang wu	1000
+奉献给	feng xian gei	1000
+客户经理	ke hu jing li	1000
+后来者	hou lai zhe	1000
+垃圾场	la ji chang	1000
+骑士团	qi shi tuan	1000
+轮不到	lun bu dao	1000
+最经典	zui jing dian	1000
+数百人	shu bai ren	1000
+生成器	sheng cheng qi	1000
+初高中	chu gao zhong	1000
+最前沿	zui qian yan	1000
+实际意义	shi ji yi yi	1000
+天知道	tian zhi dao	1000
+副总经理	fu zong jing li	1000
+户外活动	hu wai huo dong	1000
+基本一致	ji ben yi zhi	1000
+规模化	gui mo hua	1000
+越来越快	yue lai yue kuai	1000
+一百块	yi bai kuai	1000
+德云社	de yun she	1000
+教学方法	jiao xue fang fa	1000
+那首歌	na shou ge	1000
+尤为重要	you wei zhong yao	1000
+网络媒体	wang luo mei ti	1000
+总资产	zong zi chan	1000
+充分体现	chong fen ti xian	1000
+没多大	mei duo da	1000
+申请专利	shen qing zhuan li	1000
+几百人	ji bai ren	1000
+债券市场	zhai quan shi chang	1000
+理科生	li ke sheng	1000
+入口处	ru kou chu	1000
+高中同学	gao zhong tong xue	1000
+游戏性	you xi xing	1000
+社团活动	she tuan huo dong	1000
+亲眼看到	qin yan kan dao	1000
+总指挥	zong zhi hui	1000
+米左右	mi zuo you	1000
+玻璃瓶	bo li ping	1000
+这问题	zhe wen ti	1000
+颗卫星	ke wei xing	1000
+读一读	du yi du	1000
+学校里	xue xiao li	1000
+文理学院	wen li xue yuan	1000
+文化课	wen hua ke	1000
+另一头	ling yi tou	1000
+合在一起	he zai yi qi	1000
+有限责任	you xian ze ren	1000
+值不值得	zhi bu zhi de	1000
+六年级	liu nian ji	1000
+毫无用处	hao wu yong chu	1000
+购买者	gou mai zhe	1000
+没理由	mei li you	1000
+大家伙	da jia huo	1000
+可选择	ke xuan ze	1000
+蔓延到	man yan dao	1000
+人人平等	ren ren ping deng	1000
+复制到	fu zhi dao	1000
+像不像	xiang bu xiang	1000
+答题卡	da ti ka	1000
+被选为	bei xuan wei	1000
+圆圆的	yuan yuan de	1000
+股份制	gu fen zhi	1000
+卖东西	mai dong xi	1000
+新浪潮	xin lang chao	1000
+核心区	he xin qu	1000
+为主题	wei zhu ti	1000
+传播学	chuan bo xue	1000
+收不到	shou bu dao	1000
+承受能力	cheng shou neng li	1000
+副会长	fu hui zhang	1000
+三等奖	san deng jiang	1000
+电子信息	dian zi xin xi	1000
+好几遍	hao ji bian	1000
+格斗游戏	ge dou you xi	1000
+彻彻底底	che che di di	1000
+关键人物	guan jian ren wu	1000
+发动战争	fa dong zhan zheng	1000
+古典主义	gu dian zhu yi	1000
+批发市场	pi fa shi chang	1000
+李老师	li lao shi	1000
+法律顾问	fa lv gu wen	1000
+私下里	si xia li	1000
+重重的	zhong zhong de	1000
+真他妈	zhen ta ma	1000
+相差无几	xiang cha wu ji	1000
+睁开眼	zheng kai yan	1000
+教学内容	jiao xue nei rong	1000
+平均工资	ping jun gong zi	1000
+考虑一下	kao lv yi xia	1000
+那件事	na jian shi	1000
+科班出身	ke ban chu shen	1000
+从未有过	cong wei you guo	1000
+训练有素	xun lian you su	1000
+剧情片	ju qing pian	1000
+交互式	jiao hu shi	1000
+老干部	lao gan bu	1000
+女同事	nv tong shi	1000
+动画版	dong hua ban	1000
+没玩过	mei wan guo	1000
+产品价格	chan pin jia ge	1000
+微微一笑	wei wei yi xiao	1000
+偷东西	tou dong xi	1000
+几件事	ji jian shi	1000
+招生人数	zhao sheng ren shu	1000
+老规矩	lao gui ju	1000
+相去甚远	xiang qu shen yuan	1000
+亿港元	yi gang yuan	1000
+老干妈	lao gan ma	1000
+复制粘贴	fu zhi zhan tie	1000
+营养成分	ying yang cheng fen	1000
+使命感	shi ming gan	1000
+本科学历	ben ke xue li	1000
+五年级	wu nian ji	1000
+大力发展	da li fa zhan	1000
+弄出来	nong chu lai	1000
+法务部	fa wu bu	1000
+自我感觉	zi wo gan jue	1000
+不怕死	bu pa si	1000
+往里面	wang li mian	1000
+南北战争	nan bei zhan zheng	1000
+小萝莉	xiao luo li	1000
+大学排名	da xue pai ming	1000
+制作方	zhi zuo fang	1000
+写日记	xie ri ji	1000
+说得对	shuo de dui	1000
+第一支	di yi zhi	1000
+科研项目	ke yan xiang mu	1000
+优先选择	you xian xuan ze	1000
+火锅店	huo guo dian	1000
+数据包	shu ju bao	1000
+版权保护	ban quan bao hu	1000
+全力支持	quan li zhi chi	1000
+证券交易	zheng quan jiao yi	1000
+推荐人	tui jian ren	1000
+几千个	ji qian ge	1000
+纯天然	chun tian ran	1000
+但后来	dan hou lai	1000
+缓冲区	huan chong qu	1000
+两千万	liang qian wan	1000
+上周五	shang zhou wu	1000
+消费主义	xiao fei zhu yi	1000
+第五集	di wu ji	1000
+天下人	tian xia ren	1000
+这条线	zhe tiao xian	1000
+特别强调	te bie qiang diao	1000
+大学士	da xue shi	1000
+参加过	can jia guo	1000
+受到限制	shou dao xian zhi	1000
+文化背景	wen hua bei jing	1000
+粉丝们	fen si men	1000
+下载安装	xia zai an zhuang	1000
+开发工具	kai fa gong ju	1000
+扮演者	ban yan zhe	1000
+三百多	san bai duo	1000
+货币基金	huo bi ji jin	1000
+现代科学	xian dai ke xue	1000
+明白人	ming bai ren	1000
+历史观	li shi guan	1000
+成交额	cheng jiao e	1000
+北京城	bei jing cheng	1000
+无广告	wu guang gao	1000
+国家机器	guo jia ji qi	1000
+现代科技	xian dai ke ji	1000
+一帮人	yi bang ren	1000
+数学题	shu xue ti	1000
+慢下来	man xia lai	1000
+公共课	gong gong ke	1000
+音乐界	yin yue jie	1000
+精神病人	jing shen bing ren	1000
+蕴含着	yun han zhe	1000
+自主性	zi zhu xing	1000
+没过多久	mei guo duo jiu	1000
+科技股份	ke ji gu fen	1000
+北京地区	bei jing di qu	1000
+每天花	mei tian hua	1000
+产业园	chan ye yuan	1000
+房产税	fang chan shui	1000
+两大类	liang da lei	1000
+大手笔	da shou bi	1000
+发表文章	fa biao wen zhang	1000
+唯一标准	wei yi biao zhun	1000
+最低工资	zui di gong zi	1000
+往上爬	wang shang pa	1000
+佩德罗	pei de luo	1000
+波尔图	bo er tu	1000
+社会学家	she hui xue jia	1000
+中美关系	zhong mei guan xi	1000
+几代人	ji dai ren	1000
+上世纪	shang shi ji	1000
+多角度	duo jiao du	1000
+谁谁谁	shui shui shui	1000
+个人主页	ge ren zhu ye	1000
+第六章	di liu zhang	1000
+建筑材料	jian zhu cai liao	1000
+游戏里	you xi li	1000
+不良影响	bu liang ying xiang	1000
+小兔子	xiao tu zi	1000
+努力奋斗	nu li fen dou	1000
+首歌曲	shou ge qu	1000
+世界性	shi jie xing	1000
+信息网	xin xi wang	1000
+最后在	zui hou zai	1000
+省部级	sheng bu ji	1000
+东方人	dong fang ren	1000
+陷入困境	xian ru kun jing	1000
+商业利益	shang ye li yi	1000
+生活品质	sheng huo pin zhi	1000
+生产方式	sheng chan fang shi	1000
+大半个	da ban ge	1000
+完全正确	wan quan zheng que	1000
+三五年	san wu nian	1000
+女作家	nv zuo jia	1000
+计算公式	ji suan gong shi	1000
+协调性	xie tiao xing	1000
+改变现状	gai bian xian zhuang	1000
+产业结构	chan ye jie gou	1000
+这番话	zhe fan hua	1000
+一代代	yi dai dai	1000
+校领导	xiao ling dao	1000
+发明专利	fa ming zhuan li	1000
+全部内容	quan bu nei rong	1000
+一个亿	yi ge yi	1000
+不能容忍	bu neng rong ren	1000
+跑得快	pao de kuai	1000
+小剧场	xiao ju chang	1000
+清华北大	qing hua bei da	1000
+颠覆性	dian fu xing	1000
+服务态度	fu wu tai du	1000
+男女朋友	nan nv peng you	1000
+发自内心	fa zi nei xin	1000
+拔出来	ba chu lai	1000
+人物性格	ren wu xing ge	1000
+那样的话	na yang de hua	1000
+制作方法	zhi zuo fang fa	1000
+个人风格	ge ren feng ge	1000
+传统媒体	chuan tong mei ti	1000
+孤身一人	gu shen yi ren	1000
+同价位	tong jia wei	1000
+第三类	di san lei	1000
+主导地位	zhu dao di wei	1000
+租房子	zu fang zi	1000
+越来越低	yue lai yue di	1000
+紧跟着	jin gen zhe	1000
+好去处	hao qu chu	1000
+社会各界	she hui ge jie	1000
+值得尊敬	zhi de zun jing	1000
+送礼物	song li wu	1000
+整件事	zheng jian shi	1000
+巴西人	ba xi ren	1000
+老婆婆	lao po po	1000
+别跟我	bie gen wo	1000
+桌面上	zhuo mian shang	1000
+适用范围	shi yong fan wei	1000
+两三次	liang san ci	1000
+不太懂	bu tai dong	1000
+布拉德	bu la de	1000
+大队长	da dui zhang	1000
+吃火锅	chi huo guo	1000
+主观性	zhu guan xing	1000
+好运气	hao yun qi	1000
+二十二	er shi er	1000
+哪有什么	na you shen me	1000
+一万块	yi wan kuai	1000
+卖不出去	mai bu chu qu	1000
+复合型	fu he xing	1000
+若干年	ruo gan nian	1000
+一层层	yi ceng ceng	1000
+奥运冠军	ao yun guan jun	1000
+一怒之下	yi nu zhi xia	1000
+全面性	quan mian xing	1000
+赚了钱	zhuan le qian	1000
+中距离	zhong ju li	1000
+第二周	di er zhou	1000
+互动性	hu dong xing	1000
+大房子	da fang zi	1000
+十个月	shi ge yue	1000
+成本价	cheng ben jia	1000
+表面积	biao mian ji	1000
+人和事	ren he shi	1000
+工业生产	gong ye sheng chan	1000
+预备队	yu bei dui	1000
+陈老师	chen lao shi	1000
+第三版	di san ban	1000
+令人信服	ling ren xin fu	1000
+各位朋友	ge wei peng you	1000
+送出去	song chu qu	1000
+电脑游戏	dian nao you xi	1000
+好好看	hao hao kan	1000
+不讲理	bu jiang li	1000
+公权力	gong quan li	1000
+数十个	shu shi ge	1000
+别忘记	bie wang ji	1000
+类产品	lei chan pin	1000
+取名为	qu ming wei	1000
+擎天柱	qing tian zhu	1000
+小丫头	xiao ya tou	1000
+跑不了	pao bu liao	1000
+由来已久	you lai yi jiu	1000
+建议您	jian yi nin	1000
+起不来	qi bu lai	1000
+留不住	liu bu zhu	1000
+成功经验	cheng gong jing yan	1000
+负罪感	fu zui gan	1000
+各司其职	ge si qi zhi	1000
+第一课	di yi ke	1000
+三百万	san bai wan	1000
+平衡性	ping heng xing	1000
+管理模式	guan li mo shi	1000
+营养价值	ying yang jia zhi	1000
+到处跑	dao chu pao	1000
+哪些地方	na xie di fang	1000
+微信里	wei xin li	1000
+课本上	ke ben shang	1000
+客观存在	ke guan cun zai	1000
+实地考察	shi di kao cha	1000
+经营权	jing ying quan	1000
+记忆法	ji yi fa	1000
+涌现出	yong xian chu	1000
+不全是	bu quan shi	1000
+敢不敢	gan bu gan	1000
+体育赛事	ti yu sai shi	1000
+含水量	han shui liang	1000
+中国女排	zhong guo nv pai	1000
+看不清楚	kan bu qing chu	1000
+下载量	xia zai liang	1000
+借助于	jie zhu yu	1000
+住宿费	zhu su fei	1000
+清晰可见	qing xi ke jian	1000
+著作权法	zhu zuo quan fa	1000
+核心技术	he xin ji shu	1000
+扁平化	bian ping hua	1000
+一二三	yi er san	1000
+幸福生活	xing fu sheng huo	1000
+科技部	ke ji bu	1000
+环游世界	huan you shi jie	1000
+参与度	can yu du	1000
+上课时	shang ke shi	1000
+零售价	ling shou jia	1000
+练习题	lian xi ti	1000
+二十三	er shi san	1000
+将这些	jiang zhe xie	1000
+亲兄弟	qin xiong di	1000
+脑海里	nao hai li	1000
+天天向上	tian tian xiang shang	1000
+依附于	yi fu yu	1000
+任何事物	ren he shi wu	1000
+某一个	mou yi ge	1000
+财政政策	cai zheng zheng ce	1000
+花园里	hua yuan li	1000
+当今社会	dang jin she hui	1000
+哈里森	ha li sen	1000
+电脑前	dian nao qian	1000
+德里克	de li ke	1000
+深交所	shen jiao suo	1000
+这游戏	zhe you xi	1000
+乃至于	nai zhi yu	1000
+客观事实	ke guan shi shi	1000
+中信证券	zhong xin zheng quan	1000
+用什么	yong shen me	1000
+女性朋友	nv xing peng you	1000
+发传单	fa chuan dan	1000
+这两天	zhe liang tian	1000
+执行官	zhi xing guan	1000
+差远了	cha yuan le	1000
+中心化	zhong xin hua	1000
+彻底解决	che di jie jue	1000
+偷偷地	tou tou de	1000
+指导下	zhi dao xia	1000
+电影史	dian ying shi	1000
+法律系	fa lv xi	1000
+傻傻的	sha sha de	1000
+回不来	hui bu lai	1000
+另一只	ling yi zhi	1000
+保护环境	bao hu huan jing	1000
+嘻嘻哈哈	xi xi ha ha	1000
+知识结构	zhi shi jie gou	1000
+偏远地区	pian yuan di qu	1000
+表现出色	biao xian chu se	1000
+紧密联系	jin mi lian xi	1000
+水分子	shui fen zi	1000
+原发性	yuan fa xing	1000
+不能自拔	bu neng zi ba	1000
+早些时候	zao xie shi hou	1000
+个人经历	ge ren jing li	1000
+极为重要	ji wei zhong yao	1000
+上周末	shang zhou mo	1000
+三四天	san si tian	1000
+我建议	wo jian yi	1000
+五千年	wu qian nian	1000
+朋友家	peng you jia	1000
+某某某	mou mou mou	1000
+户外运动	hu wai yun dong	1000
+张老师	zhang lao shi	1000
+轻量化	qing liang hua	1000
+操作性	cao zuo xing	1000
+第一关	di yi guan	1000
+平凡人	ping fan ren	1000
+塞进去	sai jin qu	1000
+上上下下	shang shang xia xia	1000
+专家学者	zhuan jia xue zhe	1000
+几万块	ji wan kuai	1000
+发行版	fa xing ban	1000
+遵纪守法	zun ji shou fa	1000
+一万年	yi wan nian	1000
+发布公告	fa bu gong gao	1000
+推卸责任	tui xie ze ren	1000
+光鲜亮丽	guang xian liang li	1000
+远远地	yuan yuan de	1000
+公平性	gong ping xing	1000
+代表作品	dai biao zuo pin	1000
+万磁王	wan ci wang	1000
+克莱儿	ke lai er	1000
+第五代	di wu dai	1000
+占有率	zhan you lv	1000
+动作游戏	dong zuo you xi	1000
+期货交易	qi huo jiao yi	1000
+第一组	di yi zu	1000
+故事性	gu shi xing	1000
+懂不懂	dong bu dong	1000
+吃不饱	chi bu bao	1000
+校园网	xiao yuan wang	1000
+参考书目	can kao shu mu	1000
+领军人物	ling jun ren wu	1000
+公开场合	gong kai chang he	1000
+国际品牌	guo ji pin pai	1000
+每一件	mei yi jian	1000
+称其为	cheng qi wei	1000
+批判性	pi pan xing	1000
+豪华版	hao hua ban	1000
+同胞们	tong bao men	1000
+刚出生	gang chu sheng	1000
+扛不住	kang bu zhu	1000
+主任医师	zhu ren yi shi	1000
+主动出击	zhu dong chu ji	1000
+第十一	di shi yi	1000
+不太想	bu tai xiang	1000
+爬出来	pa chu lai	1000
+背下来	bei xia lai	1000
+公司股票	gong si gu piao	1000
+广告投放	guang gao tou fang	1000
+第十三	di shi san	1000
+自称为	zi cheng wei	1000
+荷兰队	he lan dui	1000
+搞不清	gao bu qing	1000
+很多遍	hen duo bian	1000
+屈服于	qu fu yu	1000
+走向世界	zou xiang shi jie	1000
+喝牛奶	he niu nai	1000
+抓不住	zhua bu zhu	1000
+并通过	bing tong guo	1000
+管理中心	guan li zhong xin	1000
+电视广告	dian shi guang gao	1000
+普通百姓	pu tong bai xing	1000
+故事会	gu shi hui	1000
+强制执行	qiang zhi zhi xing	1000
+本质区别	ben zhi qu bie	1000
+生小孩	sheng xiao hai	1000
+斯特拉	si te la	1000
+这一下	zhe yi xia	1000
+压迫感	ya po gan	1000
+圣斗士	sheng dou shi	1000
+英语专业	ying yu zhuan ye	1000
+六十年	liu shi nian	1000
+哪些方面	na xie fang mian	1000
+再次发生	zai ci fa sheng	1000
+中医院	zhong yi yuan	1000
+表现手法	biao xian shou fa	1000
+机缘巧合	ji yuan qiao he	1000
+红葡萄酒	hong pu tao jiu	1000
+混合型	hun he xing	1000
+不太一样	bu tai yi yang	1000
+止不住	zhi bu zhu	1000
+边后卫	bian hou wei	1000
+金融工具	jin rong gong ju	1000
+打网球	da wang qiu	1000
+传递信息	chuan di xin xi	1000
+恐惧感	kong ju gan	1000
+最后还	zui hou hai	1000
+四川人	si chuan ren	1000
+小美女	xiao mei nv	1000
+深爱着	shen ai zhe	1000
+毫无价值	hao wu jia zhi	1000
+那帮人	na bang ren	1000
+老电影	lao dian ying	1000
+经验不足	jing yan bu zu	1000
+普及率	pu ji lv	1000
+健身器材	jian shen qi cai	1000
+加强版	jia qiang ban	1000
+世界地图	shi jie di tu	1000
+大冒险	da mao xian	1000
+打击乐	da ji yue	1000
+另一类	ling yi lei	1000
+经典之作	jing dian zhi zuo	1000
+上海交大	shang hai jiao da	1000
+同一性	tong yi xing	1000
+三大类	san da lei	1000
+逃不过	tao bu guo	1000
+有好有坏	you hao you huai	1000
+不思进取	bu si jin qu	1000
+对学生	dui xue sheng	1000
+多少倍	duo shao bei	1000
+没时间	mei shi jian	1000
+人生目标	ren sheng mu biao	1000
+校友会	xiao you hui	1000
+至尊宝	zhi zun bao	1000
+远远不如	yuan yuan bu ru	1000
+不好过	bu hao guo	1000
+如前所述	ru qian suo shu	1000
+服装店	fu zhuang dian	1000
+二季度	er ji du	1000
+大篇幅	da pian fu	1000
+搞了个	gao le ge	1000
+熟练掌握	shu lian zhang wo	1000
+一男一女	yi nan yi nv	1000
+很常见	hen chang jian	1000
+整体而言	zheng ti er yan	1000
+巴西队	ba xi dui	1000
+留意到	liu yi dao	1000
+每学期	mei xue qi	1000
+万日元	wan ri yuan	1000
+优秀学生	you xiu xue sheng	1000
+接踵而至	jie zhong er zhi	1000
+新技能	xin ji neng	1000
+亨德森	heng de sen	1000
+中南大学	zhong nan da xue	1000
+肝功能	gan gong neng	1000
+房间内	fang jian nei	1000
+施加压力	shi jia ya li	1000
+超大型	chao da xing	1000
+基本功能	ji ben gong neng	1000
+令人作呕	ling ren zuo ou	1000
+周边地区	zhou bian di qu	1000
+理论物理	li lun wu li	1000
+开创者	kai chuang zhe	1000
+发微博	fa wei bo	1000
+欧足联	ou zu lian	1000
+感到高兴	gan dao gao xing	1000
+世界史	shi jie shi	1000
+国有资产	guo you zi chan	1000
+反复强调	fan fu qiang diao	1000
+走来走去	zou lai zou qu	1000
+总工程师	zong gong cheng shi	1000
+势力范围	shi li fan wei	1000
+挑选出	tiao xuan chu	1000
+第五天	di wu tian	1000
+版本号	ban ben hao	1000
+系统地	xi tong de	1000
+睡眠不足	shui mian bu zu	1000
+改变命运	gai bian ming yun	1000
+供参考	gong can kao	1000
+测试用例	ce shi yong li	1000
+普通用户	pu tong yong hu	1000
+金融风险	jin rong feng xian	1000
+长期投资	chang qi tou zi	1000
+拼了命	pin le ming	1000
+程序化	cheng xu hua	1000
+两条路	liang tiao lu	1000
+复杂程度	fu za cheng du	1000
+悉尼大学	xi ni da xue	1000
+商业活动	shang ye huo dong	1000
+没人要	mei ren yao	1000
+没事干	mei shi gan	1000
+爆炸案	bao zha an	1000
+拉回来	la hui lai	1000
+拍卖行	pai mai hang	1000
+不同点	bu tong dian	1000
+肾功能	shen gong neng	1000
+一切都在	yi qie dou zai	1000
+这两位	zhe liang wei	1000
+再后来	zai hou lai	1000
+限制性	xian zhi xing	1000
+大学老师	da xue lao shi	1000
+指环王	zhi huan wang	1000
+这三家	zhe san jia	1000
+设计出	she ji chu	1000
+英雄主义	ying xiong zhu yi	1000
+白葡萄酒	bai pu tao jiu	1000
+覆盖范围	fu gai fan wei	1000
+肩关节	jian guan jie	1000
+当他们	dang ta men	1000
+拍摄者	pai she zhe	1000
+消费水平	xiao fei shui ping	1000
+信息中心	xin xi zhong xin	1000
+难道说	nan dao shuo	1000
+蓝天白云	lan tian bai yun	1000
+笑一笑	xiao yi xiao	1000
+快速增长	kuai su zeng zhang	1000
+暂时性	zan shi xing	1000
+开着车	kai zhe che	1000
+大中型	da zhong xing	1000
+升级成	sheng ji cheng	1000
+亲儿子	qin er zi	1000
+这四个	zhe si ge	1000
+科学化	ke xue hua	1000
+高级别	gao ji bie	1000
+综合体	zong he ti	1000
+确确实实	que que shi shi	1000
+供应量	gong ying liang	1000
+描绘出	miao hui chu	1000
+校园内	xiao yuan nei	1000
+文学创作	wen xue chuang zuo	1000
+文学奖	wen xue jiang	1000
+担保人	dan bao ren	1000
+会员制	hui yuan zhi	1000
+精准度	jing zhun du	1000
+紧迫感	jin po gan	1000
+不承认	bu cheng ren	1000
+没太大	mei tai da	1000
+结了婚	jie le hun	1000
+投资额	tou zi e	1000
+首要任务	shou yao ren wu	1000
+前半段	qian ban duan	1000
+保持良好	bao chi liang hao	1000
+政策性	zheng ce xing	1000
+百分之十	bai fen zhi shi	1000
+千分之一	qian fen zhi yi	1000
+总以为	zong yi wei	1000
+周围环境	zhou wei huan jing	1000
+国产电影	guo chan dian ying	1000
+最终目标	zui zhong mu biao	1000
+韦小宝	wei xiao bao	1000
+有所改善	you suo gai shan	1000
+四十万	si shi wan	1000
+小个子	xiao ge zi	1000
+关系不大	guan xi bu da	1000
+社会风气	she hui feng qi	1000
+咨询服务	zi xun fu wu	1000
+计算能力	ji suan neng li	1000
+人口数量	ren kou shu liang	1000
+身份证号	shen fen zheng hao	1000
+交易成本	jiao yi cheng ben	1000
+斗智斗勇	dou zhi dou yong	1000
+主义者	zhu yi zhe	1000
+国立大学	guo li da xue	1000
+第十二	di shi er	1000
+股东会	gu dong hui	1000
+都会区	du hui qu	1000
+给人以	gei ren yi	1000
+执法人员	zhi fa ren yuan	1000
+最佳时机	zui jia shi ji	1000
+任何一方	ren he yi fang	1000
+人机交互	ren ji jiao hu	1000
+读书笔记	du shu bi ji	1000
+历险记	li xian ji	1000
+接触过	jie chu guo	1000
+周天子	zhou tian zi	1000
+这个问题	zhe ge wen ti	1000
+作为一个	zuo wei yi ge	1000
+这个时候	zhe ge shi hou	1000
+没有任何	mei you ren he	1000
+可以说是	ke yi shuo shi	1000
+可以看到	ke yi kan dao	1000
+我们可以	wo men ke yi	1000
+可以通过	ke yi tong guo	1000
+还有一个	hai you yi ge	1000
+觉得自己	jue de zi ji	1000
+如果没有	ru guo mei you	1000
+这篇文章	zhe pian wen zhang	1000
+为什么要	wei shen me yao	1000
+越来越多	yue lai yue duo	1000
+就可以了	jiu ke yi le	1000
+这种情况	zhe zhong qing kuang	1000
+很多时候	hen duo shi hou	1000
+其实就是	qi shi jiu shi	1000
+可以直接	ke yi zhi jie	1000
+个人认为	ge ren ren wei	1000
+非常重要	fei chang zhong yao	1000
+还有很多	hai you hen duo	1000
+个人觉得	ge ren jue de	1000
+大多数人	da duo shu ren	1000
+可以选择	ke yi xuan ze	1000
+举个例子	ju ge li zi	1000
+不仅仅是	bu jin jin shi	1000
+你会发现	ni hui fa xian	1000
+这个世界	zhe ge shi jie	1000
+完全可以	wan quan ke yi	1000
+大家可以	da jia ke yi	1000
+可以参考	ke yi can kao	1000
+可以看出	ke yi kan chu	1000
+基本都是	ji ben dou shi	1000
+这些都是	zhe xie dou shi	1000
+一个问题	yi ge wen ti	1000
+如果你是	ru guo ni shi	1000
+这样一个	zhe yang yi ge	1000
+那个时候	na ge shi hou	1000
+还有一些	hai you yi xie	1000
+千万不要	qian wan bu yao	1000
+每个人都	mei ge ren dou	1000
+只有一个	zhi you yi ge	1000
+这部电影	zhe bu dian ying	1000
+本身就是	ben shen jiu shi	1000
+所以我们	suo yi wo men	1000
+如果不是	ru guo bu shi	1000
+另外一个	ling wai yi ge	1000
+这个游戏	zhe ge you xi	1000
+这个东西	zhe ge dong xi	1000
+基金经理	ji jin jing li	1000
+希望大家	xi wang da jia	1000
+很多人都	hen duo ren dou	1000
+可以看看	ke yi kan kan	1000
+就是因为	jiu shi yin wei	1000
+就是这样	jiu shi zhe yang	1000
+需要注意	xu yao zhu yi	1000
+一般都是	yi ban dou shi	1000
+不得不说	bu de bu shuo	1000
+适合自己	shi he zi ji	1000
+这些东西	zhe xie dong xi	1000
+所有人都	suo you ren dou	1000
+如果你想	ru guo ni xiang	1000
+很有可能	hen you ke neng	1000
+这些问题	zhe xie wen ti	1000
+也不知道	ye bu zhi dao	1000
+完全没有	wan quan mei you	1000
+就是为了	jiu shi wei le	1000
+还是比较	hai shi bi jiao	1000
+这个过程	zhe ge guo cheng	1000
+这个阶段	zhe ge jie duan	1000
+了解一下	liao jie yi xia	1000
+建议大家	jian yi da jia	1000
+是不可能	shi bu ke neng	1000
+根本没有	gen ben mei you	1000
+现在已经	xian zai yi jing	1000
+几乎所有	ji hu suo you	1000
+简单来说	jian dan lai shuo	1000
+这么多年	zhe me duo nian	1000
+本来就是	ben lai jiu shi	1000
+自己喜欢	zi ji xi huan	1000
+为什么不	wei shen me bu	1000
+这件事情	zhe jian shi qing	1000
+你也可以	ni ye ke yi	1000
+知道自己	zhi dao zi ji	1000
+告诉我们	gao su wo men	1000
+基本上是	ji ben shang shi	1000
+实际上是	shi ji shang shi	1000
+主要原因	zhu yao yuan yin	1000
+成为一个	cheng wei yi ge	1000
+其中一个	qi zhong yi ge	1000
+我们知道	wo men zhi dao	1000
+已经开始	yi jing kai shi	1000
+没有办法	mei you ban fa	1000
+这个事情	zhe ge shi qing	1000
+没有必要	mei you bi yao	1000
+可以帮助	ke yi bang zhu	1000
+这样的人	zhe yang de ren	1000
+很有意思	hen you yi si	1000
+为什么会	wei shen me hui	1000
+怎么可能	zen me ke neng	1000
+感觉自己	gan jue zi ji	1000
+可以使用	ke yi shi yong	1000
+这意味着	zhe yi wei zhe	1000
+分享一下	fen xiang yi xia	1000
+一个小时	yi ge xiao shi	1000
+可以根据	ke yi gen ju	1000
+这是因为	zhe shi yin wei	1000
+然后就是	ran hou jiu shi	1000
+主要还是	zhu yao hai shi	1000
+角度来说	jiao du lai shuo	1000
+简直就是	jian zhi jiu shi	1000
+回答问题	hui da wen ti	1000
+这是一种	zhe shi yi zhong	1000
+学习方法	xue xi fang fa	1000
+一篇文章	yi pian wen zhang	1000
+培训机构	pei xun ji gou	1000
+做的事情	zuo de shi qing	1000
+这种方式	zhe zhong fang shi	1000
+总体来说	zong ti lai shuo	1000
+可能就是	ke neng jiu shi	1000
+看到这里	kan dao zhe li	1000
+也不可能	ye bu ke neng	1000
+只不过是	zhi bu guo shi	1000
+已经成为	yi jing cheng wei	1000
+我第一次	wo di yi ci	1000
+角度来看	jiao du lai kan	1000
+都不知道	dou bu zhi dao	1000
+这种东西	zhe zhong dong xi	1000
+这个故事	zhe ge gu shi	1000
+也是一样	ye shi yi yang	1000
+小伙伴们	xiao huo ban men	1000
+也是如此	ye shi ru ci	1000
+基本就是	ji ben jiu shi	1000
+没有一个	mei you yi ge	1000
+正是因为	zheng shi yin wei	1000
+甚至可以	shen zhi ke yi	1000
+用户体验	yong hu ti yan	1000
+有很多人	you hen duo ren	1000
+这个方法	zhe ge fang fa	1000
+这个角色	zhe ge jue se	1000
+也是一种	ye shi yi zhong	1000
+只是为了	zhi shi wei le	1000
+认为自己	ren wei zi ji	1000
+这个概念	zhe ge gai nian	1000
+很多东西	hen duo dong xi	1000
+比较容易	bi jiao rong yi	1000
+因为没有	yin wei mei you	1000
+你就可以	ni jiu ke yi	1000
+回答一下	hui da yi xia	1000
+短时间内	duan shi jian nei	1000
+无非就是	wu fei jiu shi	1000
+还有什么	hai you shen me	1000
+都不一样	dou bu yi yang	1000
+那段时间	na duan shi jian	1000
+已经有了	yi jing you le	1000
+但是这个	dan shi zhe ge	1000
+从一开始	cong yi kai shi	1000
+但是现在	dan shi xian zai	1000
+这么一个	zhe me yi ge	1000
+对于一个	dui yu yi ge	1000
+就是这个	jiu shi zhe ge	1000
+一方面是	yi fang mian shi	1000
+可以做到	ke yi zuo dao	1000
+差不多了	cha bu duo le	1000
+这种问题	zhe zhong wen ti	1000
+被认为是	bei ren wei shi	1000
+这样才能	zhe yang cai neng	1000
+作为一名	zuo wei yi ming	1000
+不是什么	bu shi shen me	1000
+不是为了	bu shi wei le	1000
+可以理解	ke yi li jie	1000
+就相当于	jiu xiang dang yu	1000
+属于自己	shu yu zi ji	1000
+不是因为	bu shi yin wei	1000
+就知道了	jiu zhi dao le	1000
+这个名字	zhe ge ming zi	1000
+学长学姐	xue zhang xue jie	1000
+这种方法	zhe zhong fang fa	1000
+都有自己	dou you zi ji	1000
+或者其他	huo zhe qi ta	1000
+特别喜欢	te bie xi huan	1000
+这种事情	zhe zhong shi qing	1000
+这个时代	zhe ge shi dai	1000
+也不一定	ye bu yi ding	1000
+但是他们	dan shi ta men	1000
+非常不错	fei chang bu cuo	1000
+就是这么	jiu shi zhe me	1000
+每一个人	mei yi ge ren	1000
+也没什么	ye mei shen me	1000
+告诉大家	gao su da jia	1000
+其实也是	qi shi ye shi	1000
+最后还是	zui hou hai shi	1000
+我们学校	wo men xue xiao	1000
+尤其是在	you qi shi zai	1000
+一线城市	yi xian cheng shi	1000
+工作内容	gong zuo nei rong	1000
+你是不是	ni shi bu shi	1000
+有所帮助	you suo bang zhu	1000
+虽然没有	sui ran mei you	1000
+可以尝试	ke yi chang shi	1000
+就变成了	jiu bian cheng le	1000
+可以用来	ke yi yong lai	1000
+这个功能	zhe ge gong neng	1000
+现实世界	xian shi shi jie	1000
+是什么呢	shi shen me ne	1000
+如果只是	ru guo zhi shi	1000
+只是因为	zhi shi yin wei	1000
+在这方面	zai zhe fang mian	1000
+如果想要	ru guo xiang yao	1000
+介绍一下	jie shao yi xia	1000
+非常非常	fei chang fei chang	1000
+其实都是	qi shi dou shi	1000
+可以试试	ke yi shi shi	1000
+比较适合	bi jiao shi he	1000
+这么多人	zhe me duo ren	1000
+更新一下	geng xin yi xia	1000
+金融行业	jin rong hang ye	1000
+最后一次	zui hou yi ci	1000
+这个话题	zhe ge hua ti	1000
+什么东西	shen me dong xi	1000
+那个年代	na ge nian dai	1000
+为了避免	wei le bi mian	1000
+需要一个	xu yao yi ge	1000
+可以达到	ke yi da dao	1000
+也是因为	ye shi yin wei	1000
+如果大家	ru guo da jia	1000
+学习能力	xue xi neng li	1000
+绝对不是	jue dui bu shi	1000
+跨境电商	kua jing dian shang	1000
+那个时代	na ge shi dai	1000
+根本不是	gen ben bu shi	1000
+都差不多	dou cha bu duo	1000
+这个网站	zhe ge wang zhan	1000
+下面这个	xia mian zhe ge	1000
+其他国家	qi ta guo jia	1000
+主要就是	zhu yao jiu shi	1000
+看到一个	kan dao yi ge	1000
+也是这样	ye shi zhe yang	1000
+那么我们	na me wo men	1000
+更多的人	geng duo de ren	1000
+没有太多	mei you tai duo	1000
+很多朋友	hen duo peng you	1000
+我很喜欢	wo hen xi huan	1000
+这张专辑	zhe zhang zhuan ji	1000
+一直都是	yi zhi dou shi	1000
+新希望乳业	xin xi wang ru ye	1000
+新希望六和	xin xi wang liu he	1000
+绝对不会	jue dui bu hui	1000
+考研政治	kao yan zheng zhi	1000
+分析一下	fen xi yi xia	1000
+两个小时	liang ge xiao shi	1000
+这个地方	zhe ge di fang	1000
+我们应该	wo men ying gai	1000
+但我觉得	dan wo jue de	1000
+已经不是	yi jing bu shi	1000
+要么就是	yao me jiu shi	1000
+当然也有	dang ran ye you	1000
+就意味着	jiu yi wei zhe	1000
+没有那么	mei you na me	1000
+谢谢大家	xie xie da jia	1000
+越来越大	yue lai yue da	1000
+完全不同	wan quan bu tong	1000
+知识体系	zhi shi ti xi	1000
+一个星期	yi ge xing qi	1000
+有一部分	you yi bu fen	1000
+为什么呢	wei shen me ne	1000
+真正意义	zhen zheng yi yi	1000
+放我出去	fang wo chu qu	1000
+一件事情	yi jian shi qing	1000
+大部分是	da bu fen shi	1000
+几乎都是	ji hu dou shi	1000
+大家一起	da jia yi qi	1000
+没有之一	mei you zhi yi	1000
+那么多人	na me duo ren	1000
+第一反应	di yi fan ying	1000
+还有其他	hai you qi ta	1000
+思维方式	si wei fang shi	1000
+都是为了	dou shi wei le	1000
+但是没有	dan shi mei you	1000
+意思就是	yi si jiu shi	1000
+更不用说	geng bu yong shuo	1000
+有多少人	you duo shao ren	1000
+可以分为	ke yi fen wei	1000
+可以实现	ke yi shi xian	1000
+以为自己	yi wei zi ji	1000
+和我一样	he wo yi yang	1000
+可以接受	ke yi jie shou	1000
+创业公司	chuang ye gong si	1000
+对比一下	dui bi yi xia	1000
+豆瓣评分	dou ban ping fen	1000
+很多事情	hen duo shi qing	1000
+越来越高	yue lai yue gao	1000
+欢迎大家	huan ying da jia	1000
+这种感觉	zhe zhong gan jue	1000
+也有可能	ye you ke neng	1000
+就会出现	jiu hui chu xian	1000
+性价比高	xing jia bi gao	1000
+原因之一	yuan yin zhi yi	1000
+很多地方	hen duo di fang	1000
+很可能是	hen ke neng shi	1000
+那是因为	na shi yin wei	1000
+看到这个	kan dao zhe ge	1000
+这并不是	zhe bing bu shi	1000
+可以作为	ke yi zuo wei	1000
+还是可以	hai shi ke yi	1000
+印象深刻	yin xiang shen ke	1000
+希望能够	xi wang neng gou	1000
+都是可以	dou shi ke yi	1000
+应该就是	ying gai jiu shi	1000
+其他地方	qi ta di fang	1000
+不会出现	bu hui chu xian	1000
+几个小时	ji ge xiao shi	1000
+为什么说	wei shen me shuo	1000
+中国市场	zhong guo shi chang	1000
+这个样子	zhe ge yang zi	1000
+半个小时	ban ge xiao shi	1000
+最终还是	zui zhong hai shi	1000
+甚至还有	shen zhi hai you	1000
+我们这些	wo men zhe xie	1000
+可以得到	ke yi de dao	1000
+给人一种	gei ren yi zhong	1000
+所以现在	suo yi xian zai	1000
+都有可能	dou you ke neng	1000
+整个过程	zheng ge guo cheng	1000
+一直没有	yi zhi mei you	1000
+再也没有	zai ye mei you	1000
+研究方向	yan jiu fang xiang	1000
+一点都不	yi dian dou bu	1000
+表现出来	biao xian chu lai	1000
+出了问题	chu le wen ti	1000
+让人觉得	rang ren jue de	1000
+而是因为	er shi yin wei	1000
+然后我就	ran hou wo jiu	1000
+个人能力	ge ren neng li	1000
+进行分析	jin xing fen xi	1000
+形成一个	xing cheng yi ge	1000
+目的就是	mu di jiu shi	1000
+一个道理	yi ge dao li	1000
+越来越好	yue lai yue hao	1000
+这种行为	zhe zhong xing wei	1000
+大家都在	da jia dou zai	1000
+不会因为	bu hui yin wei	1000
+你的问题	ni de wen ti	1000
+后来发现	hou lai fa xian	1000
+因为这些	yin wei zhe xie	1000
+一般都会	yi ban dou hui	1000
+研究人员	yan jiu ren yuan	1000
+这个学校	zhe ge xue xiao	1000
+这个产品	zhe ge chan pin	1000
+我们国家	wo men guo jia	1000
+看了一下	kan le yi xia	1000
+其他方面	qi ta fang mian	1000
+那为什么	na wei shen me	1000
+一部电影	yi bu dian ying	1000
+想象一下	xiang xiang yi xia	1000
+其实不是	qi shi bu shi	1000
+让我觉得	rang wo jue de	1000
+一个一个	yi ge yi ge	1000
+就是那个	jiu shi na ge	1000
+最好不要	zui hao bu yao	1000
+这么简单	zhe me jian dan	1000
+这也就是	zhe ye jiu shi	1000
+现在看来	xian zai kan lai	1000
+以下几个	yi xia ji ge	1000
+这样可以	zhe yang ke yi	1000
+没有问题	mei you wen ti	1000
+如果有人	ru guo you ren	1000
+如何看待	ru he kan dai	1000
+可以获得	ke yi huo de	1000
+这个道理	zhe ge dao li	1000
+为了防止	wei le fang zhi	1000
+主要包括	zhu yao bao kuo	1000
+一下子就	yi xia zi jiu	1000
+一步一步	yi bu yi bu	1000
+这个国家	zhe ge guo jia	1000
+可以利用	ke yi li yong	1000
+也差不多	ye cha bu duo	1000
+也很重要	ye hen zhong yao	1000
+并不代表	bing bu dai biao	1000
+说到这里	shuo dao zhe li	1000
+游戏公司	you xi gong si	1000
+基金公司	ji jin gong si	1000
+上面提到	shang mian ti dao	1000
+等一系列	deng yi xi lie	1000
+提高自己	ti gao zi ji	1000
+非常方便	fei chang fang bian	1000
+也有不少	ye you bu shao	1000
+知乎专栏	zhi hu zhuan lan	1000
+为了方便	wei le fang bian	1000
+我在这里	wo zai zhe li	1000
+已经没有	yi jing mei you	1000
+自动驾驶	zi dong jia shi	1000
+只能通过	zhi neng tong guo	1000
+那么简单	na me jian dan	1000
+一定程度	yi ding cheng du	1000
+当然不是	dang ran bu shi	1000
+感受到了	gan shou dao le	1000
+一个国家	yi ge guo jia	1000
+你不知道	ni bu zhi dao	1000
+动不动就	dong bu dong jiu	1000
+提供一个	ti gong yi ge	1000
+这个方向	zhe ge fang xiang	1000
+职业发展	zhi ye fa zhan	1000
+也可以用	ye ke yi yong	1000
+以及其他	yi ji qi ta	1000
+我们公司	wo men gong si	1000
+这个数字	zhe ge shu zi	1000
+一些问题	yi xie wen ti	1000
+永远不会	yong yuan bu hui	1000
+因为自己	yin wei zi ji	1000
+这个说法	zhe ge shuo fa	1000
+放在一起	fang zai yi qi	1000
+我不喜欢	wo bu xi huan	1000
+虽然不是	sui ran bu shi	1000
+如何评价	ru he ping jia	1000
+两个方面	liang ge fang mian	1000
+数据显示	shu ju xian shi	1000
+希望可以	xi wang ke yi	1000
+你只需要	ni zhi xu yao	1000
+变得更加	bian de geng jia	1000
+提升自己	ti sheng zi ji	1000
+目前国内	mu qian guo nei	1000
+根本就不	gen ben jiu bu	1000
+有什么用	you shen me yong	1000
+二级市场	er ji shi chang	1000
+其实已经	qi shi yi jing	1000
+问题不大	wen ti bu da	1000
+可以进行	ke yi jin xing	1000
+一般不会	yi ban bu hui	1000
+相关专业	xiang guan zhuan ye	1000
+这玩意儿	zhe wan yi er	1000
+这些事情	zhe xie shi qing	1000
+不一定能	bu yi ding neng	1000
+到处都是	dao chu dou shi	1000
+怎么办呢	zen me ban ne	1000
+中国古代	zhong guo gu dai	1000
+人都知道	ren dou zhi dao	1000
+考研英语	kao yan ying yu	1000
+可以随时	ke yi sui shi	1000
+这份工作	zhe fen gong zuo	1000
+大家分享	da jia fen xiang	1000
+很多问题	hen duo wen ti	1000
+如何选择	ru he xuan ze	1000
+难道不是	nan dao bu shi	1000
+具有一定	ju you yi ding	1000
+我建议你	wo jian yi ni	1000
+这其实是	zhe qi shi shi	1000
+出现问题	chu xian wen ti	1000
+特别是在	te bie shi zai	1000
+肯定不是	ken ding bu shi	1000
+真的不是	zhen de bu shi	1000
+才有可能	cai you ke neng	1000
+重要原因	zhong yao yuan yin	1000
+不是很好	bu shi hen hao	1000
+成为一名	cheng wei yi ming	1000
+如果需要	ru guo xu yao	1000
+就像一个	jiu xiang yi ge	1000
+可以找到	ke yi zhao dao	1000
+应该怎么	ying gai zen me	1000
+交互设计	jiao hu she ji	1000
+时间长了	shi jian chang le	1000
+目前已经	mu qian yi jing	1000
+还是没有	hai shi mei you	1000
+有时候会	you shi hou hui	1000
+你可以在	ni ke yi zai	1000
+这个平台	zhe ge ping tai	1000
+已经完全	yi jing wan quan	1000
+因为这是	yin wei zhe shi	1000
+你要知道	ni yao zhi dao	1000
+一定不要	yi ding bu yao	1000
+另一个是	ling yi ge shi	1000
+解决方法	jie jue fang fa	1000
+希望自己	xi wang zi ji	1000
+这个角度	zhe ge jiao du	1000
+不是所有	bu shi suo you	1000
+关注一下	guan zhu yi xia	1000
+应该不会	ying gai bu hui	1000
+这么说吧	zhe me shuo ba	1000
+有针对性	you zhen dui xing	1000
+这个软件	zhe ge ruan jian	1000
+不同的人	bu tong de ren	1000
+这就是我	zhe jiu shi wo	1000
+印象笔记	yin xiang bi ji	1000
+会告诉你	hui gao su ni	1000
+工作经历	gong zuo jing li	1000
+很可能会	hen ke neng hui	1000
+就足够了	jiu zu gou le	1000
+我的看法	wo de kan fa	1000
+根本不会	gen ben bu hui	1000
+电商平台	dian shang ping tai	1000
+这个市场	zhe ge shi chang	1000
+可能导致	ke neng dao zhi	1000
+变成一个	bian cheng yi ge	1000
+推荐一个	tui jian yi ge	1000
+这一切都	zhe yi qie dou	1000
+可能因为	ke neng yin wei	1000
+还不知道	hai bu zhi dao	1000
+一些东西	yi xie dong xi	1000
+很长时间	hen chang shi jian	1000
+还是有点	hai shi you dian	1000
+持续更新	chi xu geng xin	1000
+我一开始	wo yi kai shi	1000
+整个世界	zheng ge shi jie	1000
+游戏行业	you xi hang ye	1000
+不过现在	bu guo xian zai	1000
+有一点点	you yi dian dian	1000
+就很容易	jiu hen rong yi	1000
+可能存在	ke neng cun zai	1000
+而且这个	er qie zhe ge	1000
+我一个人	wo yi ge ren	1000
+一点也不	yi dian ye bu	1000
+如果这个	ru guo zhe ge	1000
+中国足球	zhong guo zu qiu	1000
+技术分析	ji shu fen xi	1000
+没有人会	mei you ren hui	1000
+帮助大家	bang zhu da jia	1000
+基本可以	ji ben ke yi	1000
+使用体验	shi yong ti yan	1000
+很有帮助	hen you bang zhu	1000
+没有足够	mei you zu gou	1000
+我们还是	wo men hai shi	1000
+说自己是	shuo zi ji shi	1000
+有很多种	you hen duo zhong	1000
+有那么多	you na me duo	1000
+为了自己	wei le zi ji	1000
+人类社会	ren lei she hui	1000
+在工作中	zai gong zuo zhong	1000
+相关知识	xiang guan zhi shi	1000
+相信自己	xiang xin zi ji	1000
+也不至于	ye bu zhi yu	1000
+也是为了	ye shi wei le	1000
+结合起来	jie he qi lai	1000
+建立一个	jian li yi ge	1000
+很有必要	hen you bi yao	1000
+深入了解	shen ru liao jie	1000
+因为现在	yin wei xian zai	1000
+给你带来	gei ni dai lai	1000
+告诉自己	gao su zi ji	1000
+该怎么办	gai zen me ban	1000
+一个普通	yi ge pu tong	1000
+完全就是	wan quan jiu shi	1000
+什么概念	shen me gai nian	1000
+比较喜欢	bi jiao xi huan	1000
+现代社会	xian dai she hui	1000
+也不例外	ye bu li wai	1000
+不知道是	bu zhi dao shi	1000
+可以发现	ke yi fa xian	1000
+发展方向	fa zhan fang xiang	1000
+应用场景	ying yong chang jing	1000
+为了保证	wei le bao zheng	1000
+学弟学妹	xue di xue mei	1000
+到哪里去	dao na li qu	1000
+在现实中	zai xian shi zhong	1000
+当然可以	dang ran ke yi	1000
+感谢大家	gan xie da jia	1000
+在游戏中	zai you xi zhong	1000
+就是没有	jiu shi mei you	1000
+尝试一下	chang shi yi xia	1000
+这是什么	zhe shi shen me	1000
+因为当时	yin wei dang shi	1000
+也没关系	ye mei guan xi	1000
+我们发现	wo men fa xian	1000
+现在这个	xian zai zhe ge	1000
+可以满足	ke yi man zu	1000
+躺在床上	tang zai chuang shang	1000
+全国各地	quan guo ge di	1000
+会有一些	hui you yi xie	1000
+直接影响	zhi jie ying xiang	1000
+但事实上	dan shi shi shang	1000
+排名第一	pai ming di yi	1000
+同比增长	tong bi zeng zhang	1000
+没有其他	mei you qi ta	1000
+就明白了	jiu ming bai le	1000
+有些地方	you xie di fang	1000
+几个问题	ji ge wen ti	1000
+地方政府	di fang zheng fu	1000
+负面情绪	fu mian qing xu	1000
+那种感觉	na zhong gan jue	1000
+就完事了	jiu wan shi le	1000
+这些信息	zhe xie xin xi	1000
+还是因为	hai shi yin wei	1000
+第一部分	di yi bu fen	1000
+喜欢的人	xi huan de ren	1000
+也不过是	ye bu guo shi	1000
+可能出现	ke neng chu xian	1000
+在同一个	zai tong yi ge	1000
+为什么是	wei shen me shi	1000
+我们都是	wo men dou shi	1000
+保护自己	bao hu zi ji	1000
+有这么多	you zhe me duo	1000
+这个想法	zhe ge xiang fa	1000
+都是这样	dou shi zhe yang	1000
+不要因为	bu yao yin wei	1000
+可以想象	ke yi xiang xiang	1000
+就结束了	jiu jie shu le	1000
+独立游戏	du li you xi	1000
+一个地方	yi ge di fang	1000
+像我一样	xiang wo yi yang	1000
+不能接受	bu neng jie shou	1000
+实在不行	shi zai bu xing	1000
+你还可以	ni hai ke yi	1000
+使用场景	shi yong chang jing	1000
+不过这个	bu guo zhe ge	1000
+从来都是	cong lai dou shi	1000
+肉眼可见	rou yan ke jian	1000
+不要觉得	bu yao jue de	1000
+其实我们	qi shi wo men	1000
+不用说了	bu yong shuo le	1000
+你为什么	ni wei shen me	1000
+这个情况	zhe ge qing kuang	1000
+你就知道	ni jiu zhi dao	1000
+我并没有	wo bing mei you	1000
+我们必须	wo men bi xu	1000
+应该知道	ying gai zhi dao	1000
+这个原因	zhe ge yuan yin	1000
+有些时候	you xie shi hou	1000
+学习资料	xue xi zi liao	1000
+另外就是	ling wai jiu shi	1000
+真的很难	zhen de hen nan	1000
+而且还是	er qie hai shi	1000
+今天我们	jin tian wo men	1000
+一个朋友	yi ge peng you	1000
+总之就是	zong zhi jiu shi	1000
+力量训练	li liang xun lian	1000
+不用多说	bu yong duo shuo	1000
+体验一下	ti yan yi xia	1000
+开始学习	kai shi xue xi	1000
+图片来源	tu pian lai yuan	1000
+比较明显	bi jiao ming xian	1000
+结果发现	jie guo fa xian	1000
+实木家具	shi mu jia ju	1000
+你会觉得	ni hui jue de	1000
+其他学校	qi ta xue xiao	1000
+英语学习	ying yu xue xi	1000
+工作环境	gong zuo huan jing	1000
+这个数据	zhe ge shu ju	1000
+你有没有	ni you mei you	1000
+有人认为	you ren ren wei	1000
+一个故事	yi ge gu shi	1000
+其他行业	qi ta hang ye	1000
+考试科目	kao shi ke mu	1000
+完成任务	wan cheng ren wu	1000
+这个时期	zhe ge shi qi	1000
+说了一句	shuo le yi ju	1000
+都是因为	dou shi yin wei	1000
+最大程度	zui da cheng du	1000
+这个例子	zhe ge li zi	1000
+从来都不	cong lai dou bu	1000
+不能理解	bu neng li jie	1000
+考试时间	kao shi shi jian	1000
+为了保护	wei le bao hu	1000
+主要内容	zhu yao nei rong	1000
+相关信息	xiang guan xin xi	1000
+表达自己	biao da zi ji	1000
+再来看看	zai lai kan kan	1000
+反正就是	fan zheng jiu shi	1000
+真的没有	zhen de mei you	1000
+这种做法	zhe zhong zuo fa	1000
+我们没有	wo men mei you	1000
+这个观点	zhe ge guan dian	1000
+他们没有	ta men mei you	1000
+我们认为	wo men ren wei	1000
+已经可以	yi jing ke yi	1000
+在网络上	zai wang luo shang	1000
+还是觉得	hai shi jue de	1000
+相关内容	xiang guan nei rong	1000
+第二部分	di er bu fen	1000
+遇到一个	yu dao yi ge	1000
+正确答案	zheng que da an	1000
+真的觉得	zhen de jue de	1000
+我只想说	wo zhi xiang shuo	1000
+看了一眼	kan le yi yan	1000
+是否存在	shi fou cun zai	1000
+出国留学	chu guo liu xue	1000
+可以解决	ke yi jie jue	1000
+不要以为	bu yao yi wei	1000
+大学四年	da xue si nian	1000
+就不会有	jiu bu hui you	1000
+一部分是	yi bu fen shi	1000
+最好还是	zui hao hai shi	1000
+这张照片	zhe zhang zhao pian	1000
+已经足够	yi jing zu gou	1000
+一个概念	yi ge gai nian	1000
+还是那个	hai shi na ge	1000
+中国文化	zhong guo wen hua	1000
+为了解决	wei le jie jue	1000
+我看到了	wo kan dao le	1000
+岁的时候	sui de shi hou	1000
+自己没有	zi ji mei you	1000
+都是需要	dou shi xu yao	1000
+不太了解	bu tai liao jie	1000
+什么意思	shen me yi si	1000
+每天早上	mei tian zao shang	1000
+意识到了	yi shi dao le	1000
+无法理解	wu fa li jie	1000
+他们之间	ta men zhi jian	1000
+时间成本	shi jian cheng ben	1000
+联系起来	lian xi qi lai	1000
+还是非常	hai shi fei chang	1000
+一个东西	yi ge dong xi	1000
+也不愿意	ye bu yuan yi	1000
+考公务员	kao gong wu yuan	1000
+都能找到	dou neng zhao dao	1000
+也没必要	ye mei bi yao	1000
+接受不了	jie shou bu liao	1000
+有可能会	you ke neng hui	1000
+已经不再	yi jing bu zai	1000
+比较合适	bi jiao he shi	1000
+不太清楚	bu tai qing chu	1000
+相信大家	xiang xin da jia	1000
+另一个人	ling yi ge ren	1000
+一定会有	yi ding hui you	1000
+怀疑自己	huai yi zi ji	1000
+所以只能	suo yi zhi neng	1000
+一脸懵逼	yi lian meng bi	1000
+你能不能	ni neng bu neng	1000
+需要了解	xu yao liao jie	1000
+这个工作	zhe ge gong zuo	1000
+课程设置	ke cheng she zhi	1000
+可以继续	ke yi ji xu	1000
+可以提供	ke yi ti gong	1000
+时间久了	shi jian jiu le	1000
+了解更多	liao jie geng duo	1000
+目标院校	mu biao yuan xiao	1000
+这就需要	zhe jiu xu yao	1000
+都不可能	dou bu ke neng	1000
+使用方法	shi yong fang fa	1000
+我是不是	wo shi bu shi	1000
+高赞回答	gao zan hui da	1000
+改变自己	gai bian zi ji	1000
+我也不会	wo ye bu hui	1000
+华语乐坛	hua yu yue tan	1000
+对你来说	dui ni lai shuo	1000
+是否能够	shi fou neng gou	1000
+有些东西	you xie dong xi	1000
+出了一个	chu le yi ge	1000
+提供一些	ti gong yi xie	1000
+一级市场	yi ji shi chang	1000
+你们这些	ni men zhe xie	1000
+更不要说	geng bu yao shuo	1000
+应该可以	ying gai ke yi	1000
+发展起来	fa zhan qi lai	1000
+研究发现	yan jiu fa xian	1000
+金融专硕	jin rong zhuan shuo	1000
+做了什么	zuo le shen me	1000
+这种类型	zhe zhong lei xing	1000
+应该如何	ying gai ru he	1000
+如果可以	ru guo ke yi	1000
+遇到问题	yu dao wen ti	1000
+不同程度	bu tong cheng du	1000
+我们这个	wo men zhe ge	1000
+这个结果	zhe ge jie guo	1000
+互联网上	hu lian wang shang	1000
+价值投资	jia zhi tou zi	1000
+查了一下	cha le yi xia	1000
+这个题目	zhe ge ti mu	1000
+我就知道	wo jiu zhi dao	1000
+装修公司	zhuang xiu gong si	1000
+这个城市	zhe ge cheng shi	1000
+任何事情	ren he shi qing	1000
+我们一起	wo men yi qi	1000
+不知道你	bu zhi dao ni	1000
+问题来了	wen ti lai le	1000
+比较麻烦	bi jiao ma fan	1000
+没什么好	mei shen me hao	1000
+处理方式	chu li fang shi	1000
+如果你要	ru guo ni yao	1000
+数据科学	shu ju ke xue	1000
+特殊情况	te shu qing kuang	1000
+知识储备	zhi shi chu bei	1000
+但并不是	dan bing bu shi	1000
+应该也是	ying gai ye shi	1000
+同样也是	tong yang ye shi	1000
+在手机上	zai shou ji shang	1000
+一个行业	yi ge hang ye	1000
+其中之一	qi zhong zhi yi	1000
+视频网站	shi pin wang zhan	1000
+任何东西	ren he dong xi	1000
+相当不错	xiang dang bu cuo	1000
+可以肯定	ke yi ken ding	1000
+三个方面	san ge fang mian	1000
+很快就会	hen kuai jiu hui	1000
+每天都要	mei tian dou yao	1000
+每年都有	mei nian dou you	1000
+很大程度	hen da cheng du	1000
+这个节目	zhe ge jie mu	1000
+不得不提	bu de bu ti	1000
+从来不是	cong lai bu shi	1000
+十分重要	shi fen zhong yao	1000
+都不需要	dou bu xu yao	1000
+印象最深	yin xiang zui shen	1000
+整个行业	zheng ge hang ye	1000
+其实并不	qi shi bing bu	1000
+游戏开发	you xi kai fa	1000
+因为我是	yin wei wo shi	1000
+十几年前	shi ji nian qian	1000
+这一系列	zhe yi xi lie	1000
+我们今天	wo men jin tian	1000
+给你一个	gei ni yi ge	1000
+每天都有	mei tian dou you	1000
+尽可能地	jin ke neng de	1000
+我有一个	wo you yi ge	1000
+我的朋友	wo de peng you	1000
+我就觉得	wo jiu jue de	1000
+曾经说过	ceng jing shuo guo	1000
+社会地位	she hui di wei	1000
+完全不是	wan quan bu shi	1000
+综合能力	zong he neng li	1000
+没有人能	mei you ren neng	1000
+都是如此	dou shi ru ci	1000
+需要我们	xu yao wo men	1000
+在学校里	zai xue xiao li	1000
+不是那么	bu shi na me	1000
+个人看法	ge ren kan fa	1000
+可以适当	ke yi shi dang	1000
+绝对不能	jue dui bu neng	1000
+跟我一样	gen wo yi yang	1000
+提醒大家	ti xing da jia	1000
+我不认为	wo bu ren wei	1000
+这种时候	zhe zhong shi hou	1000
+一定要把	yi ding yao ba	1000
+不能完全	bu neng wan quan	1000
+就不错了	jiu bu cuo le	1000
+我更喜欢	wo geng xi huan	1000
+最大限度	zui da xian du	1000
+需要时间	xu yao shi jian	1000
+很难想象	hen nan xiang xiang	1000
+了解自己	liao jie zi ji	1000
+生活质量	sheng huo zhi liang	1000
+日常使用	ri chang shi yong	1000
+这个目标	zhe ge mu biao	1000
+沟通能力	gou tong neng li	1000
+进行调整	jin xing tiao zheng	1000
+数据来源	shu ju lai yuan	1000
+一个例子	yi ge li zi	1000
+总结出来	zong jie chu lai	1000
+反应过来	fan ying guo lai	1000
+思考一下	si kao yi xia	1000
+我告诉你	wo gao su ni	1000
+没有时间	mei you shi jian	1000
+免费下载	mian fei xia zai	1000
+其实可以	qi shi ke yi	1000
+意义不大	yi yi bu da	1000
+自然也就	zi ran ye jiu	1000
+那一瞬间	na yi shun jian	1000
+发现问题	fa xian wen ti	1000
+重要因素	zhong yao yin su	1000
+以下简称	yi xia jian cheng	1000
+学生时代	xue sheng shi dai	1000
+差不多是	cha bu duo shi	1000
+这两个人	zhe liang ge ren	1000
+金融工程	jin rong gong cheng	1000
+系统学习	xi tong xue xi	1000
+获得更多	huo de geng duo	1000
+因为疫情	yin wei yi qing	1000
+完全一样	wan quan yi yang	1000
+仔细想想	zi xi xiang xiang	1000
+查漏补缺	cha lou bu que	1000
+一个人在	yi ge ren zai	1000
+就会导致	jiu hui dao zhi	1000
+第一梯队	di yi ti dui	1000
+教育机构	jiao yu ji gou	1000
+这个逻辑	zhe ge luo ji	1000
+突然出现	tu ran chu xian	1000
+项目经验	xiang mu jing yan	1000
+就一定要	jiu yi ding yao	1000
+经验分享	jing yan fen xiang	1000
+最受欢迎	zui shou huan ying	1000
+职业选手	zhi ye xuan shou	1000
+一个男人	yi ge nan ren	1000
+因为这样	yin wei zhe yang	1000
+承认自己	cheng ren zi ji	1000
+不一定要	bu yi ding yao	1000
+企业文化	qi ye wen hua	1000
+中国电影	zhong guo dian ying	1000
+西方国家	xi fang guo jia	1000
+毕竟不是	bi jing bu shi	1000
+一个游戏	yi ge you xi	1000
+推荐一下	tui jian yi xia	1000
+一些事情	yi xie shi qing	1000
+射击模式	she ji mo shi	1000
+时间安排	shi jian an pai	1000
+主要用于	zhu yao yong yu	1000
+我也没有	wo ye mei you	1000
+怎么处理	zen me chu li	1000
+底层逻辑	di ceng luo ji	1000
+只有这样	zhi you zhe yang	1000
+快速发展	kuai su fa zhan	1000
+这个机会	zhe ge ji hui	1000
+公司内部	gong si nei bu	1000
+各种问题	ge zhong wen ti	1000
+应该还是	ying gai hai shi	1000
+做好准备	zuo hao zhun bei	1000
+学习一下	xue xi yi xia	1000
+看完之后	kan wan zhi hou	1000
+专业领域	zhuan ye ling yu	1000
+可以自行	ke yi zi xing	1000
+药物治疗	yao wu zhi liao	1000
+什么事情	shen me shi qing	1000
+越来越难	yue lai yue nan	1000
+我只知道	wo zhi zhi dao	1000
+你一定要	ni yi ding yao	1000
+美国队长	mei guo dui zhang	1000
+可能没有	ke neng mei you	1000
+那么重要	na me zhong yao	1000
+市场规模	shi chang gui mo	1000
+传统文化	chuan tong wen hua	1000
+有段时间	you duan shi jian	1000
+治疗方案	zhi liao fang an	1000
+一场比赛	yi chang bi sai	1000
+唱片公司	chang pian gong si	1000
+我并不是	wo bing bu shi	1000
+用户需求	yong hu xu qiu	1000
+语文老师	yu wen lao shi	1000
+这已经是	zhe yi jing shi	1000
+都做不到	dou zuo bu dao	1000
+马上就要	ma shang jiu yao	1000
+第一件事	di yi jian shi	1000
+什么问题	shen me wen ti	1000
+可以算是	ke yi suan shi	1000
+是世界上	shi shi jie shang	1000
+一款游戏	yi kuan you xi	1000
+不一样了	bu yi yang le	1000
+学习英语	xue xi ying yu	1000
+思维模式	si wei mo shi	1000
+自己身上	zi ji shen shang	1000
+设计理念	she ji li nian	1000
+有了一个	you le yi ge	1000
+我还记得	wo hai ji de	1000
+一个档次	yi ge dang ci	1000
+可能还会	ke neng hai hui	1000
+如何使用	ru he shi yong	1000
+个人经验	ge ren jing yan	1000
+可以买到	ke yi mai dao	1000
+硕士毕业	shuo shi bi ye	1000
+受到影响	shou dao ying xiang	1000
+无法想象	wu fa xiang xiang	1000
+热门专业	re men zhuan ye	1000
+金融专业	jin rong zhuan ye	1000
+你们可以	ni men ke yi	1000
+这个思路	zhe ge si lu	1000
+一个月后	yi ge yue hou	1000
+一直都在	yi zhi dou zai	1000
+都不愿意	dou bu yuan yi	1000
+传统行业	chuan tong hang ye	1000
+和我一起	he wo yi qi	1000
+如何才能	ru he cai neng	1000
+一个孩子	yi ge hai zi	1000
+对他来说	dui ta lai shuo	1000
+第一个是	di yi ge shi	1000
+特别注意	te bie zhu yi	1000
+在游戏里	zai you xi li	1000
+往往都是	wang wang dou shi	1000
+不是问题	bu shi wen ti	1000
+就不可能	jiu bu ke neng	1000
+可能不是	ke neng bu shi	1000
+不意味着	bu yi wei zhe	1000
+应用商店	ying yong shang dian	1000
+就会变成	jiu hui bian cheng	1000
+不能直接	bu neng zhi jie	1000
+我才知道	wo cai zhi dao	1000
+接受采访	jie shou cai fang	1000
+国内市场	guo nei shi chang	1000
+几个方面	ji ge fang mian	1000
+告诉你们	gao su ni men	1000
+很多学生	hen duo xue sheng	1000
+没有想到	mei you xiang dao	1000
+没有找到	mei you zhao dao	1000
+就会觉得	jiu hui jue de	1000
+千万不能	qian wan bu neng	1000
+还有不少	hai you bu shao	1000
+都没有了	dou mei you le	1000
+建立起来	jian li qi lai	1000
+也不能说	ye bu neng shuo	1000
+也无所谓	ye wu suo wei	1000
+不应该是	bu ying gai shi	1000
+没那么多	mei na me duo	1000
+也可以说	ye ke yi shuo	1000
+可以申请	ke yi shen qing	1000
+最终导致	zui zhong dao zhi	1000
+看起来像	kan qi lai xiang	1000
+这个结论	zhe ge jie lun	1000
+你知道吗	ni zhi dao ma	1000
+推荐系统	tui jian xi tong	1000
+没有多少	mei you duo shao	1000
+非常丰富	fei chang feng fu	1000
+游戏玩家	you xi wan jia	1000
+并不重要	bing bu zhong yao	1000
+直到今天	zhi dao jin tian	1000
+随时可以	sui shi ke yi	1000
+控制不住	kong zhi bu zhu	1000
+别的地方	bie de di fang	1000
+准备工作	zhun bei gong zuo	1000
+改变不了	gai bian bu liao	1000
+是我自己	shi wo zi ji	1000
+让更多人	rang geng duo ren	1000
+人民群众	ren min qun zhong	1000
+可以减少	ke yi jian shao	1000
+确实没有	que shi mei you	1000
+这部影片	zhe bu ying pian	1000
+扒拉扒拉	ba la ba la	1000
+是不需要	shi bu xu yao	1000
+很不错了	hen bu cuo le	1000
+正式开始	zheng shi kai shi	1000
+这部片子	zhe bu pian zi	1000
+没有一点	mei you yi dian	1000
+综合素质	zong he su zhi	1000
+就是喜欢	jiu shi xi huan	1000
+世界上最	shi jie shang zui	1000
+自己可以	zi ji ke yi	1000
+一些细节	yi xie xi jie	1000
+一开始是	yi kai shi shi	1000
+不能因为	bu neng yin wei	1000
+不太适合	bu tai shi he	1000
+上面这些	shang mian zhe xie	1000
+投资机构	tou zi ji gou	1000
+永远无法	yong yuan wu fa	1000
+其他品牌	qi ta pin pai	1000
+开始出现	kai shi chu xian	1000
+影响因素	ying xiang yin su	1000
+显然不是	xian ran bu shi	1000
+可能还是	ke neng hai shi	1000
+这个消息	zhe ge xiao xi	1000
+很清楚了	hen qing chu le	1000
+很难找到	hen nan zhao dao	1000
+更多关于	geng duo guan yu	1000
+看起来是	kan qi lai shi	1000
+通常来说	tong chang lai shuo	1000
+没有能力	mei you neng li	1000
+算得上是	suan de shang shi	1000
+感觉就是	gan jue jiu shi	1000
+有一个人	you yi ge ren	1000
+业务能力	ye wu neng li	1000
+学习方式	xue xi fang shi	1000
+没什么用	mei shen me yong	1000
+可以查看	ke yi cha kan	1000
+任何时候	ren he shi hou	1000
+但是不能	dan shi bu neng	1000
+团队成员	tuan dui cheng yuan	1000
+不难发现	bu nan fa xian	1000
+竞争激烈	jing zheng ji lie	1000
+你们自己	ni men zi ji	1000
+现在还在	xian zai hai zai	1000
+理解不了	li jie bu liao	1000
+可能就会	ke neng jiu hui	1000
+如果对方	ru guo dui fang	1000
+主要成分	zhu yao cheng fen	1000
+能感觉到	neng gan jue dao	1000
+本场比赛	ben chang bi sai	1000

@@ -110,6 +110,7 @@ class OfflineNamesTest {
     }
 
     @Test fun curatedPhraseCandidates() {
+        val encode = schemas.map(::encoder)
         val examples = listOf(
             Probe("松弛感", listOf("songchigan", "ssiigj", "ssiigj")),
             Probe("上大分", listOf("shangdafen", "uhdaff", "uhdaff")),
@@ -119,6 +120,13 @@ class OfflineNamesTest {
             Probe("对局时长", listOf("duijushichang", "dvjuuiih", "dvjuuiih")),
             Probe("请重试", listOf("qingchongshi", "qyisui", "qkisui")),
             Probe("等会儿", listOf("denghuier", "dghver", "dghver")),
+            encodedProbe("赛博功德", "sai bo gong de", encode),
+            encodedProbe("超长合集", "chao chang he ji", encode),
+            encodedProbe("完美弹反", "wan mei tan fan", encode),
+            encodedProbe("随机关卡", "sui ji guan qia", encode),
+            encodedProbe("重开投票", "chong kai tou piao", encode),
+            encodedProbe("一会儿要下雨", "yi hui er yao xia yu", encode),
+            encodedProbe("手机没电了", "shou ji mei dian le", encode),
         )
         runNative { probeEngine(examples, "curated-phrases-engine.json", detailed = true) }
     }
@@ -133,8 +141,8 @@ class OfflineNamesTest {
                         encodedProbe(word, reading, encode)
                     }.toList()
             }
-        assertEquals(1000, entries.size)
-        runNative { probeEngine(entries, "curated-phrases-coverage.json", detailed = false) }
+        assertEquals(7000, entries.size)
+        runNative(timeoutMinutes = 15) { probeEngine(entries, "curated-phrases-coverage.json", detailed = false) }
     }
 
     private fun encoder(schema: String): (String) -> String {
@@ -168,9 +176,9 @@ class OfflineNamesTest {
         } }
     }
 
-    private fun runNative(work: () -> Unit) {
+    private fun runNative(timeoutMinutes: Long = 5, work: () -> Unit) {
         val executor = Executors.newSingleThreadExecutor()
-        try { executor.submit { work() }.get(5, TimeUnit.MINUTES) }
+        try { executor.submit { work() }.get(timeoutMinutes, TimeUnit.MINUTES) }
         finally { executor.shutdownNow() }
     }
 
