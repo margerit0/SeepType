@@ -96,6 +96,41 @@ fn chinese_candidate_click_ignores_english_annotation() {
     assert_eq!(clicked.commands[0].text, "你好");
 }
 #[test]
+fn emoji_selection_replaces_pinyin_with_one_complete_commit() {
+    let (mut session, _) = fixture();
+    let config = Config { suggest_emoji: true, ..Default::default() };
+    let started = session.process(Event { generation: 2, action: Action::Start { config } }).unwrap();
+    let dispatch = |session: &mut Session<Fake>, action| session.process(Event { generation: 2, action }).unwrap();
+    let mut typed = started.clone();
+    for code in "aixin".chars() {
+        typed = dispatch(&mut session, Action::Key { code: code as u32, modifiers: 0 });
+    }
+    assert_eq!(typed.emoji_candidates, ["❤️"]);
+    let stale = dispatch(&mut session, Action::SelectEmoji { index: 0, revision: started.revision });
+    assert!(stale.commands.is_empty());
+    assert_eq!(stale.context.input, "aixin");
+    let pick = Action::SelectEmoji { index: 0, revision: typed.revision };
+    let clicked = dispatch(&mut session, pick.clone());
+    assert_eq!(clicked.commands, vec![EditorCommand { id: 1, kind: "commit".into(), text: "❤️".into() }]);
+    assert!(clicked.context.input.is_empty() && clicked.emoji_candidates.is_empty());
+    assert!(dispatch(&mut session, pick).commands.is_empty());
+}
+
+#[test]
+fn private_editor_rejects_emoji_even_with_suggestions_enabled() {
+    let (mut session, _) = fixture();
+    let config = Config { suggest_emoji: true, no_personalization: true, ..Default::default() };
+    session.process(Event { generation: 2, action: Action::Start { config } }).unwrap();
+    let mut typed = session.process(Event { generation: 2, action: Action::Read }).unwrap();
+    for code in "aixin".chars() {
+        typed = session.process(Event { generation: 2, action: Action::Key { code: code as u32, modifiers: 0 } }).unwrap();
+    }
+    assert!(typed.emoji_candidates.is_empty());
+    let pick = session.process(Event { generation: 2, action: Action::SelectEmoji { index: 0, revision: typed.revision } }).unwrap();
+    assert!(pick.commands.is_empty());
+    assert_eq!(pick.context.input, "aixin");
+}
+#[test]
 fn space_and_return_commit_raw_spelling_instead_of_selecting_candidates() {
     for code in [SPACE, RETURN] {
         for has_candidates in [true, false] {

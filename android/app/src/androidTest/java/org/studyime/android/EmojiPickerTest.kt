@@ -12,9 +12,44 @@ import org.json.JSONObject
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.studyime.android.settings.Preferences
 
 @RunWith(AndroidJUnit4::class)
 class EmojiPickerTest {
+    private fun checkCandidateSuggestions(d: ImeDriver) {
+        val ui = d.device
+        val prefs = Preferences.get(d.context)
+        val original = prefs.state.value
+        val emoji = By.res("emoji_candidate_0")
+        val schemes = listOf("全拼" to "aixin", "自然码" to "aixn", "小鹤" to "aixb")
+        try {
+            for ((scheme, code) in schemes) {
+                d.launch("multiline")
+                d.openQuickSettings()
+                d.chooseScheme(scheme)
+                d.closeQuickSettings()
+                d.type(code.dropLast(1))
+                assertTrue("$scheme has a Chinese candidate", ui.wait(Until.hasObject(By.res("candidate_0")), 8000))
+                assertTrue("$scheme requires complete spelling", !ui.hasObject(emoji))
+                d.tapKey(code.last().toString())
+                val match = ui.wait(Until.findObject(emoji), 8000)
+                    ?: error("Missing emoji candidate in $scheme for preedit ${d.editor().text}")
+                val first = ui.findObject(By.res("candidate_0")) ?: error("Missing first Chinese candidate")
+                assertTrue("$scheme keeps the first Chinese candidate first", first.visibleBounds.right <= match.visibleBounds.left)
+                match.click()
+                d.expectText("❤️")
+                assertTrue("Choosing emoji clears the candidates", ui.wait(Until.gone(emoji), 8000))
+            }
+
+            d.launch("private")
+            d.type("aixin")
+            d.candidate("爱心")
+            assertTrue("Private editors do not offer emoji candidates", !ui.hasObject(emoji))
+        } finally {
+            prefs.update { original }
+        }
+    }
+
     @Test fun picksUnicodeAndReturnsToKeyboard() {
         val d = ImeDriver()
         val ui = d.device
@@ -90,6 +125,8 @@ class EmojiPickerTest {
                 d.launch(kind)
                 check("$kind does not offer emoji entry", !ui.hasObject(entry))
             }
+            checkCandidateSuggestions(d)
+            check("Emoji candidates commit in all three schemes and stay hidden in private editors", true)
             report.put("passed", true)
         } finally {
             File(d.context.filesDir, "emoji-picker-report.json").writeText(report.toString(2))

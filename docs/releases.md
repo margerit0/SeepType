@@ -4,7 +4,7 @@ Android 与 Windows 共用项目主页，分别编号、验证和发布。这里
 
 ## Android
 
-**公开预览：[下载 0.1.0-preview.7](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.7)。** 最低系统版本为 Android 10，支持 `arm64-v8a` 和 `x86_64`。从 GitHub 发行版 `preview.6` 可覆盖升级。
+**公开预览：[下载 0.1.0-preview.8](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.8)。** 最低系统版本为 Android 10，支持 `arm64-v8a` 和 `x86_64`。从 GitHub 发行版 `preview.7` 可覆盖升级。
 
 1. 从发布页下载已签名的 APK。若已安装同包名但签名不同的开发版本，不能直接覆盖安装；不要为了试用就卸载有本地词频数据的版本。
 2. 在测试设备上安装 APK，打开「SeepType」，依次点「启用拾词」和「切换键盘」，在系统选择框里选 SeepType。
@@ -13,6 +13,13 @@ Android 与 Windows 共用项目主页，分别编号、验证和发布。这里
 Android 公开预览沿用 AI 语义审校，并核对固定快照、来源署名及自动引擎回归，不要求逐条人工复审。词义仍可能有误，欢迎反馈。本版签名 APK 的验证范围见发布说明，不以其他分支或旧 APK 的结果代替。
 
 也可以在 Windows x64 电脑上按 [Android 构建说明](../android/README.md#构建环境)自行构建；默认生成的是本地开发签名 APK，不是发布页提供的发行签名 APK。
+
+### Android Preview 8
+
+- 新增 6,000 个中文短语，补充词组总数达到 7,000 条。其中新增常见词组 4,656 条、日常生活表达 231 条、网络用语 518 条、游戏用语 595 条。全拼、自然码双拼和小鹤双拼共用这份离线词库。
+- 输入完整的表情拼音时，Emoji 会出现在中文候选旁，可直接点选。例如全拼 `xiaoku` 会显示 😂 和 🤣。三种拼音方案均支持。
+
+最终签名 APK 的验证范围和校验文件见 [GitHub 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.8)。
 
 ### Android Preview 7
 

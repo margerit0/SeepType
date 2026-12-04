@@ -28,6 +28,7 @@ data class EngineSnapshot(
     val highlighted: Int = 0,
     val candidates: List<Candidate> = emptyList(),
     val spellingCandidates: List<String> = emptyList(),
+    val emojiCandidates: List<String> = emptyList(),
     val schema: String = "study",
     val pendingSchema: String? = null,
     val showEnglish: Boolean = true,
@@ -46,6 +47,7 @@ data class EngineSnapshot(
             val context = json.getJSONObject("context")
             val candidates = context.getJSONArray("candidates")
             val spellings = json.optJSONArray("spellingCandidates")
+            val emoji = json.optJSONArray("emojiCandidates")
             val commands = json.getJSONArray("commands")
             val target = json.optJSONObject("target")?.let {
                 CandidateTarget(it.getString("token"), it.getInt("index"), it.getString("chinese"),
@@ -61,6 +63,7 @@ data class EngineSnapshot(
                     Candidate(it.getString("chinese"), it.getString("english"))
                 } },
                 spellingCandidates = spellings?.let { List(it.length(), it::getString) }.orEmpty(),
+                emojiCandidates = emoji?.let { List(it.length(), it::getString) }.orEmpty(),
                 schema = json.getString("schema"),
                 pendingSchema = if (json.isNull("pendingSchema")) null else json.getString("pendingSchema"),
                 showEnglish = json.getBoolean("showEnglish"), userLearning = json.getBoolean("userLearning"),

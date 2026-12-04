@@ -4,6 +4,7 @@
 use serde::{Deserialize, Serialize};
 
 mod english;
+mod emoji;
 pub use english::EnglishLexicon;
 
 pub type Result<T> = std::result::Result<T, String>;
@@ -42,11 +43,13 @@ pub struct Config {
     pub sensitive: bool,
     pub no_personalization: bool,
     pub suggest_spellings: bool,
+    pub suggest_emoji: bool,
 }
 impl Default for Config {
     fn default() -> Self {
         Self { version: 1, schema: "study".into(), show_english: true, user_learning: true,
-            ascii_mode: false, sensitive: false, no_personalization: false, suggest_spellings: false }
+            ascii_mode: false, sensitive: false, no_personalization: false, suggest_spellings: false,
+            suggest_emoji: false }
     }
 }
 impl Config {
@@ -102,6 +105,7 @@ pub enum Action {
     Literal { text: String },
     Select { index: usize, revision: u64 },
     SelectSpelling { index: usize, revision: u64 },
+    SelectEmoji { index: usize, revision: u64 },
     Inspect { index: usize, revision: u64 },
     English { token: String },
     Forget { token: String },
@@ -147,6 +151,8 @@ pub struct Snapshot {
     pub revision: u64,
     pub context: Context,
     pub spelling_candidates: Vec<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub emoji_candidates: Vec<&'static str>,
     pub schema: String,
     pub pending_schema: Option<String>,
     pub show_english: bool,
@@ -256,6 +262,13 @@ impl<E: Engine> Session<E> {
         }
     }
 
+    fn emoji_candidates(&self, context: &Context) -> &'static [&'static str] {
+        if !self.config.suggest_emoji || self.config.ascii() || self.config.no_personalization {
+            return &[];
+        }
+        emoji::suggestions(context, &self.active_schema)
+    }
+
     fn ascii_key(&mut self, commands: &mut Vec<EditorCommand>, code: u32) -> Result<()> {
         if code == BACKSPACE {
             if self.spelling.is_empty() { return self.command(commands, "delete", String::new()); }
@@ -291,7 +304,9 @@ impl<E: Engine> Session<E> {
             for candidate in &mut context.candidates { candidate.english.clear(); }
         }
         let spelling_candidates = self.spelling_candidates(&context);
+        let emoji_candidates = self.emoji_candidates(&context).to_vec();
         Ok(Snapshot { ok: true, generation: self.generation, revision: self.revision, context, spelling_candidates,
+            emoji_candidates,
             schema: self.active_schema.clone(),
             pending_schema: (self.active_schema != self.config.schema).then(|| self.config.schema.clone()),
             show_english: self.config.english(), user_learning: self.config.learning(), ascii_mode: self.config.ascii(),
@@ -410,6 +425,17 @@ impl<E: Engine> Session<E> {
                 self.invalidate()?;
                 self.commit_raw(&mut commands, text)?;
             },
+            Action::SelectEmoji { index, revision } => {
+                if revision != self.revision {
+                    return self.snapshot(commands, "stale-candidate".into());
+                }
+                let context = self.context()?;
+                let Some(&text) = self.emoji_candidates(&context).get(index) else {
+                    return self.snapshot(commands, "stale-candidate".into());
+                };
+                self.invalidate()?;
+                self.commit_raw(&mut commands, text.into())?;
+            },
             Action::Page { backwards, revision } => {
                 if revision != self.revision { return self.snapshot(commands, "stale-candidate".into()); }
                 self.invalidate()?;
@@ -432,6 +458,7 @@ impl<E: Engine> Session<E> {
                 config.sensitive = self.config.sensitive;
                 config.no_personalization = self.config.no_personalization;
                 config.suggest_spellings = self.config.suggest_spellings;
+                config.suggest_emoji = self.config.suggest_emoji;
                 self.engine.configure(&config)?;
                 self.config = config;
             },

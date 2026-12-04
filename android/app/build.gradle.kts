@@ -16,8 +16,8 @@ android {
         applicationId = "org.studyime.android"
         minSdk = 29
         targetSdk = 35
-        versionCode = 7
-        versionName = "0.1.0-preview.7"
+        versionCode = 8
+        versionName = "0.1.0-preview.8"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }

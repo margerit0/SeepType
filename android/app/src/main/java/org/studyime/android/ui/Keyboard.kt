@@ -108,7 +108,7 @@ fun StudyKeyboard(
     val systemReduced = remember { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
     val reduced = prefs.reduceMotion || systemReduced
     val effectivePrefs = prefs.copy(reduceMotion = reduced)
-    val candidates = remember(state.candidates, state.spellingCandidates) { state.keyboardCandidates() }
+    val candidates = remember(state.candidates, state.spellingCandidates, state.emojiCandidates) { state.keyboardCandidates() }
     val hasCandidates = candidates.isNotEmpty()
     var page by remember(state.generation) { mutableStateOf(if (editor.numeric) "numbers" else "letters") }
     var shift by remember(state.generation) { mutableStateOf(ShiftMode.LOWER) }
@@ -419,7 +419,7 @@ private fun CandidateStrip(candidates: List<KeyboardCandidate>, state: EngineSna
         Row(Modifier.weight(1f).testTag("candidate_scroll").horizontalScroll(scroll),
             horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
             candidates.forEach { candidate ->
-                key(state.page, candidate.spelling, candidate.index) {
+                key(state.page, candidate.kind, candidate.index) {
                     CandidateCard(candidate, state, prefs, send, Modifier.widthIn(min = 48.dp), compact = true)
                 }
             }
@@ -434,14 +434,19 @@ private fun CandidateStrip(candidates: List<KeyboardCandidate>, state: EngineSna
     }
 }
 
-private data class KeyboardCandidate(val index: Int, val text: String, val english: String? = null) {
-    val spelling: Boolean get() = english == null
+private enum class CandidateKind(val action: String, val tag: String, val label: String) {
+    CHINESE("select", "candidate", "输入中文"),
+    SPELLING("selectSpelling", "spelling_candidate", "输入英文"),
+    EMOJI("selectEmoji", "emoji_candidate", "输入表情"),
 }
 
+private data class KeyboardCandidate(val kind: CandidateKind, val index: Int, val text: String, val english: String = "")
+
 private fun EngineSnapshot.keyboardCandidates(): List<KeyboardCandidate> {
-    val chinese = candidates.mapIndexed { index, candidate -> KeyboardCandidate(index, candidate.chinese, candidate.english) }
-    val spellings = spellingCandidates.mapIndexed { index, text -> KeyboardCandidate(index, text) }
-    return chinese.take(1) + spellings + chinese.drop(1)
+    val chinese = candidates.mapIndexed { index, candidate -> KeyboardCandidate(CandidateKind.CHINESE, index, candidate.chinese, candidate.english) }
+    val spellings = spellingCandidates.mapIndexed { index, text -> KeyboardCandidate(CandidateKind.SPELLING, index, text) }
+    val emoji = emojiCandidates.mapIndexed { index, text -> KeyboardCandidate(CandidateKind.EMOJI, index, text) }
+    return chinese.take(1) + emoji + spellings + chinese.drop(1)
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -451,30 +456,35 @@ private fun CandidateCard(candidate: KeyboardCandidate, state: EngineSnapshot, p
     val colors = LocalStudyColors.current
     val view = LocalView.current
     val index = candidate.index
-    val highlighted = if (candidate.spelling) state.asciiMode && index == 0 else index == state.highlighted
-    fun select() = send(event(if (candidate.spelling) "selectSpelling" else "select", "index" to index, "revision" to state.revision))
+    val kind = candidate.kind
+    val highlighted = when (kind) {
+        CandidateKind.CHINESE -> index == state.highlighted
+        CandidateKind.SPELLING -> state.asciiMode && index == 0
+        CandidateKind.EMOJI -> false
+    }
+    fun select() = send(event(kind.action, "index" to index, "revision" to state.revision))
     fun inspect() = send(event("inspect", "index" to index, "revision" to state.revision))
-    val longPress: ((Offset) -> Unit)? = if (candidate.spelling) null else { _ ->
+    val longPress: ((Offset) -> Unit)? = if (kind != CandidateKind.CHINESE) null else { _ ->
         if (prefs.haptics) view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         inspect()
     }
     Column(modifier.background(if (highlighted) colors.tint else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(11.dp))
-        .pointerInput(state.generation, state.revision, candidate.spelling, index) {
+        .pointerInput(state.generation, state.revision, kind, index) {
             detectTapGestures(onTap = { select() }, onLongPress = longPress)
         }
         .semantics(mergeDescendants = true) {
-            if (candidate.spelling) text = AnnotatedString(candidate.text)
-            else contentDescription = candidate.text + if (state.showEnglish && !candidate.english.isNullOrEmpty()) "，英文释义：${candidate.english}" else ""
+            if (kind == CandidateKind.SPELLING) text = AnnotatedString(candidate.text)
+            else contentDescription = candidate.text + if (state.showEnglish && candidate.english.isNotEmpty()) "，英文释义：${candidate.english}" else ""
             role = Role.Button
             selected = highlighted
-            onClick(label = if (candidate.spelling) "输入英文" else "输入中文") { select(); true }
-            if (!candidate.spelling) onLongClick(label = if (state.showEnglish) "查看释义与选词学习" else "查看选词学习") { inspect(); true }
-        }.testTag(if (candidate.spelling) "spelling_candidate_$index" else "candidate_$index")
+            onClick(label = kind.label) { select(); true }
+            if (kind == CandidateKind.CHINESE) onLongClick(label = if (state.showEnglish) "查看释义与选词学习" else "查看选词学习") { inspect(); true }
+        }.testTag("${kind.tag}_$index")
         .heightIn(min = 48.dp).padding(horizontal = if (compact) 3.dp else 5.dp, vertical = if (compact) 3.dp else 7.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         val maxLines = if (compact) 1 else Int.MAX_VALUE
         val label = Modifier.clearAndSetSemantics { }
-        if (state.showEnglish && state.candidates.isNotEmpty()) Text(candidate.english.orEmpty().ifEmpty { " " },
+        if (kind != CandidateKind.EMOJI && state.showEnglish && state.candidates.isNotEmpty()) Text(candidate.english.ifEmpty { " " },
             color = if (highlighted) colors.accent else colors.subtle,
             fontFamily = LocalLatinFont.current, fontSize = ((if (compact) 11 else 12) * prefs.textScale).sp,
             lineHeight = ((if (compact) 15 else 16) * prefs.textScale).sp, maxLines = maxLines, softWrap = !compact,
@@ -520,7 +530,7 @@ private fun ExpandedCandidates(candidates: List<KeyboardCandidate>, state: Engin
         FlowRow(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll),
             horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             candidates.forEach { candidate ->
-                key(state.page, candidate.spelling, candidate.index) {
+                key(state.page, candidate.kind, candidate.index) {
                     CandidateCard(candidate, state, prefs, send, Modifier.widthIn(min = minCardWidth))
                 }
             }
