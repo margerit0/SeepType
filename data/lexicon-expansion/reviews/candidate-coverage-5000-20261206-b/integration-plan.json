@@ -1,0 +1,6 @@
+{
+  "baseline_directory": "data/lexicon-expansion/reviews/candidate-coverage-5000-20261206",
+  "baseline_sha256": "2de9a8502cd776d76e9f8951037a3a8db7510c98e15656a802e022167a8951e3",
+  "baseline_records": 18429,
+  "new_candidates": 5000
+}

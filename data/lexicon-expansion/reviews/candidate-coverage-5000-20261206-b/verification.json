@@ -1,0 +1,72 @@
+{
+  "checked_at": "2026-12-06T10:43:23+00:00",
+  "passed": true,
+  "checked_new_chinese_candidates": 5000,
+  "completed_checks": 15000,
+  "schemas": [
+    {
+      "schema": "study",
+      "startup": {
+        "version": "1.13.1",
+        "lua_module": true,
+        "octagram_module": false,
+        "predict_module": false,
+        "pointer_bits": 64,
+        "maintenance_ms": 959.629
+      },
+      "passed": 5000,
+      "failed": 0,
+      "first_page": 4892,
+      "checks_sha256": "0fd143cabe6cb04e3a690d3fea0679a9ec4ab4004489445f5765c51673f75854"
+    },
+    {
+      "schema": "study_double_pinyin",
+      "startup": {
+        "version": "1.13.1",
+        "lua_module": true,
+        "octagram_module": false,
+        "predict_module": false,
+        "pointer_bits": 64,
+        "maintenance_ms": 974.081
+      },
+      "passed": 5000,
+      "failed": 0,
+      "first_page": 4892,
+      "checks_sha256": "93f0f9652f32a7b3234513ebcd130e440ac79b7e2fc07e2b45a5db94ded986a8"
+    },
+    {
+      "schema": "study_flypy",
+      "startup": {
+        "version": "1.13.1",
+        "lua_module": true,
+        "octagram_module": false,
+        "predict_module": false,
+        "pointer_bits": 64,
+        "maintenance_ms": 971.794
+      },
+      "passed": 5000,
+      "failed": 0,
+      "first_page": 4892,
+      "checks_sha256": "90d747f30c21c59f0840ed5c56dd900fb78f9eed00bb4cfdb52d15f4f81b2d96"
+    }
+  ],
+  "first_page_coverage": {
+    "inputs": 500,
+    "candidate_slots": 2491,
+    "first_slots": 500,
+    "before_words": 1497,
+    "before_first_words": 456,
+    "after_words": 1532,
+    "after_first_words": 457,
+    "other_slots": 1991,
+    "before_other_words": 1041,
+    "after_other_words": 1075,
+    "order_identical": true,
+    "pages_sha256": "2d28b87567c5b074110f631537b7297da30270e0c5e082615f647c5a97ebf660"
+  },
+  "snapshot_summary_sha256": "1ce7fb0368bb529208168520fcfccc3f3771f2db3cb3fbdb653a0e91293536f5",
+  "probe_sha256": "392cbf6b8bbc1c3d758a8e9fbcafb3b5df02bfa5ae50460341239020c224bf71",
+  "rime_sha256": "ef9e59d7e3bcbb89b33af5418ba99de9347f1b51ec00f37770801758e83ecc56",
+  "verification_script_sha256": "eef717ed07fc34ae178c383aff3057aeabdd96f86f136dd8552296db39c9f200",
+  "scope": "Isolated x64 Rime. Every new candidate was selected in Chinese and committed in English."
+}

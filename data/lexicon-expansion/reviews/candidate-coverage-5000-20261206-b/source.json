@@ -1,0 +1,20 @@
+{
+  "url": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+  "effective_url": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+  "fetched_at": "2026-12-06T07:23:27+00:00",
+  "archive_sha256": "db0f2dfb53755f47a448c87067d42d195af315965833d61917921ee30f4e7272",
+  "text_sha256": "6e30404fd20efe31a432df7174c008d74c99518656c09cc0beb2dfc44127fe46",
+  "source_id": "cc-cedict-20261205",
+  "source_date": "2026-12-05T08:26:49Z",
+  "homepage": "https://www.mdbg.net/chinese/dictionary?page=cc-cedict",
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license_file": "data/lexicon/licenses/CC-BY-SA-4.0.txt",
+  "attribution": "CC-CEDICT community contributors; published by MDBG; based on CEDICT by Paul Andrew Denisowski.",
+  "source_entries": 125527,
+  "mappings_sha256": "3e9f6d6f07c82c2a380d2f95b32843d8d52443f6abbf5b10e47eb9c5c785c053",
+  "cross_references": {},
+  "selection": "Previously unannotated reachable Chinese candidates after the first 5,000-candidate coverage batch. Ranked by pinned Chinese dictionary weight times one plus first-page appearances (capped at three) on 5,000 frequent two-character-word pinyin inputs. A single contextual English spelling was selected per candidate. The table retains the original numbered reading and dictionary source line.",
+  "pos_reference": "The existing pinned ECDICT edition (data/lexicon-expansion/sources.lock.json) helped check word classes. No ECDICT definitions are reproduced.",
+  "modifications": "Selected or adapted a single English lemma for a simplified Chinese candidate. Infinitive prefixes and articles are omitted. Chinese sense labels and parts of speech are added. Five entries received explicit editorial selections for a more useful single-word sense: ?? tablet, ?? literal, ?? soup, ?? cereal, and ?? menstruation. The selection and adaptations are distributed under CC BY-SA 4.0."
+}
