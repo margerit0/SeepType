@@ -142,6 +142,36 @@ class CandidateWidthTest {
         assertSameRendering(inStrip = false)
     }
 
+    @Test fun pinyinEmojiAlignsWithChineseWithAndWithoutGlosses() {
+        state.value = EngineSnapshot(ready = true, input = "xiao", showEnglish = true,
+            candidates = listOf(Candidate("小", "small"), Candidate("笑", "")), emojiCandidates = listOf("😄"))
+        showKeyboard(320)
+        val inStrip = hasAnyAncestor(hasTestTag("candidate_scroll"))
+
+        fun assertAligned(expanded: Boolean) {
+            val container = if (expanded) !inStrip else inStrip
+            fun glyphCenter(tag: String) = compose.onNode(hasTestTag(tag) and container).let { node ->
+                val bounds = node.getUnclippedBoundsInRoot()
+                val image = node.captureToImage().toPixelMap()
+                // Both the yellow emoji and the dark Chinese glyph have little blue on the light background.
+                val rows = (0 until image.height).filter { y -> (0 until image.width).any { x -> image[x, y].blue < 0.55f } }
+                assertTrue("Expected a visible glyph in $tag", rows.isNotEmpty())
+                bounds.top + bounds.height * ((rows.first() + rows.last() + 1f) / (2f * image.height))
+            }
+            val emoji = glyphCenter("emoji_candidate_0")
+            val chinese = glyphCenter("candidate_1")
+            assertTrue("Emoji center $emoji and Chinese center $chinese should align", abs((emoji - chinese).value) <= 3f)
+        }
+
+        assertAligned(expanded = false)
+        compose.onNodeWithContentDescription("展开候选").performClick()
+        assertAligned(expanded = true)
+        compose.runOnIdle { state.value = state.value.copy(showEnglish = false) }
+        assertAligned(expanded = true)
+        compose.onNodeWithContentDescription("收起候选").performClick()
+        assertAligned(expanded = false)
+    }
+
     @Test fun expandedPanelWrapsWordsWiderThanTheScreen() {
         val phrase = "不积跬步无以至千里不积小流无以成江海".repeat(2)
         state.value = EngineSnapshot(ready = true, showEnglish = false,

@@ -484,7 +484,7 @@ private fun CandidateCard(candidate: KeyboardCandidate, state: EngineSnapshot, p
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         val maxLines = if (compact) 1 else Int.MAX_VALUE
         val label = Modifier.clearAndSetSemantics { }
-        if (kind != CandidateKind.EMOJI && state.showEnglish && state.candidates.isNotEmpty()) Text(candidate.english.ifEmpty { " " },
+        if (state.showEnglish && state.candidates.isNotEmpty()) Text(candidate.english.ifEmpty { " " },
             color = if (highlighted) colors.accent else colors.subtle,
             fontFamily = LocalLatinFont.current, fontSize = ((if (compact) 11 else 12) * prefs.textScale).sp,
             lineHeight = ((if (compact) 15 else 16) * prefs.textScale).sp, maxLines = maxLines, softWrap = !compact,
