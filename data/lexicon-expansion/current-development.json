@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-06T08:07:14+00:00",
+  "status": "integrated-and-engine-validated-development-lexicon",
+  "snapshot_directory": "data/lexicon-expansion/reviews/candidate-coverage-5000-20261206",
+  "accepted_records": 18429,
+  "source_candidates_integrated_this_update": 5000,
+  "new_adopted_records": 5000,
+  "duplicate_versions_merged": 0,
+  "accepted_senses_path": "data/lexicon-expansion/reviews/candidate-coverage-5000-20261206/accepted-senses.jsonl",
+  "runtime_model_path": "data/lexicon-expansion/reviews/candidate-coverage-5000-20261206/runtime-model.json",
+  "runtime_lua_path": "data/lexicon-expansion/reviews/candidate-coverage-5000-20261206/runtime-preview/lua/lexicon.lua",
+  "runtime_dictionary_path": "data/lexicon-expansion/reviews/candidate-coverage-5000-20261206/runtime-preview/cedict_study.dict.yaml",
+  "verification_path": "data/lexicon-expansion/reviews/candidate-coverage-5000-20261206/verification.json",
+  "verification_sha256": "1a6e5b92bac757fd906f39e1729e26eeb5e0e00409e4316cc8285d205745dff5",
+  "runtime_checks_passed": 15000,
+  "packaged": false,
+  "installed": false,
+  "release_ready": false
+}

@@ -1,0 +1,6 @@
+{
+  "baseline_directory": "data/lexicon-expansion/reviews/cefr-tail-20261124",
+  "baseline_sha256": "41d143f75faeef7d4366213fb2296ca9718f862050fe6dd9244b21b106bb96b5",
+  "baseline_records": 13429,
+  "new_candidates": 5000
+}
