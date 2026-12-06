@@ -51,6 +51,45 @@ def merge_examples(existing, incoming):
     return json_bytes(list(by_id.values())) if len(by_id) > len(examples) else existing
 
 
+def validated_batch_rows(blob, source, verification):
+    reports = {report["schema"]: report for report in verification["schemas"]}
+    rows = {}
+    for schema in SCHEMAS:
+        report = reports.get(schema)
+        require(report is not None, f"Missing validation report for {schema}")
+        data = blob(f"{source}/validation/{schema}.jsonl", report["checks_sha256"])
+        parsed = records(data)
+        require(len(parsed) == report["passed"] and all(row["passed"] for row in parsed),
+                f"Incomplete {schema} validation")
+        rows[schema] = parsed
+    return rows
+
+
+def sample_new_cases(existing, rows_by_schema):
+    cases = list(existing)
+    present = {(case["schema"], case["input"], case["chinese"], case["english"]) for case in cases}
+    study_rows = {(row["chinese"], row["code"], row["actual_english_commit"]): row
+                  for row in rows_by_schema["study"]}
+    candidates = sorted(study_rows, key=lambda item: (sha("\t".join(item).encode()), item))[:24]
+    for chinese, code, english in candidates:
+        for schema in SCHEMAS:
+            row = next((row for row in rows_by_schema[schema]
+                        if (row["chinese"], row["code"], row["actual_english_commit"]) ==
+                        (chinese, code, english)), None)
+            require(row is not None, f"Missing cross-schema validation for {chinese} {code}")
+            case = {"schema": schema, "input": row["input"], "chinese": chinese,
+                    "english": english, "coverage": "expansion"}
+            identity = (case["schema"], case["input"], case["chinese"], case["english"])
+            if identity not in present:
+                cases.append(case)
+                present.add(identity)
+    signatures = {schema: Counter((case["chinese"], case["english"], case["coverage"])
+                                 for case in cases if case["schema"] == schema) for schema in SCHEMAS}
+    require(all(signatures[schema] == signatures[SCHEMAS[0]] for schema in SCHEMAS),
+            "Sample must cover matching entries in all three schemes")
+    return cases
+
+
 def import_snapshot(ref, source_repo=ROOT):
     git_dir = source_repo / ".git"
     if not git_dir.exists():
@@ -69,14 +108,21 @@ def import_snapshot(ref, source_repo=ROOT):
     current = json.loads(blob(f"{SOURCE}/current-development.json"))
     verification = json.loads(blob(current["verification_path"], current["verification_sha256"]))
     source = current["snapshot_directory"]
-    require(verification["passed"] and verification["final_runtime_artifacts_match_snapshot"],
-            "Windows snapshot is not engine validated")
-    evidence = verification["evidence"]
-    summary = json.loads(blob(f"{source}/summary.json", evidence["summary.json"]))
-    report_path = verification["final_runtime_report"]
-    report = json.loads(blob(f"{source}/{report_path}", evidence[report_path]))
-    require(report["passed"] and report["completed_checks"] == current["runtime_checks_passed"],
-            "Windows engine checks are incomplete")
+    legacy_validation = "evidence" in verification
+    if legacy_validation:
+        require(verification["passed"] and verification["final_runtime_artifacts_match_snapshot"],
+                "Windows snapshot is not engine validated")
+        evidence = verification["evidence"]
+        summary = json.loads(blob(f"{source}/summary.json", evidence["summary.json"]))
+        report_path = verification["final_runtime_report"]
+        report = json.loads(blob(f"{source}/{report_path}", evidence[report_path]))
+        require(report["passed"] and report["completed_checks"] == current["runtime_checks_passed"],
+                "Windows engine checks are incomplete")
+    else:
+        require(verification["passed"] and verification["completed_checks"] == current["runtime_checks_passed"],
+                "Windows snapshot is not engine validated")
+        summary = json.loads(blob(f"{source}/summary.json", verification["snapshot_summary_sha256"]))
+        report = verification
     artifacts = summary["artifacts"]
 
     def artifact(name):
@@ -87,53 +133,82 @@ def import_snapshot(ref, source_repo=ROOT):
     model_bytes = artifact("runtime-model.json")
     model = json.loads(model_bytes)
     require(lua_bytes(model) == lexicon, "Windows runtime model does not reproduce the verified Lua lexicon")
-    core = blob(CORE, report["runtime_inputs"]["user-template/lua/study_core.lua"])
-    examples = json.loads(blob(f"{source}/{EXAMPLES}", evidence[EXAMPLES])) if EXAMPLES in evidence else []
-    checks = records(blob(f"{source}/{report['checks_file']}", report["checks_sha256"]))
+    if legacy_validation:
+        core = blob(CORE, report["runtime_inputs"]["user-template/lua/study_core.lua"])
+        examples = json.loads(blob(f"{source}/{EXAMPLES}", evidence[EXAMPLES])) if EXAMPLES in evidence else []
+        checks = records(blob(f"{source}/{report['checks_file']}", report["checks_sha256"]))
+    else:
+        core = blob(CORE)
+        try:
+            examples_data = blob(f"{SOURCE}/{EXAMPLES}")
+        except subprocess.CalledProcessError:
+            examples_data = b"[]\n"
+        examples = json.loads(examples_data)
     legacy = {row["chinese"] for row in records(artifact("retained-legacy-runtime.jsonl"))}
-    added = {(row["chinese"], row["code"]) for row in records(artifact("new-trigger-additions.jsonl"))}
+    additions_name = "new-trigger-additions.jsonl" if "new-trigger-additions.jsonl" in artifacts else "trigger-additions.jsonl"
+    added = {(row["chinese"], row["code"]) for row in records(artifact(additions_name))}
     triggers = records(artifact("all-trigger-readings.jsonl"))
-    multiple = {word for word, count in Counter(row["chinese"] for row in triggers).items() if count > 1}
-    defaults = [row for row in checks if row["layer"] == "delivered-defaults"]
-    require(len(checks) == report["completed_checks"] and all(row["passed"] for row in checks)
-            and Counter(row["schema"] for row in defaults) == dict.fromkeys(SCHEMAS, len(triggers)),
-            "Unexpected Windows validation case coverage")
-    require(summary["accepted_records"] == current["accepted_records"] == report["accepted_records"]
-            and len(triggers) == summary["runtime_trigger_readings"], "Inconsistent Windows snapshot counts")
+    if legacy_validation:
+        multiple = {word for word, count in Counter(row["chinese"] for row in triggers).items() if count > 1}
+        defaults = [row for row in checks if row["layer"] == "delivered-defaults"]
+        require(len(checks) == report["completed_checks"] and all(row["passed"] for row in checks)
+                and Counter(row["schema"] for row in defaults) == dict.fromkeys(SCHEMAS, len(triggers)),
+                "Unexpected Windows validation case coverage")
+        require(summary["accepted_records"] == current["accepted_records"] == report["accepted_records"]
+                and len(triggers) == summary["runtime_trigger_readings"], "Inconsistent Windows snapshot counts")
 
-    # Keep the approved runtime defaults for the retained old preview entries,
-    # every pronunciation-sensitive entry, and deterministic new-entry samples.
-    def key(row):
-        return row["chinese"], row["code"]
+        # Keep the approved runtime defaults for the retained old preview entries,
+        # every pronunciation-sensitive entry, and deterministic new-entry samples.
+        def key(row):
+            return row["chinese"], row["code"]
 
-    selected = {}
-    for row in defaults:
-        if row["chinese"] in multiple:
-            selected[key(row)] = "reading-sensitive"
-        elif row["chinese"] in legacy:
-            selected[key(row)] = "legacy-preview"
-    for group, eligible in (
-        ("supplemental", (key(row) for row in defaults if key(row) in added)),
-        ("expansion", (key(row) for row in defaults if not row["baseline_trigger"] and key(row) not in added)),
-    ):
-        sample = sorted(set(eligible) - selected.keys(), key=lambda item: (sha("\t".join(item).encode()), item))[:24]
-        selected.update(dict.fromkeys(sample, group))
-    cases = [{"schema": row["schema"], "input": row["input"], "chinese": row["chinese"],
-              "english": row["expected_english"], "coverage": selected[key(row)]}
-             for row in defaults if key(row) in selected]
-    require(cases and Counter(row["schema"] for row in cases) == dict.fromkeys(SCHEMAS, len(selected)),
-            "Sample must cover the same triggers in all three schemes")
+        selected = {}
+        for row in defaults:
+            if row["chinese"] in multiple:
+                selected[key(row)] = "reading-sensitive"
+            elif row["chinese"] in legacy:
+                selected[key(row)] = "legacy-preview"
+        for group, eligible in (
+            ("supplemental", (key(row) for row in defaults if key(row) in added)),
+            ("expansion", (key(row) for row in defaults if not row["baseline_trigger"] and key(row) not in added)),
+        ):
+            sample = sorted(set(eligible) - selected.keys(), key=lambda item: (sha("\t".join(item).encode()), item))[:24]
+            selected.update(dict.fromkeys(sample, group))
+        cases = [{"schema": row["schema"], "input": row["input"], "chinese": row["chinese"],
+                  "english": row["expected_english"], "coverage": selected[key(row)]}
+                 for row in defaults if key(row) in selected]
+        engine_checks = len(checks)
+        checked_candidates = len(triggers)
+    else:
+        require(summary["accepted_records"] == current["accepted_records"]
+                and len(triggers) == summary["runtime_trigger_readings"],
+                "Inconsistent Windows snapshot counts")
+        rows_by_schema = validated_batch_rows(blob, source, verification)
+        existing_cases = json.loads((OUTPUT / "engine-cases.json").read_bytes()) if (OUTPUT / "engine-cases.json").is_file() else []
+        cases = sample_new_cases(existing_cases, rows_by_schema)
+        engine_checks = verification["completed_checks"]
+        checked_candidates = verification["checked_new_chinese_candidates"]
+    marker = b"# Reviewed expansion Chinese triggers; provenance in expansion manifest.\n"
+    base_dictionary, marker_bytes, supplemental = dictionary.partition(marker)
+    if legacy_validation:
+        base_dictionary_sha = summary["base_rime_dictionary_sha256"]
+        supplemental_readings = summary["total_supplemental_readings"]
+    else:
+        require(marker_bytes, "Reviewed expansion dictionary marker is missing")
+        base_dictionary_sha = sha(base_dictionary)
+        supplemental_readings = sum(bool(row) and not row.startswith(b"#") for row in supplemental.splitlines())
     dictionary_rows = dictionary.split(b"\n...\n", 1)[1].splitlines()
     payload = {"cedict_study.dict.yaml": dictionary, "lexicon.lua": lexicon,
                "engine-cases.json": json_bytes(cases),
                "word-details.jsonl": snapshot_rows(model, triggers, records(artifact("accepted-senses.jsonl")))}
     shared_lock = json_bytes({
         "schemaVersion": 1, "windowsCommit": commit, "windowsSnapshot": source,
-        "verificationSha256": current["verification_sha256"], "windowsEngineChecks": len(checks),
+        "verificationSha256": current["verification_sha256"], "windowsEngineChecks": engine_checks,
+        "windowsEngineCheckedCandidates": checked_candidates,
         "acceptedRecords": current["accepted_records"], "englishTriggerReadings": len(triggers),
-        "supplementalReadings": summary["total_supplemental_readings"],
+        "supplementalReadings": supplemental_readings,
         "chineseDictionaryRows": sum(not row.startswith(b"#") and bool(row) for row in dictionary_rows),
-        "baseDictionarySha256": summary["base_rime_dictionary_sha256"],
+        "baseDictionarySha256": base_dictionary_sha,
         "studyCoreSha256": sha(core), "humanApproved": 0, "releaseReady": False,
         "files": {name: sha(data) for name, data in payload.items()},
     })

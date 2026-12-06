@@ -420,5 +420,212 @@
     "collocation": "is that one yours?",
     "exampleEn": "My bag is blue. Is that one yours?",
     "exampleZh": "我的包是蓝色的。那个是你的吗？"
+  },
+  {
+    "id": "sense-5eda5892766c3db35e7e",
+    "chinese": "决定",
+    "reading": "jue ding",
+    "english": "decide",
+    "collocation": "decide which train to take",
+    "exampleEn": "We need to decide which train to take.",
+    "exampleZh": "我们得决定坐哪趟火车。"
+  },
+  {
+    "id": "sense-7268f1c46acb131f9914",
+    "chinese": "决定",
+    "reading": "jue ding",
+    "english": "determine",
+    "collocation": "determine the outcome",
+    "exampleEn": "Your final score will determine whether you qualify for the next round.",
+    "exampleZh": "你的最终得分将决定你能否进入下一轮。"
+  },
+  {
+    "id": "sense-6346757197d1903ef2d6",
+    "chinese": "处理",
+    "reading": "chu li",
+    "english": "handle",
+    "collocation": "handle customer complaints",
+    "exampleEn": "Can you handle customer complaints while I'm away?",
+    "exampleZh": "我不在的时候，你能处理顾客投诉吗？"
+  },
+  {
+    "id": "sense-495632dd329983559404",
+    "chinese": "恢复",
+    "reading": "hui fu",
+    "english": "recovery",
+    "collocation": "make a full recovery",
+    "exampleEn": "The doctor expects her to make a full recovery.",
+    "exampleZh": "医生预计她能完全康复。"
+  },
+  {
+    "id": "sense-bfc7fe82465fd72595a1",
+    "chinese": "恢复",
+    "reading": "hui fu",
+    "english": "regain",
+    "collocation": "regain your balance",
+    "exampleEn": "She held on to the railing to regain her balance.",
+    "exampleZh": "她抓住栏杆，重新站稳了。"
+  },
+  {
+    "id": "sense-f7c9ae6e73369a8cc4a9",
+    "chinese": "恢复",
+    "reading": "hui fu",
+    "english": "restoration",
+    "collocation": "the restoration of power",
+    "exampleEn": "The restoration of power allowed the clinic to reopen.",
+    "exampleZh": "恢复供电后，诊所得以重新开放。"
+  },
+  {
+    "id": "sense-3e227fd3abc6b1e76e53",
+    "chinese": "接受",
+    "reading": "jie shou",
+    "english": "accept",
+    "collocation": "accept an offer",
+    "exampleEn": "We can accept the offer if the start date is flexible.",
+    "exampleZh": "如果开始日期可以商量，我们就能接受这个提议。"
+  },
+  {
+    "id": "sense-a75556003f66383f426e",
+    "chinese": "提供",
+    "reading": "ti gong",
+    "english": "furnish",
+    "collocation": "furnish someone with information",
+    "exampleEn": "Please furnish the insurer with copies of the receipts.",
+    "exampleZh": "请向保险公司提供收据的复印件。"
+  },
+  {
+    "id": "sense-747baee18f45ad6f1991",
+    "chinese": "提供",
+    "reading": "ti gong",
+    "english": "provide",
+    "collocation": "provide internet access",
+    "exampleEn": "The library can provide free internet access to visitors.",
+    "exampleZh": "图书馆可以为访客提供免费网络。"
+  },
+  {
+    "id": "sense-80ec3fd4d3be935d6387",
+    "chinese": "提高",
+    "reading": "ti gao",
+    "english": "heighten",
+    "collocation": "heighten public awareness",
+    "exampleEn": "The campaign aims to heighten public awareness of food waste.",
+    "exampleZh": "这项活动旨在提高公众对食物浪费问题的关注。"
+  },
+  {
+    "id": "sense-b85b214619804544fa3d",
+    "chinese": "提高",
+    "reading": "ti gao",
+    "english": "improve",
+    "collocation": "improve your pronunciation",
+    "exampleEn": "Reading aloud can help you improve your pronunciation.",
+    "exampleZh": "朗读有助于提高你的发音水平。"
+  },
+  {
+    "id": "sense-12eacb9f643465c99c45",
+    "chinese": "提高",
+    "reading": "ti gao",
+    "english": "raise",
+    "collocation": "raise the rent",
+    "exampleEn": "The landlord plans to raise the rent next year.",
+    "exampleZh": "房东打算明年提高租金。"
+  },
+  {
+    "id": "sense-eaa9f4e265909cc3861b",
+    "chinese": "检查",
+    "reading": "jian cha",
+    "english": "examine",
+    "collocation": "examine a receipt",
+    "exampleEn": "Please examine the receipt for any incorrect charges.",
+    "exampleZh": "请仔细检查收据，看看有没有收费错误。"
+  },
+  {
+    "id": "sense-899b9f3a768322db96f7",
+    "chinese": "检查",
+    "reading": "jian cha",
+    "english": "inspect",
+    "collocation": "inspect the brakes",
+    "exampleEn": "A mechanic will inspect the brakes before we leave.",
+    "exampleZh": "我们出发前，技师会检查刹车。"
+  },
+  {
+    "id": "sense-d83ba73a6caca259d17a",
+    "chinese": "表达",
+    "reading": "biao da",
+    "english": "express",
+    "collocation": "express gratitude",
+    "exampleEn": "She wrote a note to express her gratitude.",
+    "exampleZh": "她写了张便条表达谢意。"
+  },
+  {
+    "id": "sense-dd2c55f26f0736b27800",
+    "chinese": "表达",
+    "reading": "biao da",
+    "english": "expression",
+    "collocation": "the expression of different views",
+    "exampleEn": "The teacher encourages the expression of different views in class.",
+    "exampleZh": "老师鼓励大家在课堂上表达不同观点。"
+  },
+  {
+    "id": "sense-d9c44e87fe0a1b53bef0",
+    "chinese": "解释",
+    "reading": "jie shi",
+    "english": "account for",
+    "collocation": "account for a sudden change",
+    "exampleEn": "A broken sensor could account for the sudden drop in pressure.",
+    "exampleZh": "压力骤降可能是传感器故障造成的。"
+  },
+  {
+    "id": "sense-bf5595f6265d15c74dd5",
+    "chinese": "解释",
+    "reading": "jie shi",
+    "english": "explanation",
+    "collocation": "give an explanation",
+    "exampleEn": "The airline gave no explanation for the delay.",
+    "exampleZh": "航空公司没有解释延误的原因。"
+  },
+  {
+    "id": "sense-86eea84fa08c9d431549",
+    "chinese": "解释",
+    "reading": "jie shi",
+    "english": "interpretation",
+    "collocation": "interpretation of a clause",
+    "exampleEn": "The lawyer offered a different interpretation of the clause.",
+    "exampleZh": "律师对这一条款给出了不同的解释。"
+  },
+  {
+    "id": "sense-7da2ac242bd6e8d79039",
+    "chinese": "讨论",
+    "reading": "tao lun",
+    "english": "discuss",
+    "collocation": "discuss a plan",
+    "exampleEn": "We should discuss the plan before we tell the rest of the team.",
+    "exampleZh": "我们应该先讨论一下这个计划，再告诉团队里的其他人。"
+  },
+  {
+    "id": "sense-7b8b3c63a387b73339d2",
+    "chinese": "调整",
+    "reading": "tiao zheng",
+    "english": "adjustment",
+    "collocation": "make a minor adjustment",
+    "exampleEn": "We made a minor adjustment to the schedule to allow more time for lunch.",
+    "exampleZh": "我们稍微调整了日程，给午饭多留了一点时间。"
+  },
+  {
+    "id": "sense-043230332caecafedcef",
+    "chinese": "避免",
+    "reading": "bi mian",
+    "english": "avert",
+    "collocation": "avert a collision",
+    "exampleEn": "The driver braked in time to avert a collision.",
+    "exampleZh": "司机及时刹车，避免了碰撞。"
+  },
+  {
+    "id": "sense-6a640fe168a6c9b09ac0",
+    "chinese": "避免",
+    "reading": "bi mian",
+    "english": "prevent",
+    "collocation": "prevent unauthorized access",
+    "exampleEn": "A strong password can help prevent unauthorized access to your account.",
+    "exampleZh": "高强度密码有助于防止他人擅自访问你的账户。"
   }
 ]

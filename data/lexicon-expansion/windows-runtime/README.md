@@ -1,4 +1,5 @@
 # Windows 扩展词库 · 开发快照
+当前开发快照来自 `5ebc606bfc32b1beff1b05b7deee2c06ff4d4560`，包含 23,429 条英文开发记录和 20,718 个英文触发读音。本批新增 5,000 个候选，三种方案共完成 15,000 项真实 x64 Rime/Lua 检查。
 
 `runtime-model.json` 保存 Windows 开发快照的运行义项及默认值选择。`snapshot.json` 锁定模型和[共享运行快照清单](../android-runtime/snapshot.json)。Windows 和 Android 读取同一份 `lexicon.lua` 和 `cedict_study.dict.yaml`。
 

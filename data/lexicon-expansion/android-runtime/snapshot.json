@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "windowsCommit": "10921183fd1d600de5e5d0c80b5a0cd673565514",
-  "windowsSnapshot": "data/lexicon-expansion/reviews/cefr-tail-20261124",
-  "verificationSha256": "6c07154e938898fd4cf05678b1f5a79127654e472abc673ca208e872178af8f6",
-  "windowsEngineChecks": 40662,
-  "acceptedRecords": 13429,
-  "englishTriggerReadings": 10718,
+  "windowsCommit": "5ebc606bfc32b1beff1b05b7deee2c06ff4d4560",
+  "windowsSnapshot": "data/lexicon-expansion/reviews/candidate-coverage-5000-20261206-b",
+  "verificationSha256": "80bbfdbc989e2275d6ac1398692272304ad7a018bb912b6e3b64ba1273e1aaa1",
+  "windowsEngineChecks": 15000,
+  "windowsEngineCheckedCandidates": 5000,
+  "acceptedRecords": 23429,
+  "englishTriggerReadings": 20718,
   "supplementalReadings": 2660,
   "chineseDictionaryRows": 124165,
   "baseDictionarySha256": "c278d1e67cbbde1d96906a753dbda9c51cd2b01fb051892166cce009e5faec70",
@@ -14,8 +15,8 @@
   "releaseReady": false,
   "files": {
     "cedict_study.dict.yaml": "415cfbe414f6582a4aef00ecbeeb6cf0a8b7c4c6c742b9e7e38ec69ad1d10a6a",
-    "lexicon.lua": "a34c3707a92759f99398511977be03325fab56ca0ae2e5ad3355e8703bf2d35a",
-    "engine-cases.json": "868eed49b98b1c8eb10945e2f7b535010dc4474620b39d963d1115106170ec79",
-    "word-details.jsonl": "cb9a2b30e450b1cf7647c915a1a85c1251d0f082721d3475ebc55e612c19df3e"
+    "lexicon.lua": "c3776e3ac392ba0bd7893c27854a8dbca9bf14728feeab87b7201c392a819c17",
+    "engine-cases.json": "f9090940b0297d020f27daffb26a140eaed9715676e20ac37743be428f2a730d",
+    "word-details.jsonl": "a1ec52b0374fe29058b1f54073eb36936d6101275b8c18a2f3ec873225974a26"
   }
 }

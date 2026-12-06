@@ -1,4 +1,5 @@
 # Android 离线词库快照
+当前快照来自 Windows 提交 `5ebc606bfc32b1beff1b05b7deee2c06ff4d4560`，包含 23,429 条英文开发记录和 20,718 个带默认英文释义的「词 + 读音」入口。本批新增 5,000 个候选，三种方案共完成 15,000 项真实 x64 Rime/Lua 检查。
 
 词库来自 Windows 分支 `codex/technical-spike`。[`snapshot.json`](snapshot.json) 记录当前的源提交、核验摘要、词库数量和 x64 Rime 检查数。完整审校历史、逐词采用与来源记录保留在源提交的 `windowsSnapshot` 目录中。
 
@@ -12,7 +13,7 @@
 每批从公版 `main` 开同步分支，在公版目录运行下面的命令。把 `--source-repo` 指向原开发仓库或它的工作树，把最后一个参数换成本批已完成引擎验证的提交。导入器读取源提交并同步 [Windows 模型及摘要](../windows-runtime/README.md)、共用运行文件、Android 详情和本批例句。
 
 ```powershell
-python -B -X utf8 tools/android/import_windows_lexicon.py --source-repo D:\inputting 1092118
+python -B -X utf8 tools/android/import_windows_lexicon.py --source-repo D:\inputting 5ebc606bfc32b1beff1b05b7deee2c06ff4d4560
 python -B -X utf8 -m tools.lexicon_expand.windows_snapshot
 python -B -X utf8 -m unittest tools.lexicon_expand.test_windows_snapshot tools.android.test_word_details
 git diff --check

@@ -4912,5 +4912,509 @@
     "chinese": "鼻子",
     "english": "nose",
     "coverage": "legacy-preview"
+  },
+  {
+    "schema": "study",
+    "input": "kuangzheng",
+    "chinese": "匡正",
+    "english": "correct",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "kdvg",
+    "chinese": "匡正",
+    "english": "correct",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "klvg",
+    "chinese": "匡正",
+    "english": "correct",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "tanshang",
+    "chinese": "叹赏",
+    "english": "admire",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "tjuh",
+    "chinese": "叹赏",
+    "english": "admire",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "tjuh",
+    "chinese": "叹赏",
+    "english": "admire",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "mozhe",
+    "chinese": "磨折",
+    "english": "torture",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "move",
+    "chinese": "磨折",
+    "english": "torture",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "move",
+    "chinese": "磨折",
+    "english": "torture",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "gujue",
+    "chinese": "孤绝",
+    "english": "isolated",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "gujt",
+    "chinese": "孤绝",
+    "english": "isolated",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "gujt",
+    "chinese": "孤绝",
+    "english": "isolated",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "kouwu",
+    "chinese": "口误",
+    "english": "misspeak",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "kbwu",
+    "chinese": "口误",
+    "english": "misspeak",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "kzwu",
+    "chinese": "口误",
+    "english": "misspeak",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "xueqiu",
+    "chinese": "血球",
+    "english": "hemocyte",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "xtqq",
+    "chinese": "血球",
+    "english": "hemocyte",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "xtqq",
+    "chinese": "血球",
+    "english": "hemocyte",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "zhenbian",
+    "chinese": "针砭",
+    "english": "critique",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "vfbm",
+    "chinese": "针砭",
+    "english": "critique",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "vfbm",
+    "chinese": "针砭",
+    "english": "critique",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "yinsu",
+    "chinese": "音素",
+    "english": "phoneme",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "ynsu",
+    "chinese": "音素",
+    "english": "phoneme",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "ybsu",
+    "chinese": "音素",
+    "english": "phoneme",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "lita",
+    "chinese": "利他",
+    "english": "altruism",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "lita",
+    "chinese": "利他",
+    "english": "altruism",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "lita",
+    "chinese": "利他",
+    "english": "altruism",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "tuoli",
+    "chinese": "脱粒",
+    "english": "thresh",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "toli",
+    "chinese": "脱粒",
+    "english": "thresh",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "toli",
+    "chinese": "脱粒",
+    "english": "thresh",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "xiangshu",
+    "chinese": "相术",
+    "english": "physiognomy",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "xduu",
+    "chinese": "相术",
+    "english": "physiognomy",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "xluu",
+    "chinese": "相术",
+    "english": "physiognomy",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "guji",
+    "chinese": "咕唧",
+    "english": "whisper",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "guji",
+    "chinese": "咕唧",
+    "english": "whisper",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "guji",
+    "chinese": "咕唧",
+    "english": "whisper",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "ertao",
+    "chinese": "耳套",
+    "english": "earmuff",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "ertk",
+    "chinese": "耳套",
+    "english": "earmuff",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "ertc",
+    "chinese": "耳套",
+    "english": "earmuff",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "muniu",
+    "chinese": "牡牛",
+    "english": "bull",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "munq",
+    "chinese": "牡牛",
+    "english": "bull",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "munq",
+    "chinese": "牡牛",
+    "english": "bull",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "xiangyanghua",
+    "chinese": "向阳花",
+    "english": "sunflower",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "xdyhhw",
+    "chinese": "向阳花",
+    "english": "sunflower",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "xlyhhx",
+    "chinese": "向阳花",
+    "english": "sunflower",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "youai",
+    "chinese": "有碍",
+    "english": "hinder",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "ybai",
+    "chinese": "有碍",
+    "english": "hinder",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "yzai",
+    "chinese": "有碍",
+    "english": "hinder",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "diaoxie",
+    "chinese": "凋谢",
+    "english": "wither",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "dcxx",
+    "chinese": "凋谢",
+    "english": "wither",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "dnxp",
+    "chinese": "凋谢",
+    "english": "wither",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "huangla",
+    "chinese": "黄蜡",
+    "english": "beeswax",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "hdla",
+    "chinese": "黄蜡",
+    "english": "beeswax",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "hlla",
+    "chinese": "黄蜡",
+    "english": "beeswax",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "yanmaizhou",
+    "chinese": "燕麦粥",
+    "english": "oatmeal",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "yjmlvb",
+    "chinese": "燕麦粥",
+    "english": "oatmeal",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "yjmdvz",
+    "chinese": "燕麦粥",
+    "english": "oatmeal",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "chuifu",
+    "chinese": "吹拂",
+    "english": "brush",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "ivfu",
+    "chinese": "吹拂",
+    "english": "brush",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "ivfu",
+    "chinese": "吹拂",
+    "english": "brush",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "xuediche",
+    "chinese": "雪地车",
+    "english": "snowmobile",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "xtdiie",
+    "chinese": "雪地车",
+    "english": "snowmobile",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "xtdiie",
+    "chinese": "雪地车",
+    "english": "snowmobile",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "zihuaxiang",
+    "chinese": "自画像",
+    "english": "self-portrait",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "zihwxd",
+    "chinese": "自画像",
+    "english": "self-portrait",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "zihxxl",
+    "chinese": "自画像",
+    "english": "self-portrait",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "shenjingxue",
+    "chinese": "神经学",
+    "english": "neurology",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "ufjyxt",
+    "chinese": "神经学",
+    "english": "neurology",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "ufjkxt",
+    "chinese": "神经学",
+    "english": "neurology",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study",
+    "input": "jieqimen",
+    "chinese": "节气门",
+    "english": "throttle",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_double_pinyin",
+    "input": "jxqimf",
+    "chinese": "节气门",
+    "english": "throttle",
+    "coverage": "expansion"
+  },
+  {
+    "schema": "study_flypy",
+    "input": "jpqimf",
+    "chinese": "节气门",
+    "english": "throttle",
+    "coverage": "expansion"
   }
 ]

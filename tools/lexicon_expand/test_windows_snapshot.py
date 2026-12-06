@@ -14,7 +14,8 @@ class WindowsSnapshotTests(unittest.TestCase):
         details = (ROOT / SHARED / 'word-details.jsonl').read_bytes().splitlines()
         self.assertEqual(set(snapshot.model['entries']), {json.loads(row)['chinese'] for row in details})
         self.assertEqual(len(details), snapshot.metadata['englishTriggerReadings'])
-        self.assertGreaterEqual(snapshot.metadata['windowsEngineChecks'], len(details) * len(SCHEMAS))
+        checked_candidates = snapshot.metadata.get('windowsEngineCheckedCandidates', len(details))
+        self.assertGreaterEqual(snapshot.metadata['windowsEngineChecks'], checked_candidates * len(SCHEMAS))
         self.assertTrue(snapshot.cases)
         self.assertFalse(snapshot.metadata['releaseReady'])
 

@@ -9,7 +9,7 @@
 离线拼音输入法，英文释义就写在中文候选的上方。<br>
 An offline pinyin keyboard that shows English glosses above the Chinese candidates.
 
-[下载 Android 预览版 0.1.0-preview.9](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.9) · [**Releases**](https://github.com/margerit0/SeepType/releases) · [安装与启用](#安装) · [从源码构建](#从源码构建)
+[下载 Android 预览版 0.1.0-preview.10](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.10) · [**Releases**](https://github.com/margerit0/SeepType/releases) · [安装与启用](#安装) · [从源码构建](#从源码构建)
 
 </div>
 
@@ -47,7 +47,7 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 - **两套皮肤**：默认和轻彩，各有浅色、深色，也能跟随系统；键盘高度和字号可调。见[皮肤说明](docs/android-skins.md)。
 - **数字与符号**：九宫格数字页，左侧运算符栏可以按住滑选 `+ − × ÷ %`；轻彩皮肤的字母键长按输入左下角的数字或符号。
 - **表情和剪贴板**：用全拼输入 `xiaoku`，候选栏会在中文候选旁显示 😂 和 🤣，点选即可输入。双拼也支持表情候选，键盘上的表情面板可离线使用。[剪贴板历史](docs/android-clipboard.md)默认关闭，开启后最多保留 50 条，只存在本机。
-- **离线词库**：约 12.4 万行中文词典，其中 10,718 个「词 + 读音」带默认英文释义；另附 420 条影视、游戏专名和 [7,000 条中文补充词组](android/rime/study_phrases.dict.yaml)，覆盖常见词组、日常表达、网络用语和游戏用语。补充词组提供中文候选。见[词库快照](data/lexicon-expansion/android-runtime/README.md)和[专名来源](data/lexicon-expansion/android-names/README.md)。
+- **离线词库**：约 12.4 万行中文词典，其中 20,718 个「词 + 读音」带默认英文释义；另附 420 条影视、游戏专名和 [7,000 条中文补充词组](android/rime/study_phrases.dict.yaml)，覆盖常见词组、日常表达、网络用语和游戏用语。补充词组提供中文候选。见[词库快照](data/lexicon-expansion/android-runtime/README.md)和[专名来源](data/lexicon-expansion/android-names/README.md)。
 - **离线英文补全**：在普通文本框中可以直接选中 `home` 等原文候选。切到「英」后，输入 `hom` 可点选 `home`，最多显示三条补全。
 - **词频备份**：在键盘设置中导出或导入 TSV。导入时合并本机记录，相同词条和拼音保留较高的选词次数。
 
@@ -59,17 +59,17 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 ## 安装
 
-**preview.9 更新。** 修复了拼音候选栏中 Emoji 偏高的问题。打开英文释义时，表情和旁边的汉字现在会排在同一行，展开候选面板后也一样。见 [preview.9 发布说明](docs/releases.md#android-preview-9)。
+**preview.10 更新。** 接入两批各 5,000 个中文候选的英文释义，开发词库累计 23,429 条英文记录，20,718 个「词 + 读音」入口带默认英文释义。三种拼音方案共用同一份离线快照；见 [preview.10 发布说明](docs/releases.md#android-preview-10)。
 
 目前可以安装的是 Android 公开预览版，要求 Android 10（API 29）及以上，APK 同时包含 `arm64-v8a` 和 `x86_64`。
 
-1. 打开 [0.1.0-preview.9 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.9)，下载 `StudyIME-0.1.0-preview.9-arm64-x86_64.apk`。发布页附有 `SHA256SUMS.txt`，可以核对文件。
+1. 打开 [0.1.0-preview.10 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.10)，下载 `StudyIME-0.1.0-preview.10-arm64-x86_64.apk`。发布页附有 `SHA256SUMS.txt`，可以核对文件。
 2. 安装后打开「SeepType」，依次点「启用拾词」和「切换键盘」，在系统的选择框里选 SeepType。
 3. 回到拾词点「试打几句」，用全拼输入 `yishi`。点「仪式」输入中文，长按它打开英文详情。
 
 升级之前：
 
-- 装过 GitHub 发布的 `preview.8`，可以直接覆盖升级。
+- 装过 GitHub 发布的 `preview.9`，可以直接覆盖升级。
 - 装过自己构建的开发签名版本，签名不同，无法互相覆盖。卸载会删除本机的选词记录，不要为了试用卸掉正在用的版本。
 
 文件名里的 StudyIME 是拾词的工程名，包名（`org.studyime.android`）和源码里也沿用它。
@@ -87,10 +87,10 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 这是公开预览，不是正式版：
 
-- **词义可能有误。** 13,429 条英文义项经过 AI 语义审校和自动引擎回归，没有逐条人工复审。
+- **词义可能有误。** 23,429 条英文义项经过 AI 语义审校和自动引擎回归，没有逐条人工复审。
 - **还没有系统的真机验证。** 真机和 16 KiB 页面设备上的运行仍待验证。最低系统版本和打包架构，不等于所有设备都已实测。
 
-本版验证范围见 [preview.9 发布说明](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.9)，历次验证见[验证记录](docs/android-validation.md)。释义不对、装不上或打不了字，欢迎[提 Issue](https://github.com/margerit0/SeepType/issues)，带上机型和 Android 版本会很有帮助。
+本版验证范围见 [preview.10 发布说明](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.10)，历次验证见[验证记录](docs/android-validation.md)。释义不对、装不上或打不了字，欢迎[提 Issue](https://github.com/margerit0/SeepType/issues)，带上机型和 Android 版本会很有帮助。
 
 ## Windows 版
 
