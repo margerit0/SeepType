@@ -255,7 +255,10 @@ impl<E: Engine> Session<E> {
                 candidates.extend(self.lexicon.complete(raw, &lower));
             }
             candidates
-        } else if context.candidates.is_empty() || (raw.len() >= 2 && self.lexicon.contains(&lower)) {
+        } else if context.candidates.is_empty()
+            || (raw.len() >= 2 && self.lexicon.contains(&lower))
+            || (raw.len() == 1 && matches!(self.active_schema.as_str(), "study_double_pinyin" | "study_flypy"))
+        {
             vec![raw.clone()]
         } else {
             vec![]

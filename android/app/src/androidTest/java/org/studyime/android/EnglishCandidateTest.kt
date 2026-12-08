@@ -33,6 +33,23 @@ class EnglishCandidateTest {
         }
     }
 
+    @Test fun selectRawSingleLetterAlongsideDoublePinyinCandidates() {
+        val driver = ImeDriver()
+        for (scheme in listOf("自然码", "小鹤")) {
+            driver.launch()
+            driver.openQuickSettings()
+            driver.chooseScheme(scheme)
+            driver.closeQuickSettings()
+            driver.type("m")
+            driver.candidate("吗")
+            driver.candidate("没")
+            driver.candidate("么")
+            driver.spelling(0, "m").click()
+            driver.expectText("m")
+            assertTrue(driver.device.wait(Until.gone(By.res("spelling_candidate_0")), 8000))
+        }
+    }
+
     @Test fun completeEnglishAndKeepLiteralEmailInput() {
         val driver = ImeDriver()
         driver.launch()
