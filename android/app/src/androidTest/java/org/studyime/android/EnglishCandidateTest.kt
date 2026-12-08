@@ -53,6 +53,24 @@ class EnglishCandidateTest {
         driver.expectText("Stable Diffusion")
     }
 
+    @Test fun selectHotwordsInSearchWithoutOrdinarySuggestions() {
+        val driver = ImeDriver()
+        driver.launch("searchNoSuggestions")
+        driver.type("chatgpt")
+        driver.spelling(0, "ChatGPT").click()
+        driver.expectText("ChatGPT")
+
+        driver.launch("searchNoSuggestions")
+        driver.tapKey("mode")
+        driver.type("hom")
+        driver.expectText("hom")
+        assertTrue(driver.device.wait(Until.gone(By.res("spelling_candidate_0")), 8000))
+        driver.tapKey("space")
+        driver.type("gemini")
+        driver.spelling(0, "Gemini").click()
+        driver.expectText("hom Gemini")
+    }
+
     @Test fun selectRawSingleLetterAlongsideDoublePinyinCandidates() {
         val driver = ImeDriver()
         for (scheme in listOf("自然码", "小鹤")) {
@@ -70,7 +88,7 @@ class EnglishCandidateTest {
         }
     }
 
-    @Test fun completeEnglishAndKeepLiteralEmailInput() {
+    @Test fun completeEnglishWithOriginalCase() {
         val driver = ImeDriver()
         driver.launch()
         driver.tapKey("mode")
@@ -86,10 +104,18 @@ class EnglishCandidateTest {
         driver.tapKey("space")
         driver.type("a")
         driver.expectText("home Hom a")
+    }
 
+    @Test fun selectOnlyHotwordsInEmail() {
+        val driver = ImeDriver()
         driver.launch("email")
         driver.type("hom")
         driver.expectText("hom")
         assertTrue(driver.device.wait(Until.gone(By.res("spelling_candidate_0")), 8000))
+
+        repeat(3) { driver.tapKey("delete") }
+        driver.type("grok")
+        driver.spelling(0, "Grok").click()
+        driver.expectText("Grok")
     }
 }

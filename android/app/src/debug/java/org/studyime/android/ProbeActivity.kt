@@ -94,10 +94,11 @@ class ProbeActivity : Activity() {
                 "number" -> InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL or InputType.TYPE_NUMBER_FLAG_SIGNED
                 "phone" -> InputType.TYPE_CLASS_PHONE
                 "multiline" -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                "searchNoSuggestions" -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
                 else -> InputType.TYPE_CLASS_TEXT
             }
             imeOptions = when (kind) {
-                "search" -> EditorInfo.IME_ACTION_SEARCH
+                "search", "searchNoSuggestions" -> EditorInfo.IME_ACTION_SEARCH
                 "send" -> EditorInfo.IME_ACTION_SEND
                 "next" -> EditorInfo.IME_ACTION_NEXT
                 "multiline" -> EditorInfo.IME_ACTION_NONE or EditorInfo.IME_FLAG_NO_ENTER_ACTION

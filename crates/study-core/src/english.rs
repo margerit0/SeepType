@@ -41,21 +41,23 @@ impl EnglishLexicon {
         Ok(Self(entries))
     }
 
-    pub(crate) fn exact_candidate(&self, raw: &str, lower: &str) -> Option<String> {
+    pub(crate) fn exact_candidate(&self, raw: &str, lower: &str, include_words: bool) -> Option<String> {
         let index = self.0.binary_search_by(|entry| entry.key.as_str().cmp(lower)).ok()?;
-        Some(self.0[index].display.as_deref().unwrap_or(raw).to_string())
+        let entry = &self.0[index];
+        if !include_words && entry.display.is_none() { return None; }
+        Some(entry.display.as_deref().unwrap_or(raw).to_string())
     }
 
-    pub(crate) fn complete(&self, raw: &str, lower: &str) -> Vec<String> {
+    pub(crate) fn complete(&self, raw: &str, lower: &str, include_words: bool) -> Vec<String> {
         let start = self.0.partition_point(|entry| entry.key.as_str() < lower);
         let mut matches: Vec<_> = self.0[start..].iter()
             .take_while(|entry| entry.key.starts_with(lower))
             .filter(|entry| {
                 if entry.key == lower {
-                    // The raw spelling is already the first English candidate.
-                    entry.display.as_deref().is_some_and(|display| display != raw)
+                    // Ordinary suggestions already include the raw spelling.
+                    entry.display.as_deref().is_some_and(|display| !include_words || display != raw)
                 } else {
-                    entry.display.is_none() || lower.len() >= 3
+                    if entry.display.is_some() { lower.len() >= 3 } else { include_words }
                 }
             })
             .collect();

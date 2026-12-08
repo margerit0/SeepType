@@ -43,20 +43,21 @@ pub struct Config {
     pub sensitive: bool,
     pub no_personalization: bool,
     pub suggest_spellings: bool,
+    pub suggest_hotwords: bool,
     pub suggest_emoji: bool,
 }
 impl Default for Config {
     fn default() -> Self {
         Self { version: 1, schema: "study".into(), show_english: true, user_learning: true,
             ascii_mode: false, sensitive: false, no_personalization: false, suggest_spellings: false,
-            suggest_emoji: false }
+            suggest_hotwords: false, suggest_emoji: false }
     }
 }
 impl Config {
     pub fn english(&self) -> bool { self.show_english && !self.sensitive }
     pub fn learning(&self) -> bool { self.user_learning && !self.sensitive && !self.no_personalization }
     pub fn ascii(&self) -> bool { self.ascii_mode || self.sensitive }
-    fn spellings(&self) -> bool { self.suggest_spellings && !self.sensitive }
+    fn composes_spelling(&self) -> bool { (self.suggest_spellings || self.suggest_hotwords) && !self.sensitive }
     fn validate(&self) -> Result<()> {
         if self.version != 1 || !["study", "study_double_pinyin", "study_flypy"].contains(&self.schema.as_str()) {
             return Err("unsupported-config".into());
@@ -244,25 +245,27 @@ impl<E: Engine> Session<E> {
 
     fn spelling_candidates(&self, context: &Context) -> Vec<String> {
         let raw = &context.input;
-        if !self.config.spellings() || raw.is_empty() || !raw.bytes().any(|c| c.is_ascii_alphabetic())
+        if !self.config.composes_spelling() || raw.is_empty() || !raw.bytes().any(|c| c.is_ascii_alphabetic())
             || !raw.bytes().all(|c| c.is_ascii_alphabetic() || c == b'\'') {
             return vec![];
         }
         let lower = raw.to_ascii_lowercase();
+        let include_words = self.config.suggest_spellings;
         if self.config.ascii() {
-            let mut candidates = vec![raw.clone()];
+            let mut candidates = Vec::new();
+            if include_words { candidates.push(raw.clone()); }
             if raw.len() >= 2 && context.caret == raw.len() {
-                candidates.extend(self.lexicon.complete(raw, &lower));
+                candidates.extend(self.lexicon.complete(raw, &lower, include_words));
             }
             return candidates;
         }
         if raw.len() >= 2 {
-            if let Some(candidate) = self.lexicon.exact_candidate(raw, &lower) {
+            if let Some(candidate) = self.lexicon.exact_candidate(raw, &lower, include_words) {
                 return vec![candidate];
             }
         }
-        if context.candidates.is_empty()
-            || (raw.len() == 1 && matches!(self.active_schema.as_str(), "study_double_pinyin" | "study_flypy"))
+        if include_words && (context.candidates.is_empty()
+            || (raw.len() == 1 && matches!(self.active_schema.as_str(), "study_double_pinyin" | "study_flypy")))
         {
             return vec![raw.clone()];
         }
@@ -287,7 +290,7 @@ impl<E: Engine> Session<E> {
             self.finish_word(commands)?;
             self.command(commands, "action", String::new())?;
         } else if let Some(c) = char::from_u32(code).filter(|c| !c.is_control() && code < 0xff00) {
-            if self.config.spellings() && (c.is_ascii_alphabetic() || c == '\'' && self.spelling_caret > 0) {
+            if self.config.composes_spelling() && (c.is_ascii_alphabetic() || c == '\'' && self.spelling_caret > 0) {
                 if self.spelling.len() >= 128 { self.finish_word(commands)?; }
                 self.spelling.insert(self.spelling_caret, c);
                 self.spelling_caret += 1;
@@ -355,7 +358,7 @@ impl<E: Engine> Session<E> {
             self.generation = event.generation;
             self.config = config.clone();
             if resume { self.config.ascii_mode = previous_ascii; }
-            if !self.config.spellings() || !self.config.ascii() {
+            if !self.config.composes_spelling() || !self.config.ascii() {
                 self.spelling.clear();
                 self.spelling_caret = 0;
             }
@@ -465,6 +468,7 @@ impl<E: Engine> Session<E> {
                 config.sensitive = self.config.sensitive;
                 config.no_personalization = self.config.no_personalization;
                 config.suggest_spellings = self.config.suggest_spellings;
+                config.suggest_hotwords = self.config.suggest_hotwords;
                 config.suggest_emoji = self.config.suggest_emoji;
                 self.engine.configure(&config)?;
                 self.config = config;
