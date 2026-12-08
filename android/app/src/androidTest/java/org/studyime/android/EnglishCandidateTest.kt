@@ -33,6 +33,26 @@ class EnglishCandidateTest {
         }
     }
 
+    @Test fun selectAiHotwordsInMixedAndEnglishInput() {
+        val driver = ImeDriver()
+        for (scheme in listOf("全拼", "自然码", "小鹤")) {
+            driver.launch()
+            driver.openQuickSettings()
+            driver.chooseScheme(scheme)
+            driver.closeQuickSettings()
+            driver.type("chatgpt")
+            driver.spelling(0, "ChatGPT").click()
+            driver.expectText("ChatGPT")
+        }
+
+        driver.launch()
+        driver.tapKey("mode")
+        driver.type("stabled")
+        driver.spelling(0, "stabled")
+        driver.spelling(1, "Stable Diffusion").click()
+        driver.expectText("Stable Diffusion")
+    }
+
     @Test fun selectRawSingleLetterAlongsideDoublePinyinCandidates() {
         val driver = ImeDriver()
         for (scheme in listOf("自然码", "小鹤")) {

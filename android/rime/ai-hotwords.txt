@@ -1,0 +1,510 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# Model families and research organizations
+AI
+AGI
+ASI
+OpenAI
+Anthropic
+Google DeepMind
+xAI
+Hugging Face
+ChatGPT
+GPT
+GPT-J
+GPT-Neo
+GPT-NeoX
+Claude
+Claude Opus
+Claude Sonnet
+Claude Haiku
+Gemini
+Gemini Pro
+Gemini Flash
+Grok
+Grok Imagine
+DeepSeek
+DeepSeek Coder
+Qwen
+Qwen Coder
+Qwen VL
+Qwen Image
+Tongyi
+Kimi
+Moonshot AI
+MiniMax
+Hunyuan
+Yuanbao
+Doubao
+Seedream
+Seedance
+GLM
+ChatGLM
+Zhipu AI
+Baidu ERNIE
+ERNIE Bot
+SparkDesk
+InternLM
+InternVL
+Yi
+Llama
+Code Llama
+Meta AI
+Mistral
+Mixtral
+Le Chat
+Codestral
+Pixtral
+Gemma
+PaliGemma
+CodeGemma
+ShieldGemma
+Phi
+Falcon
+OLMo
+SmolLM
+Granite
+Command R
+Cohere
+AllenAI
+Stability AI
+Black Forest Labs
+Nous Research
+HuggingChat
+LongCat
+NVIDIA Nemotron
+Amazon Nova
+Databricks DBRX
+Molmo
+
+# Assistants and creative tools
+Codex
+Claude Code
+Gemini CLI
+Gemini Code Assist
+GitHub Copilot
+Microsoft Copilot
+Copilot
+Copilot Studio
+Windsurf
+Cline
+Roo Code
+Aider
+Continue.dev
+Devin
+Amazon Q
+Tabnine
+Sourcegraph Cody
+JetBrains AI Assistant
+Junie
+OpenHands
+SWE-agent
+CodeRabbit
+Qodo
+Trae
+Replit Agent
+vibe coding
+agentic coding
+Perplexity
+NotebookLM
+Poe
+Character AI
+Pi AI
+Genspark
+Manus
+Lovable
+Bolt.new
+Recraft
+Photoroom
+Adobe Firefly
+Canva Magic Studio
+Cursor AI
+Midjourney
+DALL-E
+Stable Diffusion
+SDXL
+FLUX
+ControlNet
+DreamBooth
+ComfyUI
+InvokeAI
+Fooocus
+Civitai
+Imagen
+Veo
+Sora
+Pika Labs
+Kling AI
+Hailuo AI
+Luma Dream Machine
+Wan Video
+ElevenLabs
+Suno
+Udio
+HeyGen
+Synthesia
+Descript
+Whisper ASR
+WhisperX
+MusicGen
+AudioCraft
+Stable Audio
+VALL-E
+Fish Speech
+CosyVoice
+Piper TTS
+Segment Anything
+
+# Libraries, serving and infrastructure
+PyTorch
+TensorFlow
+Keras
+JAX
+Hugging Face Transformers
+Diffusers
+Tokenizers
+SentenceTransformers
+SentencePiece
+Tiktoken
+Safetensors
+TRL
+PEFT
+Accelerate
+DeepSpeed
+Megatron-LM
+FSDP
+XLA
+Triton
+CUDA
+cuDNN
+ROCm
+DirectML
+ONNX
+ONNX Runtime
+TensorRT
+TensorRT-LLM
+OpenVINO
+Core ML
+MLX
+llama.cpp
+Ollama
+LM Studio
+LocalAI
+Jan AI
+Open WebUI
+vLLM
+SGLang
+LMDeploy
+BentoML
+Ray Serve
+NVIDIA Triton
+LiteLLM
+OpenRouter
+Together AI
+Fireworks AI
+Groq
+Cerebras
+Replicate API
+RunPod
+Hugging Face Inference Providers
+Amazon Bedrock
+Amazon SageMaker
+Vertex AI
+Microsoft Foundry
+Cloudflare Workers AI
+MLflow
+Weights and Biases
+ClearML
+DVC
+Kubeflow
+ZenML
+scikit-learn
+XGBoost
+LightGBM
+CatBoost
+Optuna
+Albumentations
+OpenCV
+Ultralytics
+FiftyOne
+Roboflow
+ModelScope
+Unsloth
+Axolotl
+LLaMA-Factory
+bitsandbytes
+FlashAttention
+xFormers
+GGUF
+GGML
+GPTQ
+AWQ
+KV cache
+paged attention
+prefix caching
+continuous batching
+speculative decoding
+tensor parallelism
+pipeline parallelism
+expert parallelism
+data parallelism
+mixed precision
+dynamic quantization
+weight quantization
+model sharding
+
+# Agents, retrieval and developer tooling
+RAG pipeline
+GraphRAG
+Agentic RAG
+LLM
+SLM
+VLM
+MLLM
+MCP
+Model Context Protocol
+agent-to-agent protocol
+AI agent
+agentic workflow
+multi-agent system
+agent orchestration
+tool calling
+function calling
+tool use
+structured output
+JSON mode
+computer use
+browser agent
+human in the loop
+LangChain
+LangGraph
+LangSmith
+LlamaIndex
+Haystack
+DSPy
+CrewAI
+AutoGen
+Semantic Kernel
+Microsoft Agent Framework
+OpenAI Agents SDK
+Google Agent Development Kit
+Mastra
+Langfuse
+Arize Phoenix
+Promptfoo
+DeepEval
+Ragas
+Flowise
+Langflow
+Dify
+FastGPT
+AnythingLLM
+RAGFlow
+LibreChat
+Gradio
+Streamlit
+FAISS
+Milvus
+Pinecone
+Weaviate
+Qdrant
+ChromaDB
+pgvector
+LanceDB
+Vespa AI
+vector database
+vector search
+semantic search
+hybrid search
+dense retrieval
+sparse retrieval
+retrieval augmented generation
+bi-encoder
+reranker
+reranking
+ColBERT
+HNSW
+approximate nearest neighbor
+reciprocal rank fusion
+cosine similarity
+dot product
+semantic chunking
+chunk overlap
+query rewriting
+query expansion
+knowledge graph
+contextual retrieval
+text embedding
+embedding model
+embedding space
+vector index
+vector similarity
+BGE
+Jina Embeddings
+
+# Generative modeling, training and evaluation
+generative AI
+foundation model
+language model
+large language model
+open-weight model
+reasoning model
+chain of thought
+test-time compute
+inference-time scaling
+self-consistency
+prompt engineering
+prompt template
+system prompt
+zero-shot prompting
+few-shot prompting
+in-context learning
+multimodal AI
+vision-language model
+context window
+long context
+context engineering
+context compression
+token budget
+tokenization
+subword tokenization
+byte-pair encoding
+BPE
+WordPiece
+transformer
+encoder-decoder
+decoder-only model
+self-attention
+cross-attention
+multi-head attention
+grouped-query attention
+multi-query attention
+causal attention
+sliding window attention
+linear attention
+attention mask
+attention head
+feedforward network
+mixture of experts
+MoE
+state space model
+Mamba
+rotary position embedding
+positional encoding
+RMSNorm
+LayerNorm
+SwiGLU
+GELU
+ReLU
+softmax
+autoregressive generation
+beam search
+greedy decoding
+top-k sampling
+top-p sampling
+nucleus sampling
+temperature sampling
+constrained decoding
+log probability
+perplexity score
+logit bias
+stop sequence
+repetition penalty
+fine-tuning
+instruction tuning
+supervised fine-tuning
+SFT
+parameter-efficient fine-tuning
+LoRA
+QLoRA
+adapter tuning
+prompt tuning
+RLHF
+RLAIF
+DPO
+GRPO
+reward model
+preference tuning
+preference optimization
+model alignment
+model distillation
+knowledge distillation
+model merging
+model pruning
+gradient descent
+gradient clipping
+gradient accumulation
+gradient checkpointing
+learning rate
+AdamW
+weight decay
+cross-entropy loss
+loss function
+activation function
+synthetic data
+data curation
+data augmentation
+contrastive learning
+self-supervised learning
+reinforcement learning
+deep reinforcement learning
+transfer learning
+active learning
+federated learning
+continual learning
+diffusion model
+latent diffusion
+diffusion transformer
+DiT
+denoising diffusion
+flow matching
+classifier-free guidance
+latent space
+negative prompt
+text-to-image
+image-to-image
+text-to-video
+image-to-video
+text-to-speech
+speech-to-text
+inpainting
+outpainting
+super-resolution
+variational autoencoder
+VAE
+SigLIP
+LLaVA
+YOLO
+ViT
+vision transformer
+object detection
+instance segmentation
+speaker diarization
+voice cloning
+AI hallucination
+Guardrails AI
+content moderation
+responsible AI
+AI safety
+red teaming
+model card
+LLM-as-a-judge
+LLM evaluation
+MMLU
+HumanEval
+LiveCodeBench
+SWE-bench
+BIG-bench
+Chatbot Arena
+MT-Bench
+TruthfulQA
+IFEval
+DocVQA
+MMMU
+BLEU score
+ROUGE score
+BERTScore
+mean reciprocal rank
+pass at k
+tokens per second
+time to first token
+TTFT
