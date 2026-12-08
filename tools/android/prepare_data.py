@@ -78,6 +78,8 @@ def refresh_if_needed(source_cache=None):
         return
     expected[ASSETS / ENGLISH_COMPLETIONS] = sha(build_index())
     expected[ASSETS / "notices/english/NOTICE.txt"] = digest(SNAPSHOT / "NOTICE.txt")
+    emoji_license = "third-party/unicode-data/LICENSE"
+    expected[ASSETS / "notices" / emoji_license] = digest(ROOT / "licensing" / emoji_license)
     expected[ASSETS / "notices/README.txt"] = sha(notice_text(snapshot))
     manifest = ASSETS / "manifest.json"
     existing = json.loads(manifest.read_bytes()) if manifest.is_file() else {}
@@ -152,7 +154,7 @@ def prepare(source_cache=None):
     for item in source_lock["sources"]:
         for notice in item["notices"]:
             payload["notices/" + notice["path"].removeprefix("licensing/")] = (ROOT / notice["path"]).read_bytes()
-    for name in ("rime-double-pinyin/LICENSE", "boost/LICENSE_1_0.txt"):
+    for name in ("rime-double-pinyin/LICENSE", "boost/LICENSE_1_0.txt", "unicode-data/LICENSE"):
         payload["notices/third-party/" + name] = (ROOT / "licensing/third-party" / name).read_bytes()
     from tools.android.prepare_notices import payload as dependency_notices
     if (ROOT / "Cargo.lock").is_file() and (CACHE / "cargo/registry/src").is_dir():

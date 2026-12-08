@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 use crate::Context;
 
+#[path = "emoji_index.rs"]
+mod index;
+
 pub(crate) fn suggestions(context: &Context, schema: &str) -> &'static [&'static str] {
-    if context.page != 0 || context.caret != context.input.len() || context.candidates.is_empty() {
+    if context.page != 0 || context.caret != context.input.len() {
         return &[];
     }
     // Rime leaves already selected Chinese text in the preedit. A whole-input
@@ -11,95 +14,73 @@ pub(crate) fn suggestions(context: &Context, schema: &str) -> &'static [&'static
         return &[];
     }
 
-    let letters = context.input.bytes().filter(u8::is_ascii_lowercase).count();
-    let pinyin: String = if schema == "study" {
-        // Full Pinyin uses the typed letters. Rime may display a completion.
-        context.input.chars().filter(char::is_ascii_lowercase).collect()
-    } else {
-        // Rime expands each double-pinyin syllable in the preedit. Require two
-        // keys per syllable so initials and incomplete codes do not offer emoji.
-        let syllables = context.preedit.split([' ', '\'']).filter(|part| !part.is_empty());
-        if letters != syllables.clone().count() * 2 {
-            return &[];
-        }
-        syllables.collect()
+    let table = match schema {
+        "study" => index::FULL,
+        "study_double_pinyin" => index::NATURAL,
+        "study_flypy" => index::FLYPY,
+        _ => return &[],
     };
-    match pinyin.as_str() {
-        "xiao" | "kaixin" | "gaoxing" => &["😄"],
-        "weixiao" => &["😊"],
-        "daxiao" | "xiaoku" | "xiaosile" => &["😂", "🤣"],
-        "ku" | "kuqi" | "liulei" | "shangxin" => &["😢"],
-        "daku" => &["😭"],
-        "shengqi" | "fennu" => &["😠"],
-        "jingya" | "chijing" => &["😮"],
-        "haixiu" | "lianhong" => &["😳"],
-        "wulian" | "wuyu" => &["🤦"],
-        "sikao" | "xiangyixiang" => &["🤔"],
-        "kunle" | "shuijiao" | "wanan" => &["😴"],
-        "qinwen" => &["😘"],
-        "baobao" | "yongbao" => &["🤗"],
-        "aixin" | "hongxin" | "aini" => &["❤️"],
-        "xinsui" => &["💔"],
-        "dianzan" | "bangbangda" => &["👍"],
-        "guzhang" | "paishou" => &["👏"],
-        "jiayou" => &["💪"],
-        "woshou" => &["🤝"],
-        "qingzhu" | "gongxi" => &["🎉"],
-        "shengri" | "shengrikuaile" | "dangao" => &["🎂"],
-        "liwu" => &["🎁"],
-        "huo" | "huoyan" => &["🔥"],
-        "taiyang" | "qingtian" => &["☀️"],
-        "yueliang" => &["🌙"],
-        "xingxing" => &["⭐"],
-        "xiayu" | "yusan" => &["☔"],
-        "caihong" => &["🌈"],
-        "xuehua" | "xiaxue" => &["❄️"],
-        "meigui" | "meiguihua" => &["🌹"],
-        "maomi" | "xiaomao" => &["🐱"],
-        "gougou" | "xiaogou" => &["🐶"],
-        "xiongmao" => &["🐼"],
-        "tuzi" | "xiaotuzi" => &["🐰"],
-        "kafei" => &["☕"],
-        "hejiu" | "pijiu" => &["🍺"],
-        "naicha" | "zhenzhunaicha" => &["🧋"],
-        "pisa" => &["🍕"],
-        "xigua" => &["🍉"],
-        "pingguo" => &["🍎"],
-        "paobu" => &["🏃"],
-        "zuqiu" => &["⚽"],
-        "lanqiu" => &["🏀"],
-        "feiji" => &["✈️"],
-        "shouji" => &["📱"],
-        "zhaoxiang" | "paizhao" | "xiangji" => &["📷"],
-        "yinyue" => &["🎵"],
-        "youxi" => &["🎮"],
-        _ => &[],
+    if !context.input.split('\'').all(|segment| {
+        !segment.is_empty()
+            && segment.bytes().all(|byte| byte.is_ascii_lowercase())
+            && (schema == "study" || segment.len() % 2 == 0)
+    }) {
+        return &[];
     }
+
+    // Index the complete key sequence. A name can span several words and may
+    // have no Chinese candidate, and Rime can reformat zero-initial syllables.
+    let input = context.input.replace('\'', "");
+    let Ok(position) = table.binary_search_by_key(&input.as_str(), |&(code, _)| code) else {
+        return &[];
+    };
+    table[position].1
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::Candidate;
 
     fn composing(input: &str, preedit: &str) -> Context {
-        Context { input: input.into(), preedit: preedit.into(), caret: input.len(),
-            candidates: vec![Candidate { chinese: "笑哭".into(), english: String::new() }],
-            ..Context::default() }
+        Context {
+            input: input.into(),
+            preedit: preedit.into(),
+            caret: input.len(),
+            ..Context::default()
+        }
     }
 
     #[test]
     fn matches_complete_spellings_in_each_schema() {
-        for (schema, input) in [("study", "xiao'ku"), ("study_double_pinyin", "xcku"), ("study_flypy", "xnku")] {
-            assert_eq!(suggestions(&composing(input, "xiao ku"), schema), ["😂", "🤣"]);
+        for (schema, laugh, penguin, bee) in [
+            ("study", "xiao'ku", "qi'e", "mifeng"),
+            ("study_double_pinyin", "xcku", "qi'ee", "mifg"),
+            ("study_flypy", "xnku", "qiee", "mifg"),
+        ] {
+            assert!(suggestions(&composing(laugh, "xiao ku"), schema).starts_with(&["😂", "🤣"]));
+            assert_eq!(suggestions(&composing(penguin, "qi e"), schema).first(), Some(&"🐧"));
+            assert_eq!(suggestions(&composing(bee, "mi feng"), schema).first(), Some(&"🐝"));
         }
         assert!(suggestions(&composing("xck", "xiao ku"), "study_double_pinyin").is_empty());
         assert!(suggestions(&composing("xiaok", "xiao ku"), "study").is_empty());
     }
 
     #[test]
+    fn suggests_complete_sequences_without_a_chinese_candidate() {
+        for (input, emoji) in [
+            ("dianzanzhongdengfuse", "👍🏽"),
+            ("nvchengxuyuan", "👩‍💻"),
+            ("zhongguoguoqi", "🇨🇳"),
+            ("jinghaojian", "#️⃣"),
+        ] {
+            assert!(suggestions(&composing(input, input), "study").contains(&emoji), "{input} should offer {emoji}");
+        }
+    }
+
+    #[test]
     fn leaves_selected_segments_and_other_pages_alone() {
         assert!(suggestions(&composing("xiaoku", "笑 ku"), "study").is_empty());
+        assert!(suggestions(&composing("xiao-ku", "xiao ku"), "study").is_empty());
         let mut context = composing("xiaoku", "xiao ku");
         context.page = 1;
         assert!(suggestions(&context, "study").is_empty());
