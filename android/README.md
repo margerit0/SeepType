@@ -54,6 +54,8 @@ python -X utf8 tools/android/verify_artifact.py --apk android/app/build/outputs/
 
 在普通文本框混输时，输入 `home` 可以直接点同名候选。切到「英」后，第一候选保留原始大小写，输入至少两个字母可看到最多三条离线补全，例如输入 `hom` 后点 `home`。空格提交原文并加空格，回车提交原文后执行输入框动作。补全词形来自 CEFR-J 1.5，按 wordfreq 3.1.1 的英语词频排序。密码、邮箱、网址和要求关闭建议的输入框使用原有输入方式。
 
+随 APK 提供的 [500 个 AI 热词](rime/ai-hotwords.txt)覆盖模型、产品、工具和技术术语。中文混输时输入完整拼写即可点选，例如 `chatgpt` 对应 `ChatGPT`，`stablediffusion` 对应 `Stable Diffusion`。查找时可省去空格、句点和连字符，点选后会提交词表中的完整写法。英语模式从三个字母开始匹配热词前缀，例如输入 `clau` 即可选择 `Claude`。
+
 候选卡片按显示的中英文内容适配宽度；竖屏候选条放不下时可左右滑动，展开按钮和下方键位保持不动。展开后，超宽词条会换行显示。
 
 ## 表情符号

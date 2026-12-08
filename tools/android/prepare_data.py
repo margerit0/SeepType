@@ -200,6 +200,7 @@ def notice_text(snapshot):
         f"英文词库：{snapshot['acceptedRecords']:,} 条开发记录；仅作开发预览，未获人工发布审批。来源见 english。\n"
         "英文拼写补全：The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies. "
         "词形去重并按 wordfreq 3.1.1 英语词频排序，派生索引采用 CC BY-SA 4.0；原始署名见 english 和 chinese。\n"
+        "AI 热词由拾词整理，随英文拼写索引离线提供，采用 CC BY-SA 4.0。\n"
         "安卓影视与游戏专名：Wikidata 结构化标签（CC0-1.0）及项目分音节读音；固定来源见 android-names。\n"
         "安卓日常、网络和游戏补充词组：参考 wordfreq、CC-CEDICT 和 amzxyz 的万象基础词库，补充表按 CC BY-SA 4.0 提供。\n"
         "万象基础词库采用 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。"

@@ -2,35 +2,73 @@
 use crate::Result;
 
 #[derive(Default)]
-pub struct EnglishLexicon(Vec<(String, u16)>);
+pub struct EnglishLexicon(Vec<Entry>);
+
+struct Entry {
+    key: String,
+    rank: u16,
+    display: Option<String>,
+}
 
 impl EnglishLexicon {
     pub fn from_index(index: &str) -> Result<Self> {
         let mut entries = Vec::new();
         let mut previous = "";
         for row in index.lines() {
-            let (word, rank) = row.split_once('\t').ok_or("invalid-english-index")?;
-            if word <= previous || !word.bytes().all(|c| c.is_ascii_lowercase() || c == b'\'') {
+            let (key, tail) = row.split_once('\t').ok_or("invalid-english-index")?;
+            if key <= previous || !key.bytes().all(|c| c.is_ascii_lowercase() || c == b'\'') {
                 return Err("invalid-english-index".into());
             }
-            entries.push((word.to_string(), rank.parse().map_err(|_| "invalid-english-index")?));
-            previous = word;
+            let (rank, display) = match tail.split_once('\t') {
+                Some((rank, display)) => (rank, Some(display)),
+                None => (tail, None),
+            };
+            if let Some(display) = display {
+                let letters = display.bytes().filter(u8::is_ascii_alphabetic)
+                    .map(|c| c.to_ascii_lowercase());
+                if !display.bytes().all(|c| c.is_ascii_alphabetic() || matches!(c, b' ' | b'.' | b'-'))
+                    || !letters.eq(key.bytes()) {
+                    return Err("invalid-english-index".into());
+                }
+            }
+            entries.push(Entry {
+                key: key.to_string(),
+                rank: rank.parse().map_err(|_| "invalid-english-index")?,
+                display: display.map(str::to_string),
+            });
+            previous = key;
         }
         Ok(Self(entries))
     }
 
-    pub(crate) fn contains(&self, lower: &str) -> bool {
-        self.0.binary_search_by(|(word, _)| word.as_str().cmp(lower)).is_ok()
+    pub(crate) fn exact_candidate(&self, raw: &str, lower: &str) -> Option<String> {
+        let index = self.0.binary_search_by(|entry| entry.key.as_str().cmp(lower)).ok()?;
+        Some(self.0[index].display.as_deref().unwrap_or(raw).to_string())
     }
 
     pub(crate) fn complete(&self, raw: &str, lower: &str) -> Vec<String> {
-        let start = self.0.partition_point(|(word, _)| word.as_str() <= lower);
-        let mut matches: Vec<_> = self.0[start..].iter().take_while(|(word, _)| word.starts_with(lower)).collect();
-        matches.sort_unstable_by(|a, b| a.1.cmp(&b.1).then_with(|| a.0.cmp(&b.0)));
+        let start = self.0.partition_point(|entry| entry.key.as_str() < lower);
+        let mut matches: Vec<_> = self.0[start..].iter()
+            .take_while(|entry| entry.key.starts_with(lower))
+            .filter(|entry| {
+                if entry.key == lower {
+                    // The raw spelling is already the first English candidate.
+                    entry.display.as_deref().is_some_and(|display| display != raw)
+                } else {
+                    entry.display.is_none() || lower.len() >= 3
+                }
+            })
+            .collect();
+        matches.sort_unstable_by(|a, b| {
+            (a.key.as_str() != lower, a.rank, &a.key).cmp(&(b.key.as_str() != lower, b.rank, &b.key))
+        });
         let uppercase = raw.bytes().filter(u8::is_ascii_alphabetic).count() > 1
             && !raw.bytes().any(|c| c.is_ascii_lowercase());
-        matches.into_iter().take(3).map(|(word, _)| {
-            let suffix = &word[lower.len()..];
+        matches.into_iter().take(3).map(|entry| {
+            if let Some(display) = &entry.display {
+                return display.clone();
+            }
+            let suffix = &entry.key[lower.len()..];
             if uppercase { raw.to_string() + &suffix.to_ascii_uppercase() } else { raw.to_string() + suffix }
         }).collect()
     }

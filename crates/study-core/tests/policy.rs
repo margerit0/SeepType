@@ -292,7 +292,13 @@ fn restart_with_an_unseen_engine_revision_cannot_restore_old_composition() {
 }
 
 fn spelling_session(ascii_mode: bool) -> Session<Fake> {
-    let lexicon = EnglishLexicon::from_index("home\t1\nhomeless\t4\nhometown\t5\nhomework\t2\n").unwrap();
+    let lexicon = EnglishLexicon::from_index(concat!(
+        "ai\t450\tAI\n",
+        "chatgpt\t450\tChatGPT\n",
+        "home\t1\nhomeless\t4\nhometown\t5\nhomework\t2\n",
+        "stablediffusion\t450\tStable Diffusion\n",
+        "transformer\t450\ttransformer\n",
+    )).unwrap();
     let mut session = Session::with_english_lexicon(Fake(Rc::default()), lexicon);
     let config = Config { ascii_mode, suggest_spellings: true, ..Default::default() };
     session.process(event(Action::Start { config })).unwrap();
@@ -320,6 +326,42 @@ fn english_completion_ranks_words_preserves_case_and_consumes_selection() {
     assert!(selected.context.input.is_empty() && selected.spelling_candidates.is_empty());
     assert!(session.process(event(tap)).unwrap().commands.is_empty());
     assert_eq!(type_spelling(&mut session, "HOME").spelling_candidates, ["HOME", "HOMEWORK", "HOMELESS", "HOMETOWN"]);
+}
+
+#[test]
+fn english_hotwords_offer_canonical_forms_without_replacing_raw_input() {
+    let mut session = spelling_session(true);
+    for (typed, expected) in [
+        ("ch", vec!["ch"]),
+        ("CHATG", vec!["CHATG", "ChatGPT"]),
+        ("chatgpt", vec!["chatgpt", "ChatGPT"]),
+        ("ChatGPT", vec!["ChatGPT"]),
+        ("ai", vec!["ai", "AI"]),
+        ("stabled", vec!["stabled", "Stable Diffusion"]),
+        ("transformer", vec!["transformer"]),
+    ] {
+        assert_eq!(type_spelling(&mut session, typed).spelling_candidates, expected);
+        session.process(event(Action::Clear)).unwrap();
+    }
+
+    let before = type_spelling(&mut session, "stablediffusion");
+    let select = Action::SelectSpelling { index: 1, revision: before.revision };
+    let selected = session.process(event(select)).unwrap();
+    assert_eq!(selected.commands[0].text, "Stable Diffusion");
+    assert!(selected.context.input.is_empty());
+}
+
+#[test]
+fn mixed_hotwords_keep_chinese_candidates_and_commit_the_full_display_form() {
+    let mut session = spelling_session(false);
+    assert!(type_spelling(&mut session, "chatg").spelling_candidates.is_empty());
+    let before = type_spelling(&mut session, "pt");
+    assert_eq!(before.context.candidates[0].chinese, "你好");
+    assert_eq!(before.spelling_candidates, ["ChatGPT"]);
+    let select = Action::SelectSpelling { index: 0, revision: before.revision };
+    let selected = session.process(event(select)).unwrap();
+    assert_eq!(selected.commands[0].text, "ChatGPT");
+    assert!(selected.context.input.is_empty());
 }
 
 #[test]
