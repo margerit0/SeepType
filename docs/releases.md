@@ -4,7 +4,7 @@ Android 与 Windows 共用项目主页，分别编号、验证和发布。这里
 
 ## Android
 
-**公开预览：[下载 0.1.0-preview.10](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.10)。** 最低系统版本为 Android 10，支持 `arm64-v8a` 和 `x86_64`。从 GitHub 发行版 `preview.9` 可覆盖升级。
+**公开预览：[下载 0.1.0-preview.11](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.11)。** 最低系统版本为 Android 10，支持 `arm64-v8a` 和 `x86_64`。从 GitHub 发行版 `preview.10` 可覆盖升级。
 
 1. 从发布页下载已签名的 APK。若已安装同包名但签名不同的开发版本，不能直接覆盖安装；不要为了试用就卸载有本地词频数据的版本。
 2. 在测试设备上安装 APK，打开「SeepType」，依次点「启用拾词」和「切换键盘」，在系统选择框里选 SeepType。
@@ -13,6 +13,15 @@ Android 与 Windows 共用项目主页，分别编号、验证和发布。这里
 Android 公开预览沿用 AI 语义审校，并核对固定快照、来源署名及自动引擎回归，不要求逐条人工复审。词义仍可能有误，欢迎反馈。本版签名 APK 的验证范围见发布说明，不以其他分支或旧 APK 的结果代替。
 
 也可以在 Windows x64 电脑上按 [Android 构建说明](../android/README.md#构建环境)自行构建；默认生成的是本地开发签名 APK，不是发布页提供的发行签名 APK。
+
+### Android Preview 11
+
+- 两台 Android 设备可经局域网或 Tailscale 手动配对。连接后新复制的文本通过 TLS 追加到对方的剪贴板历史。剪贴板历史默认关闭。见[配对步骤](android-clipboard.md#两台-android-设备间同步)。
+- 内置 500 个离线 AI 热词。在中文混输中输入 `chatgpt` 可选 `ChatGPT`，在英语模式下输入 `stabled` 可选 `Stable Diffusion`。
+- 全拼、自然码双拼和小鹤双拼的拼音联想覆盖 Unicode Emoji 18.0 的 3,972 个条目，包括国旗、肤色变体和组合表情。
+- 双拼优先显示完整音节组成的候选。只输入一个字母时，也可从候选栏点选该字母。
+
+发行 APK、验证范围和校验文件见 [GitHub 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.11)。
 
 ### Android Preview 10
 
