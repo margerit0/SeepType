@@ -9,13 +9,19 @@
 离线拼音输入法，英文释义就写在中文候选的上方。<br>
 An offline pinyin keyboard that shows English glosses above the Chinese candidates.
 
-[下载 Android 预览版 0.1.0-preview.11](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.11) · [**Releases**](https://github.com/margerit0/SeepType/releases) · [安装与启用](#安装) · [从源码构建](#从源码构建)
+[下载 Android 预览版 0.1.0-preview.11](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.11) · [**Releases**](https://github.com/margerit0/SeepType/releases) · [跨设备剪贴板同步](#跨设备剪贴板同步) · [安装与启用](#安装) · [从源码构建](#从源码构建)
 
 </div>
 
 https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 <sub>合成演示，约 40 秒，有配乐（GitHub 的播放器默认静音）。键盘和详情卡是 0.1.0-preview.4 在 Android 模拟器上的截图，轻彩皮肤；触控圆点、候选描边和镜头推拉是后期加的，开头和结尾是手绘动画，操作过程有压缩。</sub>
+
+## 跨设备剪贴板同步
+
+在手机上复制一段文字或一个链接，就能在另一台 Android 设备上打开拾词键盘的剪贴板，点一下粘贴。连接期间，两台设备新复制的文本会双向同步到对方的剪贴板历史。
+
+在两台设备的「键盘设置 → 剪贴板」开启历史，用一次性邀请码手动配对。同一局域网内可以直连，也可以通过 Tailscale 连接。文本经 TLS 加密传输，无需登录账号或经过中转服务器。见[配对步骤](docs/android-clipboard.md#两台-android-设备间同步)。
 
 ## 打字时是什么样
 
@@ -42,14 +48,14 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 ## 功能
 
-- **三种拼音方案**：全拼、自然码双拼、小鹤双拼，共用同一份词库和本机选词记录。
-- **两个互不影响的开关**：「显示英文释义」和「记住中文选词习惯」。工具栏上的英译图标可以随时收起英文；哪个词不想被记住，在它的详情卡里点「忘记这个词的选词习惯」。
-- **两套皮肤**：默认和轻彩，各有浅色、深色，也能跟随系统；键盘高度和字号可调。见[皮肤说明](docs/android-skins.md)。
-- **数字与符号**：九宫格数字页，左侧运算符栏可以按住滑选 `+ − × ÷ %`；轻彩皮肤的字母键长按输入左下角的数字或符号。
-- **表情符号**：全拼和双拼均可联想 Emoji。例如全拼输入 `qie` 可选 🐧，输入 `zhongguoguoqi` 可选 🇨🇳。也可在工具栏打开离线表情面板。
-- **剪贴板历史**：默认关闭，开启后最多保留 50 条。两台 Android 设备可通过局域网或 Tailscale 手动配对，同步连接后新复制的文本。见[配对步骤](docs/android-clipboard.md#两台-android-设备间同步)。
 - **离线词库**：约 12.4 万行中文词典，其中 20,718 个「词 + 读音」带默认英文释义；另附 420 条影视、游戏专名和 [7,000 条中文补充词组](android/rime/study_phrases.dict.yaml)，覆盖常见词组、日常表达、网络用语和游戏用语。补充词组提供中文候选。见[词库快照](data/lexicon-expansion/android-runtime/README.md)和[专名来源](data/lexicon-expansion/android-names/README.md)。
 - **离线英文补全**：切到「英」后，输入 `hom` 可点选 `home`，最多显示三条补全。内置 500 个 AI 热词。中文混输时输入 `chatgpt` 可选 `ChatGPT`，英语模式下输入 `clau` 可选 `Claude`。
+- **三种拼音方案**：全拼、自然码双拼、小鹤双拼，共用同一份词库和本机选词记录。
+- **两个互不影响的开关**：「显示英文释义」和「记住中文选词习惯」。工具栏上的英译图标可以随时收起英文；哪个词不想被记住，在它的详情卡里点「忘记这个词的选词习惯」。
+- **剪贴板历史**：默认关闭，开启后最多保留 50 条，可点选粘贴、置顶或逐条删除。见[剪贴板历史说明](docs/android-clipboard.md)。
+- **表情符号**：全拼和双拼均可联想 Emoji。例如全拼输入 `qie` 可选 🐧，输入 `zhongguoguoqi` 可选 🇨🇳。也可在工具栏打开离线表情面板。
+- **两套皮肤**：默认和轻彩，各有浅色、深色，也能跟随系统；键盘高度和字号可调。见[皮肤说明](docs/android-skins.md)。
+- **数字与符号**：九宫格数字页，左侧运算符栏可以按住滑选 `+ − × ÷ %`；轻彩皮肤的字母键长按输入左下角的数字或符号。
 - **词频备份**：在键盘设置中导出或导入 TSV。导入时合并本机记录，相同词条和拼音保留较高的选词次数。
 
 <img src="docs/images/soft-pop-letters.png" width="390" alt="轻彩浅色皮肤的字母页：白色圆角键帽，右上是字母，左下是彩色数字或灰色符号。">
