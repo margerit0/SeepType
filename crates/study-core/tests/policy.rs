@@ -292,6 +292,10 @@ fn restart_with_an_unseen_engine_revision_cannot_restore_old_composition() {
 }
 
 fn spelling_session(ascii_mode: bool) -> Session<Fake> {
+    spelling_session_with(Config { ascii_mode, suggest_spellings: true, ..Default::default() })
+}
+
+fn spelling_session_with(config: Config) -> Session<Fake> {
     let lexicon = EnglishLexicon::from_index(concat!(
         "ai\t450\tAI\n",
         "chatgpt\t450\tChatGPT\n",
@@ -300,7 +304,6 @@ fn spelling_session(ascii_mode: bool) -> Session<Fake> {
         "transformer\t450\ttransformer\n",
     )).unwrap();
     let mut session = Session::with_english_lexicon(Fake(Rc::default()), lexicon);
-    let config = Config { ascii_mode, suggest_spellings: true, ..Default::default() };
     session.process(event(Action::Start { config })).unwrap();
     session
 }
@@ -349,6 +352,29 @@ fn english_hotwords_offer_canonical_forms_without_replacing_raw_input() {
     let selected = session.process(event(select)).unwrap();
     assert_eq!(selected.commands[0].text, "Stable Diffusion");
     assert!(selected.context.input.is_empty());
+}
+
+#[test]
+fn hotwords_are_selectable_without_ordinary_spelling_suggestions() {
+    for (ascii_mode, word, hotword) in [
+        (true, "hom", "chatg"),
+        (true, "home", "ChatGPT"),
+        (false, "home", "chatgpt"),
+    ] {
+        let config = Config { ascii_mode, suggest_hotwords: true, ..Default::default() };
+        let mut session = spelling_session_with(config);
+        assert!(type_spelling(&mut session, word).spelling_candidates.is_empty());
+        session.process(event(Action::Clear)).unwrap();
+
+        // A preference change must preserve the input field's suggestion policy.
+        session.process(event(Action::Configure { config: Config::default() })).unwrap();
+        let before = type_spelling(&mut session, hotword);
+        assert_eq!(before.spelling_candidates, ["ChatGPT"]);
+        let select = Action::SelectSpelling { index: 0, revision: before.revision };
+        let selected = session.process(event(select)).unwrap();
+        assert_eq!(selected.commands[0].text, "ChatGPT");
+        assert!(selected.context.input.is_empty());
+    }
 }
 
 #[test]
@@ -401,7 +427,7 @@ fn mixed_spelling_uses_the_raw_code_without_reindexing_chinese_candidates() {
 fn new_or_protected_editors_cannot_reuse_pending_english_spelling() {
     let mut session = spelling_session(true);
     let before = type_spelling(&mut session, "home");
-    let secure = Config { sensitive: true, suggest_spellings: true, ..Default::default() };
+    let secure = Config { sensitive: true, suggest_spellings: true, suggest_hotwords: true, ..Default::default() };
     let start = session.process(Event { generation: 2, action: Action::Start { config: secure } }).unwrap();
     assert!(start.context.input.is_empty() && start.commands.is_empty());
     let stale = session.process(event(Action::SelectSpelling { index: 0, revision: before.revision })).unwrap();
