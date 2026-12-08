@@ -59,6 +59,7 @@ import org.studyime.android.settings.KeyboardSkin
 import org.studyime.android.settings.Preferences
 import org.studyime.android.settings.WordFrequencyTransfer
 import org.studyime.android.settings.WordFrequencyTransfer.Operation
+import org.studyime.android.ui.ClipboardSyncSettings
 import org.studyime.android.ui.LocalStudyColors
 import org.studyime.android.ui.StudyTheme
 
@@ -280,13 +281,17 @@ private fun ClipboardSettings() {
     val state by repository.state.collectAsState()
     var confirmDisable by remember { mutableStateOf(false) }
     SettingLabel("剪贴板")
-    SwitchSetting("保存剪贴板历史", "开启后记录复制的文本，最多 50 条，可置顶 10 条。仅存本机，不参与备份；关闭会清空全部历史。",
+    SwitchSetting("保存剪贴板历史", "开启后记录复制的文本，最多 50 条，可置顶 10 条。历史不参与备份，关闭会清空全部历史。",
         state.history.enabled, modifier = Modifier.testTag("settings_clipboard_toggle")) { enabled ->
         if (enabled) repository.setEnabled(true) else confirmDisable = true
     }
     Text("在键盘工具栏打开剪贴板，点按条目即可粘贴。密码和禁止个性化的输入框暂停记录；敏感内容、图片和过长文本不记录。",
         fontSize = 12.sp, lineHeight = 20.sp, color = LocalStudyColors.current.subtle)
     if (state.storageError) Text("暂时无法读写历史，请重试。", color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
+    if (state.history.enabled) {
+        Spacer(Modifier.height(12.dp))
+        ClipboardSyncSettings()
+    }
     if (confirmDisable) AlertDialog(onDismissRequest = { confirmDisable = false },
         title = { Text("关闭并清空历史？") }, text = { Text("将删除全部剪贴板历史，包括置顶条目。系统剪贴板不受影响。") },
         confirmButton = { TextButton(onClick = { repository.setEnabled(false); confirmDisable = false },
@@ -384,7 +389,7 @@ private fun AboutScreen(license: String, select: (String) -> Unit) {
             Spacer(Modifier.height(12.dp))
             Text("中文候选来自固定的 CC-CEDICT 快照及扩充词库的补充读音。英文释义沿用 Windows 开发词库，仅用于预览，未获人工发布审批。", fontSize = 13.sp, lineHeight = 22.sp, color = c.subtle)
             SettingLabel("只在本机")
-            Text("输入、查词与中文选词学习均离线运行。拾词不申请网络权限。选词记录位于应用私有目录，不上传，也不参与 Android 备份。关闭选词学习可暂停新记录；逐词遗忘不修改应用正文。", fontSize = 13.sp, lineHeight = 22.sp, color = c.subtle)
+            Text("输入、查词与中文选词学习均离线运行。网络用于手动发起的跨设备剪贴板同步。选词记录位于应用私有目录，不上传，也不参与 Android 备份。关闭选词学习可暂停新记录；逐词遗忘不修改应用正文。", fontSize = 13.sp, lineHeight = 22.sp, color = c.subtle)
             SettingLabel("开源与数据许可")
             listOf(
                 "软件源码 · GPL-3.0-or-later" to "notices/LICENSE",

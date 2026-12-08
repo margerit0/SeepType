@@ -10,9 +10,12 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
+internal const val SENSITIVE_CLIP_EXTRA = "android.content.extra.IS_SENSITIVE"
+
 /** The default IME can observe clipboard changes while its service is running. */
 class ClipboardMonitor(context: Context, private val repository: ClipboardHistoryRepository) : AutoCloseable {
     private val manager = context.getSystemService(ClipboardManager::class.java)
+    private val sync = ClipboardSync.get(context)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var registered = false
     private var editorKnown = false
@@ -62,7 +65,10 @@ class ClipboardMonitor(context: Context, private val repository: ClipboardHistor
             if (item.uri != null || item.intent != null) return
             val text = item.text ?: return
             if (text.length > ClipboardHistory.MAX_TEXT_BYTES) return
-            repository.record(text.toString(), clip.description.timestamp)
+            val value = text.toString()
+            val timestamp = clip.description.timestamp
+            if (ClipboardInvitation.containsCode(value)) { repository.ignore(timestamp); return }
+            repository.record(value, timestamp, sync.afterLocalCopy(value, timestamp))
         } catch (_: Exception) {
             // Access can be revoked when the default IME/focus changes. Retry on the next show.
         }
@@ -74,5 +80,5 @@ class ClipboardMonitor(context: Context, private val repository: ClipboardHistor
         scope.cancel()
     }
 
-    private fun ClipDescription.isSensitive() = extras?.getBoolean("android.content.extra.IS_SENSITIVE", false) == true
+    private fun ClipDescription.isSensitive() = extras?.getBoolean(SENSITIVE_CLIP_EXTRA, false) == true
 }

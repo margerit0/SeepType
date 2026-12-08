@@ -68,6 +68,16 @@ class ClipboardHistoryTest {
         assertEquals(listOf("two", "one"), history.entries.map { it.text })
     }
 
+    @Test fun receivedCopiesMergeLocallyWithoutChangingSystemClipboardIdentity() {
+        val local = enabled().record("pinned", 1, 10).ignore(2)
+        val entry = local.entries.single()
+        val received = local.togglePin(entry.id).receive("pinned", 20).receive("remote", 30)
+        assertEquals(listOf("pinned", "remote"), received.entries.map { it.text })
+        assertEquals(entry.copy(copiedAt = 20, pinned = true), received.entries.first())
+        assertEquals(received, received.record("secret", 2))
+        assertTrue(ClipboardHistory().receive("remote").entries.isEmpty())
+    }
+
     @Test fun textPreservesWhitespaceNewlinesAndEmojiWithoutTruncation() {
         val text = "  第一行\nsecond line 🐈\t "
         assertEquals(text, enabled().record(text, 1).entries.single().text)
