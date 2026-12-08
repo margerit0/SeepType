@@ -211,7 +211,7 @@ def notice_text(snapshot):
         "AndroidX、Kotlin 与 kotlinx.coroutines：Apache-2.0；Rust 标准库及 JNI/serde 依赖：MIT / Apache-2.0。\n"
         "NDK libc++：Apache-2.0 WITH LLVM-exception。源码、锁文件、构建脚本随开发预览材料提供。\n"
         "Quicksand 和 Fredoka 字体：SIL OFL 1.1；原始 TTF、固定来源和许可随 APK 提供。\n"
-        "输入、释义和学习均在本机执行；不申请网络权限，用户词典不进入 Android 备份。\n"
+        "输入、释义和学习均在本机执行。网络用于按需连接另一台设备进行剪贴板同步。用户词典不进入 Android 备份。\n"
     ).encode("utf-8")
 
 

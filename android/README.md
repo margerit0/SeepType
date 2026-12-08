@@ -72,7 +72,7 @@ python -X utf8 tools/android/verify_artifact.py --apk android/app/build/outputs/
 
 中文基础词典使用固定的 CC-CEDICT / wordfreq / Unihan 数据；英文释义和补充读音来自上述开发快照。`prepare_data.py` 不启动词库扩充或联网查词。原始来源、摘要、署名和审核记录见快照及 APK 许可资料。
 
-资源按摘要生成版本，在后台校验、部署和编译，成功后切换活动版本。用户词典独立保存在 `noBackupFilesDir/rime/user`；三种方案共用它。应用不申请网络权限，用户词典和设置均显式排除 Android 备份。卸载应用仍会删除其本机数据。
+资源按摘要生成版本，在后台校验、部署和编译，成功后切换活动版本。三种方案共用保存在 `noBackupFilesDir/rime/user` 的用户词典，Android 备份排除用户词典和设置。卸载应用会删除其本机数据。网络用于手动发起的[跨设备剪贴板同步](../docs/android-clipboard.md)。
 
 在「键盘设置」中点击「导出词频记忆」，通过系统文件选择器保存 UTF-8 TSV。每条记录包含中文词条、完整拼音和选词次数。暂停学习后仍可导出已有记录，已遗忘的词条会被略过。导出文件可能包含你输入过的词组。
 

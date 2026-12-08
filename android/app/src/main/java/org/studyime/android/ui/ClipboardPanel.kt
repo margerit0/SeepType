@@ -98,7 +98,7 @@ fun ClipboardPanel(
             !history.enabled -> Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("复制过的文字，随时取用", color = colors.ink, fontSize = 14.sp)
-                Text("最多保存 50 条文本，仅存本机。关闭会清空历史。", Modifier.padding(vertical = 5.dp), color = colors.subtle, fontSize = 12.sp)
+                Text("最多保存 50 条文本。关闭会清空历史并结束同步连接。", Modifier.padding(vertical = 5.dp), color = colors.subtle, fontSize = 12.sp)
                 Button(onClick = { onEnabled(true) }, modifier = Modifier.heightIn(min = 48.dp).testTag("clipboard_enable")) { Text("开启剪贴板历史") }
             }
             history.entries.isEmpty() -> Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(12.dp),

@@ -161,8 +161,8 @@ def package():
     signatures = subprocess.check_output([str(tools / "apksigner.bat"), "verify", "--verbose", "--print-certs", str(apk)], env=tool_env(), text=True, encoding="utf-8")
     write(output / "APK-SIGNATURE.txt", signatures)
     permissions = subprocess.check_output([str(tools / "aapt.exe"), "dump", "permissions", str(apk)], text=True, encoding="utf-8")
-    if "android.permission.INTERNET" in permissions:
-        raise ValueError("Offline preview unexpectedly requests network access")
+    if "android.permission.INTERNET" not in permissions:
+        raise ValueError("Clipboard sync requires android.permission.INTERNET")
     write(output / "APK-PERMISSIONS.txt", permissions)
     for name in ("dependency-receipt.json", "data-receipt.json", "native-sources.json", "build-tools-receipt.json", "assembly-release.json"):
         shutil.copy2(CACHE / name, output / name)
@@ -172,7 +172,7 @@ def package():
 实际模拟器、测试边界、性能及未完成项见源码 docs/android-validation.md。真机、触感、高刷新率和实际 16 KB 页面设备需补验。
 
 安装 APK 后打开「拾词」，按引导启用并切换键盘。点候选输入中文；拼音输入中按回车或空格原样提交拼写；长按后明确点「输入英文」才提交英文。
-中文候选（含读音）{resources["chineseEntries"]:,} 条；英文开发记录 {resources["englishEntries"]:,} 条，未获人工发布审批。应用离线运行，不申请网络权限；用户词典不参与 Android 备份。
+中文候选（含读音）{resources["chineseEntries"]:,} 条；英文开发记录 {resources["englishEntries"]:,} 条，未获人工发布审批。输入、释义和选词学习离线运行。网络用于按需连接另一台设备进行剪贴板同步。用户词典不参与 Android 备份。
 
 StudyIME-Android-source.zip 保存本次提交的完整项目源码、GPL-3.0-or-later 许可、锁文件和构建脚本。
 StudyIME-native-sources.zip 保存实际构建使用的第三方源码（已应用 Android 补丁）及原始来源摘要。

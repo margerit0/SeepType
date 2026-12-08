@@ -21,10 +21,16 @@ data class ClipboardHistory(
             .joinToString("") { "%02x".format(it) }
         // A null digest marks a clipboard version ignored in a protected editor.
         if (timestamp == lastTimestamp && (lastDigest == null || lastDigest == digest)) return this
+        return addText(text, now).copy(lastTimestamp = timestamp, lastDigest = digest)
+    }
+
+    fun receive(text: String, now: Long = System.currentTimeMillis()): ClipboardHistory =
+        if (enabled && accepts(text)) addText(text, now) else this
+
+    private fun addText(text: String, now: Long): ClipboardHistory {
         val previous = entries.firstOrNull { it.text == text }
         val entry = previous?.copy(copiedAt = now) ?: ClipboardEntry(UUID.randomUUID().toString(), text, now)
-        return copy(entries = ordered(listOf(entry) + entries.filterNot { it.text == text }),
-            lastTimestamp = timestamp, lastDigest = digest)
+        return copy(entries = ordered(listOf(entry) + entries.filterNot { it.text == text }))
     }
 
     fun ignore(timestamp: Long) = if (enabled) copy(lastTimestamp = timestamp, lastDigest = null) else this
