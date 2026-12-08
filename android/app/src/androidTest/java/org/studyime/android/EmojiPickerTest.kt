@@ -21,13 +21,18 @@ class EmojiPickerTest {
         val prefs = Preferences.get(d.context)
         val original = prefs.state.value
         val emoji = By.res("emoji_candidate_0")
-        val schemes = listOf("全拼" to "aixin", "自然码" to "aixn", "小鹤" to "aixb")
+        val schemes = listOf(
+            "全拼" to listOf("aixin" to "❤️", "qie" to "🐧", "mifeng" to "🐝", "dianzanzhongdengfuse" to "👍🏽"),
+            "自然码" to listOf("aixn" to "❤️", "qiee" to "🐧", "mifg" to "🐝", "dmzjvsdgfuse" to "👍🏽"),
+            "小鹤" to listOf("aixb" to "❤️", "qiee" to "🐧", "mifg" to "🐝", "dmzjvsdgfuse" to "👍🏽"),
+        )
         try {
-            for ((scheme, code) in schemes) {
+            for ((scheme, examples) in schemes) {
                 d.launch("multiline")
                 d.openQuickSettings()
                 d.chooseScheme(scheme)
                 d.closeQuickSettings()
+                val code = examples.first().first
                 d.type(code.dropLast(1))
                 assertTrue("$scheme has a Chinese candidate", ui.wait(Until.hasObject(By.res("candidate_0")), 8000))
                 assertTrue("$scheme requires complete spelling", !ui.hasObject(emoji))
@@ -39,6 +44,16 @@ class EmojiPickerTest {
                 match.click()
                 d.expectText("❤️")
                 assertTrue("Choosing emoji clears the candidates", ui.wait(Until.gone(emoji), 8000))
+
+                var committed = "❤️"
+                for ((spelling, expected) in examples.drop(1)) {
+                    d.type(spelling)
+                    val suggestion = ui.wait(Until.findObject(emoji), 8000)
+                        ?: error("Missing emoji candidate in $scheme for $spelling")
+                    suggestion.click()
+                    committed += expected
+                    d.expectText(committed)
+                }
             }
 
             d.launch("private")
