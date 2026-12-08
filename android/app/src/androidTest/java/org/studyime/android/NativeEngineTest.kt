@@ -141,6 +141,20 @@ class NativeEngineTest {
                         ("黏稠物" !in niwWords || niwWords.indexOf("你") < niwWords.indexOf("黏稠物")))
                 check("$schema retains three-initial candidates on later pages", find(niw, "黏稠物").first.page > 0)
                 check("$schema still offers 儿 for er", type("er").candidates.any { it.chinese == "儿" })
+
+                val singleInitial = type("m")
+                val completions = singleInitial.candidates.map { it.chinese }
+                check("$schema offers common completions for m", completions.containsAll(listOf("吗", "没", "么")))
+                check("$schema keeps syllabic m as a later candidate", find(singleInitial, "呣").first.page > 0)
+                for ((code, word) in listOf("mhg" to "芒果", "dslem" to "懂了吗", "dslm" to "懂了吗")) {
+                    val result = type(code)
+                    val (page, index) = find(result, word)
+                    check("$schema offers $word on the first page for $code",
+                        page.page == 0 && (code == "dslm" || index == 0))
+                    val selection = send(event("select", "index" to index, "revision" to page.revision))
+                    check("$schema commits $word for $code", selection.input.isEmpty() && selection.commands.singleOrNull()?.text == word)
+                }
+                check("$schema offers 懂了吗 with its complete code", type("dslema").candidates.firstOrNull()?.chinese == "懂了吗")
             }
             val cases = JSONArray(instrumentation.context.assets.open("generated/engine-cases.json").bufferedReader().use { it.readText() })
             val manifest = context.assets.open("generated/manifest.json").bufferedReader().use { JSONObject(it.readText()) }

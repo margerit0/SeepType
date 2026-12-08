@@ -31,8 +31,15 @@ RIME_SOURCES = {
 }
 # The prism and the shared cedict_study user dictionary stay unchanged.
 SCHEME_PATCH = b"patch:\n  menu/page_size: 9\n  translator/dictionary: study_android\n  translator/user_dict: cedict_study\n"
+# Keep syllabic m searchable through completion. Mark initials as fuzzy
+# spellings so Rime keeps them as alternatives even when all keys form pairs.
+DOUBLE_PINYIN_PATCH = (
+    b"  speller/algebra/@before last: xform/^m$/m~/\n"
+    b"  speller/algebra/@last: fuzz/^(.).+$/$1/\n"
+    b"  engine/filters/@before 0: lua_filter@study_double_pinyin_order\n"
+)
 SCHEME_PATCHES = {
-    schema: SCHEME_PATCH + (b"  engine/filters/@before 0: lua_filter@study_double_pinyin_order\n" if schema != "study" else b"")
+    schema: SCHEME_PATCH + (DOUBLE_PINYIN_PATCH if schema != "study" else b"")
     for schema in SCHEMES
 }
 DETAIL_ROWS = "word-details.jsonl"
