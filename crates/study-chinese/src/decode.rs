@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 use crate::index::{ChineseIndex, Match, Scheme, Spellings};
+use crate::vocabulary::{base_entry, Branch, EntryId, UserWords, Vocabulary};
 use std::{cmp::Ordering, collections::HashSet, sync::Arc};
 
 const WORDS_PER_END: usize = 8;
@@ -16,15 +17,15 @@ struct SyllableSpan {
 
 #[derive(Clone)]
 struct WordMatch {
-    node: usize,
+    branch: Branch,
     end: usize,
     penalty: i32,
     syllables: Arc<[SyllableSpan]>,
 }
 
 #[derive(Clone)]
-pub(crate) struct Word {
-    entry: usize,
+struct Word {
+    entry: EntryId,
     syllables: Arc<[SyllableSpan]>,
 }
 
@@ -76,22 +77,71 @@ impl Decoded {
         self.definition
             .map_or("", |entry| index.entries[entry].english.as_str())
     }
+
+    pub(crate) fn append_preedit(
+        &self,
+        index: &ChineseIndex,
+        input: &str,
+        caret: usize,
+        output: &mut String,
+    ) -> usize {
+        let mut cursor = output.len();
+        let mut last_end = self.start();
+        let mut separated = true;
+        for span in self.words.iter().flat_map(|word| word.syllables.iter()) {
+            if !separated {
+                output.push(' ');
+            }
+            let raw = &input[span.start..span.end];
+            let keys = raw.trim_end_matches('\'');
+            let spelling = &index.syllables[usize::from(span.syllable)];
+            let display = if span.quality <= Match::Alias && spelling.contains('v') {
+                std::borrow::Cow::Owned(spelling.replace('v', "ü"))
+            } else if span.quality <= Match::Alias {
+                std::borrow::Cow::Borrowed(spelling.as_str())
+            } else {
+                std::borrow::Cow::Borrowed(keys)
+            };
+            if caret >= span.start {
+                // Map a caret inside a key pair to a safe position within the reading.
+                let typed = (caret - span.start).min(keys.len());
+                let shown = if typed == keys.len() {
+                    display.len()
+                } else {
+                    display
+                        .char_indices()
+                        .nth(keys[..typed].chars().count())
+                        .map_or(display.len(), |(pos, _)| pos)
+                };
+                cursor = output.len() + shown + (caret.min(span.end) - span.start - typed);
+            }
+            output.push_str(&display);
+            output.push_str(&raw[keys.len()..]);
+            last_end = span.end;
+            separated = raw != keys;
+        }
+        if caret > last_end {
+            cursor = output.len() + caret - last_end;
+        }
+        output.push_str(&input[last_end..]);
+        cursor
+    }
 }
 
 fn definition(index: &ChineseIndex, words: &[Word], text: &str) -> Option<usize> {
     if let [word] = words {
-        return Some(word.entry);
+        return match word.entry {
+            EntryId::Base(entry) => Some(entry),
+            EntryId::User(_) => None,
+        };
     }
     // A winning sentence path can have the same text and reading as a
     // dictionary phrase. Use its definition independently of segmentation.
-    let node = words
+    let syllables = words
         .iter()
         .flat_map(|w| w.syllables.iter())
-        .try_fold(0, |node, span| index.child(node, span.syllable))?;
-    index.nodes[node]
-        .entries
-        .clone()
-        .find(|&entry| index.entries[entry].word == text)
+        .map(|span| span.syllable);
+    base_entry(index, syllables, text)
 }
 
 fn lattice(input: &str, start: usize, spellings: &Spellings) -> Vec<Vec<SyllableSpan>> {
@@ -129,26 +179,26 @@ fn lattice(input: &str, start: usize, spellings: &Spellings) -> Vec<Vec<Syllable
     result
 }
 
-fn lookup(index: &ChineseIndex, lattice: &[Vec<SyllableSpan>], start: usize) -> Vec<WordMatch> {
+fn lookup(index: &Vocabulary<'_>, lattice: &[Vec<SyllableSpan>], start: usize) -> Vec<WordMatch> {
     fn visit(
-        index: &ChineseIndex,
+        index: &Vocabulary<'_>,
         lattice: &[Vec<SyllableSpan>],
-        node: usize,
+        branch: Branch,
         end: usize,
         penalty: i32,
         path: &mut Vec<SyllableSpan>,
         matches: &mut Vec<WordMatch>,
     ) {
-        if !index.nodes[node].entries.is_empty() {
+        if index.entries(branch).next().is_some() {
             matches.push(WordMatch {
-                node,
+                branch,
                 end,
                 penalty,
                 syllables: Arc::from(path.as_slice()),
             });
         }
         for &span in &lattice[end] {
-            if let Some(child) = index.child(node, span.syllable) {
+            if let Some(child) = index.child(branch, span.syllable) {
                 let cost = match span.quality {
                     Match::Exact => 0,
                     Match::Alias => 12,
@@ -171,40 +221,45 @@ fn lookup(index: &ChineseIndex, lattice: &[Vec<SyllableSpan>], start: usize) -> 
     }
 
     let mut matches = Vec::new();
-    visit(index, lattice, 0, start, 0, &mut Vec::new(), &mut matches);
+    visit(
+        index,
+        lattice,
+        index.root(),
+        start,
+        0,
+        &mut Vec::new(),
+        &mut matches,
+    );
     matches
 }
 
 fn word_paths<'a>(
-    index: &'a ChineseIndex,
+    index: &'a Vocabulary<'_>,
     matches: &'a [WordMatch],
     limit: usize,
 ) -> impl Iterator<Item = Path> + 'a {
     matches.iter().flat_map(move |hit| {
-        index.nodes[hit.node]
-            .entries
-            .clone()
-            .take(limit)
-            .map(move |entry| {
-                // Approximate log weight with integers. The per-word cost avoids
-                // creating a sentence by piling up high-frequency single characters.
-                let weight = index.entries[entry].weight;
-                let exponent = weight.ilog2();
-                let fraction = (u64::from(weight) * 8 >> exponent) as i32 - 8;
-                Path {
-                    end: hit.end,
-                    score: exponent as i32 * 8 + fraction - 200 - hit.penalty,
-                    words: vec![Word {
-                        entry,
-                        syllables: Arc::clone(&hit.syllables),
-                    }],
-                }
-            })
+        index.entries(hit.branch).take(limit).map(move |entry| {
+            // Approximate log weight with integers. The per-word cost avoids
+            // creating a sentence by piling up high-frequency single characters.
+            let (row, boost) = index.entry(entry);
+            let weight = row.weight;
+            let exponent = weight.ilog2();
+            let fraction = (u64::from(weight) * 8 >> exponent) as i32 - 8;
+            Path {
+                end: hit.end,
+                score: exponent as i32 * 8 + fraction - 200 - hit.penalty + boost,
+                words: vec![Word {
+                    entry,
+                    syllables: Arc::clone(&hit.syllables),
+                }],
+            }
+        })
     })
 }
 
 fn sentences(
-    index: &ChineseIndex,
+    index: &Vocabulary<'_>,
     lattice: &[Vec<SyllableSpan>],
     start: usize,
     first_words: &[WordMatch],
@@ -235,7 +290,12 @@ fn sentences(
         } else {
             &hits[pos]
         };
-        let mut words: Vec<_> = word_paths(index, matches, WORDS_PER_END)
+        let limit = if index.user.active() {
+            usize::MAX
+        } else {
+            WORDS_PER_END
+        };
+        let mut words: Vec<_> = word_paths(index, matches, limit)
             .filter(|path| {
                 if path.end == end {
                     pos != start
@@ -266,6 +326,7 @@ fn sentences(
 
 pub(crate) fn decode(
     index: &ChineseIndex,
+    user: &UserWords,
     schema: Scheme,
     input: &str,
     start: usize,
@@ -274,9 +335,10 @@ pub(crate) fn decode(
         return Vec::new();
     }
     let lattice = lattice(input, start, index.spellings(schema));
-    let first_words = lookup(index, &lattice, start);
-    let mut paths: Vec<_> = word_paths(index, &first_words, usize::MAX).collect();
-    paths.extend(sentences(index, &lattice, start, &first_words));
+    let vocabulary = Vocabulary { base: index, user };
+    let first_words = lookup(&vocabulary, &lattice, start);
+    let mut paths: Vec<_> = word_paths(&vocabulary, &first_words, usize::MAX).collect();
+    paths.extend(sentences(&vocabulary, &lattice, start, &first_words));
     paths.sort_unstable_by(|a, b| {
         (b.end == input.len())
             .cmp(&(a.end == input.len()))
@@ -294,7 +356,7 @@ pub(crate) fn decode(
         let text: String = path
             .words
             .iter()
-            .map(|w| index.entries[w.entry].word.as_str())
+            .map(|w| vocabulary.entry(w.entry).0.word.as_str())
             .collect();
         let reading = path
             .words

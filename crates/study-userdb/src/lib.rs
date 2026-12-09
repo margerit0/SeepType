@@ -3,6 +3,7 @@
 
 mod leveldb;
 mod storage;
+mod tsv;
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -23,6 +24,7 @@ pub enum Stage {
     Activate,
     SyncActive,
     Learn,
+    Transfer,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

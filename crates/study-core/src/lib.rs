@@ -181,6 +181,9 @@ pub struct Session<E: Engine> {
 }
 
 impl<E: Engine> Session<E> {
+    /// Access out-of-band storage operations that preserve the current engine snapshot.
+    pub fn engine_mut(&mut self) -> &mut E { &mut self.engine }
+
     pub fn new(engine: E) -> Self {
         Self::with_english_lexicon(engine, EnglishLexicon::default())
     }

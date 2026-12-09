@@ -78,14 +78,16 @@ dependencyLocking { lockAllConfigurations() }
 tasks.register("verifyPreparedInputs") {
     doLast {
         listOf("arm64-v8a", "x86_64").forEach { abi ->
-            listOf("libstudy_android.so", "libstudy_rime.so", "libc++_shared.so").forEach { name ->
-                check(file("src/main/jniLibs/$abi/$name").isFile) {
-                    "Missing $abi/$name. Run: python tools/android/build.py prepare"
-                }
+            val directory = file("src/main/jniLibs/$abi")
+            check(directory.resolve("libstudy_android.so").isFile) {
+                "Missing $abi/libstudy_android.so. Run: python tools/android/build.py prepare"
+            }
+            check(!directory.resolve("libstudy_rime.so").exists() && !directory.resolve("libc++_shared.so").exists()) {
+                "Stale native inputs for $abi. Run: python tools/android/build.py prepare"
             }
         }
         check(file("src/main/assets/generated/manifest.json").isFile) {
-            "Missing versioned Rime assets. Run: python tools/android/prepare_data.py"
+            "Missing versioned engine assets. Run: python tools/android/prepare_data.py"
         }
     }
 }

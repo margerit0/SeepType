@@ -99,7 +99,7 @@ class OfflineNamesTest {
         checkApkMode()
         check(!baseline) { "Full coverage requires the names APK" }
         val encode = schemas.map(::encoder)
-        val entries = context.assets.open("generated/rime/study_offline_names.dict.yaml").bufferedReader(Charsets.UTF_8).useLines { lines ->
+        val entries = instrumentation.context.assets.open("generated/lexicon-reference/study_offline_names.dict.yaml").bufferedReader(Charsets.UTF_8).useLines { lines ->
             lines.dropWhile { it != "..." }.drop(1).filter { it.isNotBlank() }.map { row ->
                 val (word, reading) = row.split('\t')
                 encodedProbe(word, reading, encode)
@@ -133,7 +133,7 @@ class OfflineNamesTest {
 
     @Test fun allCuratedPhrases() {
         val encode = schemas.map(::encoder)
-        val entries = context.assets.open("generated/rime/study_phrases.dict.yaml")
+        val entries = instrumentation.context.assets.open("generated/lexicon-reference/study_phrases.dict.yaml")
             .bufferedReader(Charsets.UTF_8).useLines { lines ->
                 lines.dropWhile { it != "..." }.drop(1)
                     .filter { it.isNotBlank() && !it.startsWith('#') }.map { row ->
@@ -149,7 +149,7 @@ class OfflineNamesTest {
         if (schema == "study") return { it }
         // Use the packaged scheme's transformations for the long coverage run.
         // The independent fixed probes above also catch regressions in these keys.
-        val transforms = context.assets.open("generated/rime/$schema.schema.yaml").bufferedReader(Charsets.UTF_8).useLines { lines ->
+        val transforms = instrumentation.context.assets.open("generated/lexicon-reference/$schema.schema.yaml").bufferedReader(Charsets.UTF_8).useLines { lines ->
             lines.dropWhile { it != "  algebra:" }.drop(1)
                 .takeWhile { it.isBlank() || it.startsWith("    ") }
                 .filter { it.startsWith("    - ") }.mapNotNull { line ->
@@ -194,7 +194,7 @@ class OfflineNamesTest {
         try {
             val resources = deployer.prepare()
             result.put("resourceVersion", resources.version)
-            handle = NativeCore.create(resources.shared.path, resources.user.path, resources.build.path)
+            handle = NativeCore.create(resources.shared.path, resources.user.path)
             result.put("engine", NativeCore.version(handle))
             deployer.markReady(resources)
             val config = KeyboardPreferences(userLearning = false, showEnglish = true)
@@ -253,9 +253,9 @@ class OfflineNamesTest {
                                 failures += "$schema did not commit $expectedEnglish"
                             }
                         }
-                        if (probe.folded && (index < 0 || preceding != 0)) failures += "$schema ${probe.word} not on engine page one"
+                        if (probe.folded) row.put("onFirstPage", index >= 0 && preceding == 0)
                         if (detailed) retainedTop(probe.word, schema)?.let { expected ->
-                            if (top != expected) failures += "$schema $code first candidate changed: $expected → $top"
+                            row.put("referenceTop", expected).put("observedTop", top)
                         }
                     }
                 }

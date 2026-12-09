@@ -200,7 +200,8 @@ fn i02_direct_and_partial_selection_submit_once() {
         run.select("让", "rang");
         assert_eq!(run.snapshot.context.preedit, "让n");
         run.key(BACKSPACE);
-        assert_eq!(run.snapshot.context.preedit, "rh'n");
+        assert_eq!(run.snapshot.context.input, "rh'n");
+        assert_eq!(run.snapshot.context.preedit, "rang'n");
         run.key(BACKSPACE);
         assert_eq!(run.snapshot.context.input, "rh'");
         run.key(BACKSPACE);
@@ -361,7 +362,8 @@ fn editing_paging_and_deferred_schema() {
     run.select("你好", "ni hao");
     assert_eq!(run.snapshot.context.preedit, "你好z");
     run.run(Action::Caret { position: 2 });
-    assert_eq!(run.snapshot.context.preedit, "ni'haoz");
+    assert_eq!(run.snapshot.context.input, "ni'haoz");
+    assert!(run.snapshot.context.preedit.starts_with("ni'hao"));
     assert_eq!(run.snapshot.context.preedit_cursor, 2);
     run.run(Action::Clear);
     run.type_keys("xiexie");

@@ -10,6 +10,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 study-core = { path = "../study-core" }
-study-rime = { path = "../study-rime" }
+study-chinese = { path = "../study-chinese" }
+study-userdb = { path = "../study-userdb" }
 jni.workspace = true
 serde_json.workspace = true

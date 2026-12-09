@@ -238,8 +238,9 @@ version = "0.1.0"
 dependencies = [
  "jni",
  "serde_json",
+ "study-chinese",
  "study-core",
- "study-rime",
+ "study-userdb",
 ]
 
 [[package]]
@@ -249,6 +250,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "study-core",
+ "study-userdb",
 ]
 
 [[package]]

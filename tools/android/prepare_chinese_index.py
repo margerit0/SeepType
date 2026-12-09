@@ -160,10 +160,8 @@ def pack_index(entries, definitions, mappings, syllables):
     return MAGIC + struct.pack("<I", VERSION) + bytes.fromhex(sha(payload)) + payload
 
 
-def prepare(output):
-    _, snap_lock, runtime, _ = load_snapshot()
+def build_payload(snap_lock, runtime, names):
     base = runtime["cedict_study.dict.yaml"]
-    names, _ = load_names(base)
     dictionaries = {"cedict_study.dict.yaml": base,
                     "study_offline_names.dict.yaml": names["rime/study_offline_names.dict.yaml"]}
     for name in ("study_android.dict.yaml", "study_phrases.dict.yaml"):
@@ -210,9 +208,16 @@ def prepare(output):
                 "dictionaryRows": counts, "entries": len(entries), "syllables": len(syllables),
                 "definitions": len(definitions), "spellings": dict(zip(SCHEMES, map(len, mappings))),
                 "bytes": len(content), "sha256": sha(content)}
+    return content, manifest
+
+
+def prepare(output):
+    _, snap_lock, runtime, _ = load_snapshot()
+    names, _ = load_names(runtime["cedict_study.dict.yaml"])
+    content, manifest = build_payload(snap_lock, runtime, names)
     write(output / "chinese.index", content)
     json_write(output / "chinese-index.json", manifest)
-    print(f"{len(entries)} entries, {len(content)} bytes, SHA-256 {manifest['sha256']}")
+    print(f"{manifest['entries']} entries, {len(content)} bytes, SHA-256 {manifest['sha256']}")
 
 
 if __name__ == "__main__":

@@ -250,7 +250,7 @@ class Acceptance:
         native_changes = [name for name in changed if name.startswith(("crates/", "android/native/"))
                           or name in ("Cargo.toml", "Cargo.lock", "rust-toolchain.toml")]
         if native_changes:
-            raise RuntimeError("原生代码或工具链有变化，请先按 android/README.md 重新构建 Rust / Rime，再生成 APK。")
+            raise RuntimeError("原生代码或工具链有变化，请先按 android/README.md 重新构建 Rust 引擎，再生成 APK。")
         if not (ROOT / "android/app/src/main/assets/generated/manifest.json").is_file():
             raise RuntimeError("词库资源尚未准备，请先运行 tools/android/build.py prepare。")
         self.notify("正在更新验收用 APK，构建进度保存在本机日志…")

@@ -87,8 +87,6 @@ def payload():
     with zipfile.ZipFile(graphics_source) as source:
         header = source.read("androidx/graphics/path/ConicConverter.kt").decode("utf-8").split("*/", 1)[0] + "*/\n"
         result["notices/android/graphics-path-1.0.1-copyright.txt"] = header.encode("utf-8")
-    lua = (CACHE / "src/librime/plugins/lua/thirdparty/lua5.4/lua.h").read_text(encoding="utf-8")
-    result["notices/third-party/lua/COPYRIGHT.txt"] = lua[lua.rfind("/********"):lua.rfind("#endif")].encode("utf-8")
     result["notices/dependencies.json"] = (json.dumps(components, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     combined = ["拾词 Android 第三方依赖许可\n版本和来源详见 dependencies.json。包含运行组件及构建期间使用的组件。\n"]
     for path, content in sorted(result.items()):

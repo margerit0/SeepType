@@ -111,31 +111,37 @@ impl UserStore {
     /// Commit a Chinese selection and advance the shared logical clock.
     /// A SyncActive error means publication occurred but directory sync failed.
     pub fn learn(&mut self, key: Key) -> Result<()> {
-        if !key.valid() {
-            return Err(at(Stage::Learn, invalid("invalid-learning-key")));
+        self.learn_batch([key])
+    }
+
+    /// Publish the complete selection and any explicitly chosen subphrases together.
+    pub fn learn_batch(&mut self, keys: impl IntoIterator<Item = Key>) -> Result<()> {
+        let mut keys = keys.into_iter().peekable();
+        if keys.peek().is_none() {
+            return Ok(());
         }
         let mut library = self.database.library.clone();
-        let tick = library
-            .tick
-            .checked_add(1)
-            .ok_or_else(|| at(Stage::Learn, Failure::ClockExhausted))?;
-        library.tick = tick;
-        match library.index(&key) {
-            Ok(index) => {
-                let entry = &mut library.entries[index];
-                entry.commits = entry.commits.saturating_abs().saturating_add(1);
-                entry.weight = (1.0 + entry.decayed_weight(tick)).min(10_000.0);
-                entry.tick = tick;
+        for key in keys {
+            if !key.valid() {
+                return Err(at(Stage::Learn, invalid("invalid-learning-key")));
             }
-            Err(index) => library.entries.insert(
-                index,
-                Entry {
-                    key,
-                    commits: 1,
-                    weight: 1.0,
-                    tick,
-                },
-            ),
+            let tick = library
+                .tick
+                .checked_add(1)
+                .ok_or_else(|| at(Stage::Learn, Failure::ClockExhausted))?;
+            library.tick = tick;
+            match library.index(&key) {
+                Ok(index) => {
+                    let entry = &mut library.entries[index];
+                    entry.commits = entry.commits.saturating_abs().saturating_add(1);
+                    entry.weight = (1.0 + entry.decayed_weight(tick)).min(10_000.0);
+                    entry.tick = tick;
+                }
+                Err(index) => library.entries.insert(
+                    index,
+                    Entry { key, commits: 1, weight: 1.0, tick },
+                ),
+            }
         }
         self.replace(library)
     }
@@ -158,7 +164,7 @@ impl UserStore {
         Ok(true)
     }
 
-    fn replace(&mut self, library: Library) -> Result<()> {
+    pub(crate) fn replace(&mut self, library: Library) -> Result<()> {
         let database = Database {
             format: FORMAT,
             legacy_source_sha256: self.legacy_source_sha256(),

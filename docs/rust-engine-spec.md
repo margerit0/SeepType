@@ -2,7 +2,7 @@
 
 版本 0.1 · 2026-12-09 · Android 首版开发依据
 
-首版交付物是一份可以从旧版直接升级的 Android Release APK。用户可以继续使用全拼、自然码、小鹤双拼、英文释义和选词学习；中文解码、排序、学习和旧库迁移全部在本机由 Rust 执行。第 6 节列出各阶段的完成条件。已执行的宿主与基线验证见 [M0 对照基线](rust-engine-baseline.md)、[M1 旧库迁移](rust-engine-migration.md)和 [M2 中文输入核心](rust-engine-chinese.md)。
+首版交付物是一份可以从旧版直接升级的 Android Release APK。用户可以继续使用全拼、自然码、小鹤双拼、英文释义和选词学习；中文解码、排序、学习和旧库迁移全部在本机由 Rust 执行。第 6 节列出各阶段的完成条件。验证记录见 [M0 对照基线](rust-engine-baseline.md)、[M1 旧库迁移](rust-engine-migration.md)、[M2 中文输入核心](rust-engine-chinese.md)与 [M3 Android 接入](rust-engine-android.md)。
 
 ## 1. 已确定的范围
 

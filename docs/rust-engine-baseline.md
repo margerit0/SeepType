@@ -45,7 +45,7 @@
 
 ## 复现步骤
 
-在指定旧提交的构建环境中加入本页对应的 `rust_baseline.py` 和 `RustEngineBaselineTest.kt`。按 [Android 构建说明](../android/README.md#构建环境) 准备锁定的原生库及静态资源，运行以下命令。
+在指定旧提交的构建环境中加入 `rust_baseline.py`，并将 [RustEngineBaselineTest.kt](../tools/android/reference/RustEngineBaselineTest.kt) 放入旧版 Android instrumentation 源目录。使用该提交中的 Android 构建脚本准备锁定的原生库及静态资源，运行以下命令。
 
 ```powershell
 python -X utf8 tools/android/rust_baseline.py prepare

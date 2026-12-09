@@ -3,15 +3,18 @@
 
 mod decode;
 mod index;
+mod vocabulary;
 
 pub use index::ChineseIndex;
 
 use decode::{decode, Decoded};
 use index::Scheme;
-use std::sync::Arc;
+use std::{path::Path, sync::Arc};
 use study_core::{
     Candidate, Config, Context, Engine, Inspection, Result, BACKSPACE, RETURN, SPACE,
 };
+use study_userdb::{Key, Stage, UserStore};
+use vocabulary::UserWords;
 
 const PAGE_SIZE: usize = 9;
 const MAX_INPUT_BYTES: usize = 128;
@@ -28,6 +31,8 @@ pub struct ChineseEngine {
     index: Arc<ChineseIndex>,
     schema: Scheme,
     config: Config,
+    user: Option<UserStore>,
+    user_words: UserWords,
     input: String,
     caret: usize,
     confirmed: Vec<Decoded>,
@@ -44,6 +49,8 @@ impl ChineseEngine {
             index,
             schema: Scheme::Full,
             config: Config::default(),
+            user: None,
+            user_words: UserWords::default(),
             input: String::new(),
             caret: 0,
             confirmed: Vec::new(),
@@ -55,6 +62,37 @@ impl ChineseEngine {
         }
     }
 
+    pub fn with_user_store(index: Arc<ChineseIndex>, store: UserStore) -> Self {
+        let user_words = UserWords::build(&index, store.library());
+        Self {
+            user: Some(store),
+            user_words,
+            ..Self::new(index)
+        }
+    }
+
+    pub fn export_word_frequency(&self, path: &Path) -> Result<i32> {
+        self.user
+            .as_ref()
+            .ok_or("user-dictionary-unavailable")?
+            .export_tsv(path)
+            .map_err(|error| error.to_string())
+    }
+
+    pub fn import_word_frequency(&mut self, path: &Path) -> Result<i32> {
+        let store = self.user.as_mut().ok_or("user-dictionary-unavailable")?;
+        let observed = store.import_tsv(path);
+        if observed.is_ok()
+            || observed
+                .as_ref()
+                .is_err_and(|error| error.stage == Stage::SyncActive)
+        {
+            // Existing candidate snapshots stay valid until the next edit.
+            self.user_words = UserWords::build(&self.index, store.library());
+        }
+        observed.map_err(|error| error.to_string())
+    }
+
     fn confirmed_end(&self) -> usize {
         self.confirmed.last().map_or(0, |d| d.end)
     }
@@ -64,7 +102,13 @@ impl ChineseEngine {
     }
 
     fn refresh(&mut self) {
-        self.candidates = decode(&self.index, self.schema, &self.input, self.confirmed_end());
+        self.candidates = decode(
+            &self.index,
+            &self.user_words,
+            self.schema,
+            &self.input,
+            self.confirmed_end(),
+        );
         self.page = 0;
         self.highlight = 0;
     }
@@ -98,15 +142,21 @@ impl ChineseEngine {
         self.require_commit_slot()?;
         let mut text = self.confirmed_text();
         let mut start = self.confirmed_end();
-        let mut next = self.candidate(self.highlight);
-        while let Some(candidate) = next {
+        if let Some(candidate) = self.candidate(self.highlight) {
             text.push_str(&candidate.text);
             start = candidate.end;
-            if start == self.input.len() {
-                break;
+            while start < self.input.len() {
+                let next = decode(
+                    &self.index,
+                    &self.user_words,
+                    self.schema,
+                    &self.input,
+                    start,
+                );
+                let Some(candidate) = next.first() else { break };
+                text.push_str(&candidate.text);
+                start = candidate.end;
             }
-            self.candidates = decode(&self.index, self.schema, &self.input, start);
-            next = self.candidates.first();
         }
         text.push_str(&self.input[start..]);
         self.emit(text);
@@ -175,14 +225,52 @@ impl ChineseEngine {
             "ready"
         }
     }
+
+    fn learn_selection(&mut self, index: usize, text: &str) -> Result<()> {
+        if !self.config.learning() || self.user.is_none() {
+            return Ok(());
+        }
+        let parts = || self.confirmed.iter().chain(self.candidate(index));
+        let reading = parts()
+            .map(|candidate| candidate.reading.as_str())
+            .collect::<Vec<_>>()
+            .join(" ");
+        let whole = Key {
+            word: text.into(),
+            reading,
+        };
+        let mut keys = parts()
+            .filter(|candidate| candidate.reading.contains(' '))
+            .map(|candidate| Key {
+                word: candidate.text.clone(),
+                reading: candidate.reading.clone(),
+            })
+            .collect::<Vec<_>>();
+        keys.push(whole);
+        keys.sort();
+        keys.dedup();
+        let store = self.user.as_mut().unwrap();
+        if let Err(error) = store.learn_batch(keys) {
+            if error.stage != Stage::SyncActive {
+                return Err(error.to_string());
+            }
+        }
+        self.user_words = UserWords::build(&self.index, store.library());
+        Ok(())
+    }
 }
 
 impl Engine for ChineseEngine {
     fn read(&mut self) -> Result<Context> {
         let mut preedit = self.confirmed_text();
         let start = self.confirmed_end();
-        let preedit_cursor = preedit.len() + self.caret - start;
-        preedit.push_str(&self.input[start..]);
+        let preedit_cursor = if let Some(candidate) = self.candidates.first() {
+            candidate.append_preedit(&self.index, &self.input, self.caret, &mut preedit)
+        } else {
+            let cursor = preedit.len() + self.caret - start;
+            preedit.push_str(&self.input[start..]);
+            cursor
+        };
         let first = self.page_start();
         let last = (first + PAGE_SIZE).min(self.candidates.len());
         Ok(Context {
@@ -266,6 +354,7 @@ impl Engine for ChineseEngine {
             self.require_commit_slot()?;
             let mut text = self.confirmed_text();
             text.push_str(&candidate.text);
+            self.learn_selection(index, &text)?;
             self.emit(text);
         } else {
             let index = self.page_start() + index;
@@ -353,8 +442,27 @@ impl Engine for ChineseEngine {
         Ok(true)
     }
 
-    fn forget(&mut self, _index: usize) -> Result<bool> {
-        Ok(false)
+    fn forget(&mut self, index: usize) -> Result<bool> {
+        let Some(candidate) = self.candidate(index) else {
+            return Ok(false);
+        };
+        let key = Key {
+            word: candidate.text.clone(),
+            reading: candidate.reading.clone(),
+        };
+        let Some(store) = self.user.as_mut() else {
+            return Ok(false);
+        };
+        let changed = match store.forget(&key) {
+            Ok(changed) => changed,
+            Err(error) if error.stage == Stage::SyncActive => true,
+            Err(error) => return Err(error.to_string()),
+        };
+        if changed {
+            self.user_words = UserWords::build(&self.index, store.library());
+            self.refresh();
+        }
+        Ok(changed)
     }
 
     fn finish_composition(&mut self) -> Result<bool> {

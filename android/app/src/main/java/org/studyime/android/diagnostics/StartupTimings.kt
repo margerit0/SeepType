@@ -12,7 +12,7 @@ object StartupTimings {
     enum class Phase {
         SERVICE_CREATE, START_INPUT, START_INPUT_VIEW, INPUT_VIEW_CREATE, COMPOSITION,
         RESOURCE_OPEN, MANIFEST_READ, RESOURCE_VERIFY, RESOURCE_COPY, RESOURCE_ACTIVATE,
-        NATIVE_LIBRARIES, RIME_CREATE, FIRST_DISPATCH, FIRST_MAIN_QUEUE, FIRST_DELIVERY,
+        NATIVE_LIBRARIES, ENGINE_CREATE, FIRST_DISPATCH, FIRST_MAIN_QUEUE, FIRST_DELIVERY,
     }
     private data class Span(val phase: Phase, val begin: Long, val end: Long, val cpuNanos: Long?)
     private val spans = ArrayDeque<Span>()

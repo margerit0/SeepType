@@ -8,6 +8,7 @@ license.workspace = true
 [dependencies]
 sha2 = "=0.10.9"
 study-core = { path = "../study-core" }
+study-userdb = { path = "../study-userdb" }
 
 [dev-dependencies]
 serde_json.workspace = true

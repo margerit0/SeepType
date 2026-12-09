@@ -34,7 +34,7 @@ M1 验证在桌面宿主完成。新引擎接入 Android JNI、TSV 入口和同�
 
 ## 复现步骤
 
-1. 在旧基线 APK 上运行 [M0 回放](rust-engine-baseline.md) 获取 `rust-engine-baseline.zip`。在同一 APK 上运行 `LegacyUserDbFixturesTest`。其 instrumentation 参数为 `-e legacyUserDbFixtures true`，归档位于 Debug 包的 `files/legacy-userdb-fixtures.zip`。
+1. 在旧基线 APK 上运行 [M0 回放](rust-engine-baseline.md) 获取 `rust-engine-baseline.zip`。把 [LegacyUserDbFixturesTest.kt](../tools/android/reference/LegacyUserDbFixturesTest.kt) 放入旧版 Android instrumentation 源目录后测试同一 APK。其 instrumentation 参数为 `-e legacyUserDbFixtures true`，归档位于 Debug 包的 `files/legacy-userdb-fixtures.zip`。
 2. 在桌面编译锁定的 LevelDB，将 [参考工具](../tools/android/legacy_userdb_reference.cpp) 链接到该静态库。构建时关闭 `HAVE_SNAPPY`，使用 C++17 编译参考工具。它只用于合成夹具生成和对照。
 3. 构建 Rust 桌面示例并运行验证。WSL 参考程序使用 `--wsl` 并传入 Linux 路径，其他桌面环境传入本地可执行文件路径。
 

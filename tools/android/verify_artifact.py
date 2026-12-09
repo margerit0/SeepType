@@ -37,11 +37,11 @@ def elf(data):
 
 
 def verify(apk=None):
-    allowed = {"libc.so", "libm.so", "libdl.so", "liblog.so", "libc++_shared.so", "libstudy_rime.so"}
+    allowed = {"libc.so", "libm.so", "libdl.so", "liblog.so"}
     records = []
     for abi, machine in (("arm64-v8a", 183), ("x86_64", 62)):
         directory = ROOT / "android/app/src/main/jniLibs" / abi
-        for name in ("libstudy_android.so", "libstudy_rime.so", "libc++_shared.so"):
+        for name in ("libstudy_android.so",):
             path = directory / name
             result = elf(path.read_bytes())
             if result["machine"] != machine or set(result["needed"]) - allowed:
@@ -53,6 +53,17 @@ def verify(apk=None):
         binary = apk.read_bytes()
         entries = []
         with zipfile.ZipFile(apk) as bundle:
+            asset_root = "assets/generated/"
+            asset_manifest = json.loads(bundle.read(asset_root + "manifest.json"))
+            index_name = "han/chinese.index"
+            index = bundle.read(asset_root + index_name)
+            index_receipt = json.loads(bundle.read(asset_root + "notices/chinese/index.json"))
+            index_sha = hashlib.sha256(index).hexdigest()
+            if (asset_manifest.get("runtime") != "study-chinese-v1"
+                    or asset_manifest["files"][index_name] != index_sha
+                    or index_receipt["sha256"] != index_sha
+                    or any(name.startswith(asset_root + "rime/") for name in bundle.namelist())):
+                raise ValueError("APK resources do not match the Rust engine index")
             for item in bundle.infolist():
                 if not item.filename.endswith(".so"):
                     continue
@@ -65,23 +76,28 @@ def verify(apk=None):
                 abi = item.filename.split("/")[1]
                 if native["machine"] != {"arm64-v8a": 183, "x86_64": 62}.get(abi):
                     raise ValueError("APK library ABI differs from its directory: " + item.filename)
+                if Path(item.filename).name == "libstudy_rime.so":
+                    raise ValueError("APK contains the legacy engine")
                 entries.append({"file": item.filename, "sha256": hashlib.sha256(content).hexdigest(), "dataOffset": offset, "alignment": 16384, **native})
         expected = {f"lib/{record['abi']}/{record['file']}" for record in records}
         if not expected.issubset({entry["file"] for entry in entries}):
             raise ValueError("APK is missing a verified StudyIME native library")
-        # AGP strips symbols before packaging. Reproduce that transformation
-        # from the verified input instead of comparing APK bytes to an
-        # unstripped Rust library or trusting an old Gradle intermediate.
+        # AGP may package the exact input or strip it. Require a byte match
+        # against one of those two forms of the current native build.
         expected_hashes = {}
+        input_hashes = {}
         strip = ndk() / "toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-strip.exe"
         for record in records:
             source = ROOT / "android/app/src/main/jniLibs" / record["abi"] / record["file"]
             stripped = safe(CACHE / "verification-stripped" / record["abi"] / record["file"])
             stripped.parent.mkdir(parents=True, exist_ok=True)
             subprocess.run([str(strip), "--strip-unneeded", "-o", str(stripped), str(source)], check=True)
-            expected_hashes[f"lib/{record['abi']}/{record['file']}"] = digest(stripped)
+            filename = f"lib/{record['abi']}/{record['file']}"
+            expected_hashes[filename] = digest(stripped)
+            input_hashes[filename] = record["sha256"]
         for entry in entries:
-            if entry["file"] in expected_hashes and entry["sha256"] != expected_hashes[entry["file"]]:
+            name = entry["file"]
+            if name in expected_hashes and entry["sha256"] not in (expected_hashes[name], input_hashes[name]):
                 raise ValueError("APK contains a different native build: " + entry["file"])
         platform = {"libc.so", "libm.so", "libdl.so", "liblog.so", "libandroid.so", "libjnigraphics.so"}
         for entry in entries:
@@ -90,7 +106,8 @@ def verify(apk=None):
             if set(entry["needed"]) - platform - provided:
                 raise ValueError("Unresolved APK runtime dependency: " + entry["file"])
         output["apk"] = {"path": str(apk.resolve()), "sha256": digest(apk), "bytes": apk.stat().st_size,
-                         "nativeEntries": entries, "verifiedStrippedInputs": expected_hashes}
+                         "resourceVersion": asset_manifest["version"], "chineseIndexSha256": index_sha,
+                         "nativeEntries": entries, "verifiedStrippedInputs": expected_hashes, "verifiedInputs": input_hashes}
     json_write(CACHE / "evidence" / ("apk-native-layout.json" if apk else "native-abi.json"), output)
     print(json.dumps({"passed": True, "ownedLibraries": len(records), "apkLibraries": len(entries) if apk else None, "apkChecked": bool(apk)}))
 
