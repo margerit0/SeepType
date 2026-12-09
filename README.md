@@ -9,6 +9,9 @@
 离线拼音输入法，英文释义就写在中文候选的上方。<br>
 An offline pinyin keyboard that shows English glosses above the Chinese candidates.
 
+**Android 原先基于 Rime 的中文输入引擎，现已用 Rust 重写，更快且更小。**<br>
+双架构发行 APK 缩小 **42.1%**。 [查看引擎改进](#rust-引擎改进)
+
 [下载 Android 预览版 0.1.0-preview.13](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.13) · [**Releases**](https://github.com/margerit0/SeepType/releases) · [跨设备剪贴板同步](#跨设备剪贴板同步) · [安装与启用](#安装) · [从源码构建](#从源码构建)
 
 </div>
@@ -16,6 +19,24 @@ An offline pinyin keyboard that shows English glosses above the Chinese candidat
 https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 <sub>合成演示，约 40 秒，有配乐（GitHub 的播放器默认静音）。键盘和详情卡是 0.1.0-preview.4 在 Android 模拟器上的截图，轻彩皮肤；触控圆点、候选描边和镜头推拉是后期加的，开头和结尾是手绘动画，操作过程有压缩。</sub>
+
+## Rust 引擎改进
+
+包含 `arm64-v8a` 和 `x86_64` 的签名 APK 从 `preview.12` 的 **24.12 MiB** 降到 `preview.13` 的 **13.96 MiB**，减量主要来自整合后的原生库。 [历次发行包](docs/releases.md#android)
+
+旧 Rime 与新 Rust 引擎的性能数据来自同一台 Android 11 x86_64 模拟器。两版均为 Debug 构建，使用同一份词库快照。
+
+| 指标 | Rime | Rust |
+| --- | ---: | ---: |
+| 按键到画面更新 p95 | 78.7 ms | 49.4 ms |
+| 按键到画面更新 p99 | 250.7 ms | 57.5 ms |
+| 首次部署到键盘就绪 | 1.69 秒 | 0.39 秒 |
+| 内存采样峰值（PSS） | 214 MiB | 140 MiB |
+| 词库已部署时的冷启动 p95 | 761 ms | 737 ms |
+
+全拼、自然码双拼和小鹤双拼共用离线中文索引。独立验收中，首选命中率保持在 80%，候选首页命中率保持在 100%。两种双拼的分段选词平均操作次数略少，全拼略多。 [性能与排序记录](docs/rust-engine-m4.md)
+
+应用会校验离线索引，并在资源损坏或缺失时从 APK 恢复。覆盖升级验证了旧词频迁移，以及新选词记录在重开键盘后仍然保留。 [资源恢复记录](docs/rust-engine-android.md#本轮验证) · [preview.13 发布说明](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.13)
 
 ## 跨设备剪贴板同步
 
@@ -66,9 +87,7 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 ## 安装
 
-**preview.13 更新。** Android 改用 Rust 中文输入引擎。全拼、自然码双拼和小鹤双拼共用离线中文索引。覆盖升级后，首次打开键盘会迁移旧版选词记录。见 [preview.13 发布说明](docs/releases.md#android-preview-13)。
-
-目前可以安装的是 Android 公开预览版，要求 Android 10（API 29）及以上，APK 同时包含 `arm64-v8a` 和 `x86_64`。
+目前可以安装的是 Android 公开预览版，要求 Android 10（API 29）及以上，APK 同时包含 `arm64-v8a` 和 `x86_64`。见 [preview.13 发布说明](docs/releases.md#android-preview-13)。
 
 1. 打开 [0.1.0-preview.13 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.13)，下载 `StudyIME-0.1.0-preview.13-arm64-x86_64.apk`。发布页附有 `SHA256SUMS.txt`，可以核对文件。
 2. 安装后打开「SeepType」，依次点「启用拾词」和「切换键盘」，在系统的选择框里选 SeepType。
@@ -76,7 +95,7 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 升级之前：
 
-- 装过 GitHub 发布的 `preview.12`，可以直接覆盖升级。也可以在升级前从键盘设置导出一份词频 TSV。
+- 装过 GitHub 发布的 `preview.12`，可以直接覆盖升级。升级后首次打开键盘时会迁移旧版选词记录。也可以在升级前从键盘设置导出一份词频 TSV。
 - 装过自己构建的开发签名版本，签名不同，无法互相覆盖。卸载会删除本机的选词记录，不要为了试用卸掉正在用的版本。
 
 文件名里的 StudyIME 是拾词的工程名，包名（`org.studyime.android`）和源码里也沿用它。
