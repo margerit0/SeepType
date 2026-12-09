@@ -19,6 +19,7 @@ SNAPSHOT = ROOT / "data/lexicon-expansion/android-runtime"
 STUDY_CORE = ROOT / "src/study/lua/study_core.lua"
 ASSETS = ROOT / "android/app/src/main/assets/generated"
 ENGINE_CASES = ROOT / "android/app/src/androidTest/assets/generated/engine-cases.json"
+TEST_LEXICON_ASSETS = ENGINE_CASES.parent / "lexicon-reference"
 RUNTIME_ASSETS = {"lexicon.lua": "rime/lua/lexicon.lua", "cedict_study.dict.yaml": "rime/cedict_study.dict.yaml"}
 SCHEMES = ("study", "study_double_pinyin", "study_flypy")
 RIME_SOURCES = {
@@ -44,6 +45,9 @@ SCHEME_PATCHES = {
 }
 DETAIL_ROWS = "word-details.jsonl"
 EXAMPLES = SNAPSHOT / "word-detail-examples.json"
+RUNTIME = "study-chinese-v1"
+CHINESE_INDEX = "han/chinese.index"
+CHINESE_RECEIPT = "notices/chinese/index.json"
 
 
 def sha(data):
@@ -70,18 +74,16 @@ def refresh_if_needed(source_cache=None):
     snapshot, lock, runtime, _ = load_snapshot()
     detail_hashes = {name: sha(content) for name, content in pack_details(runtime[DETAIL_ROWS], EXAMPLES.read_bytes()).items()}
     names, names_summary = load_names(runtime["cedict_study.dict.yaml"])
+    chinese = chinese_payload(lock, runtime, names)
+    test_lexicon_assets(names)
     expected = {ASSETS / "notices/english/snapshot.json": sha(lock),
-                ASSETS / "rime/lua/study_core.lua": snapshot["studyCoreSha256"],
                 ENGINE_CASES: snapshot["files"]["engine-cases.json"],
-                **{ASSETS / asset: snapshot["files"][name] for name, asset in RUNTIME_ASSETS.items()},
-                **{ASSETS / asset: digest(source) for asset, source in RIME_SOURCES.items()},
-                **{ASSETS / f"rime/{schema}.custom.yaml": sha(content) for schema, content in SCHEME_PATCHES.items()},
-                **{ASSETS / asset: sha(content) for asset, content in names.items()},
+                **{ASSETS / asset: sha(content) for asset, content in chinese.items()},
                 **{ASSETS / asset: expected_hash for asset, expected_hash in detail_hashes.items()}}
     # The archive may not have been restored yet in a fresh checkout.
     wordfreq_archive = json.loads((ROOT / "data/chinese/sources.lock.json").read_bytes())["wordfreq"]["archive"]
     if not (ROOT / wordfreq_archive).is_file():
-        prepare(source_cache)
+        prepare(source_cache, chinese)
         return
     expected[ASSETS / ENGLISH_COMPLETIONS] = sha(build_index())
     expected[ASSETS / "notices/english/NOTICE.txt"] = digest(SNAPSHOT / "NOTICE.txt")
@@ -92,15 +94,29 @@ def refresh_if_needed(source_cache=None):
     existing = json.loads(manifest.read_bytes()) if manifest.is_file() else {}
     actual_files = {path.relative_to(ASSETS).as_posix() for path in ASSETS.rglob("*") if path.is_file()}
     declared_files = set(existing.get("files", {})) | set(detail_hashes) | {"manifest.json"}
-    if (actual_files != declared_files or existing.get("detailFiles") != detail_hashes or
+    if (actual_files != declared_files or existing.get("runtime") != RUNTIME or existing.get("detailFiles") != detail_hashes or
             existing.get("offlineNames") != names_summary or any(
         not path.is_file() or digest(path) != expected_hash for path, expected_hash in expected.items()
     )):
-        prepare(source_cache)
+        prepare(source_cache, chinese)
 
 
-def prepare(source_cache=None):
-    snapshot, lock, runtime, study_core = load_snapshot()
+def chinese_payload(lock, runtime, names):
+    from tools.android.prepare_chinese_index import build_payload
+    index, receipt = build_payload(lock, runtime, names)
+    return {CHINESE_INDEX: index, CHINESE_RECEIPT: (json.dumps(receipt, ensure_ascii=False, indent=2) + "\n").encode(),
+            **{name: data for name, data in names.items() if name.startswith("notices/")}}
+
+
+def test_lexicon_assets(names):
+    # Keep source tables in the instrumentation APK for independent coverage.
+    for path in ("study_phrases.dict.yaml", "study_double_pinyin.schema.yaml", "study_flypy.schema.yaml"):
+        write(TEST_LEXICON_ASSETS / path, RIME_SOURCES[f"rime/{path}"].read_bytes())
+    write(TEST_LEXICON_ASSETS / "study_offline_names.dict.yaml", names["rime/study_offline_names.dict.yaml"])
+
+
+def prepare(source_cache=None, compiled=None):
+    snapshot, lock, runtime, _ = load_snapshot()
     details = pack_details(runtime[DETAIL_ROWS], EXAMPLES.read_bytes())
     names, names_summary = load_names(runtime["cedict_study.dict.yaml"])
     source_cache = Path(source_cache).resolve() if source_cache else None
@@ -127,21 +143,7 @@ def prepare(source_cache=None):
     chinese = chinese_files()
     if hashlib.sha256(chinese["cedict_study.dict.yaml"]).hexdigest() != snapshot["baseDictionarySha256"]:
         raise ValueError("Imported supplemental readings were built on a different Chinese base dictionary")
-    payload = {"rime/lua/study_core.lua": study_core,
-               ENGLISH_COMPLETIONS: build_index(),
-               **{asset: runtime[name] for name, asset in RUNTIME_ASSETS.items()},
-               **{asset: source.read_bytes() for asset, source in RIME_SOURCES.items()},
-               **names}
-    for source in (CACHE / "src/rime-prelude").glob("*.yaml"):
-        payload["rime/" + source.name] = source.read_bytes()
-    for source in (CACHE / "src/rime-luna-pinyin").glob("*.yaml"):
-        payload["rime/" + source.name] = source.read_bytes()
-    payload["rime/default.custom.yaml"] = b"patch:\n  schema_list:\n    - schema: study\n    - schema: study_double_pinyin\n    - schema: study_flypy\n  menu/page_size: 9\n"
-    # Android's compact strip shows 6–7 entries and the expanded panel shows
-    # nine. Override each schema locally; the Windows five-entry menu is shared
-    # source and must retain its original configuration.
-    for schema, content in SCHEME_PATCHES.items():
-        payload[f"rime/{schema}.custom.yaml"] = content
+    payload = {ENGLISH_COMPLETIONS: build_index(), **(compiled or chinese_payload(lock, runtime, names))}
     payload["notices/english/snapshot.json"] = lock
     payload["notices/english/NOTICE.txt"] = (SNAPSHOT / "NOTICE.txt").read_bytes()
     payload["notices/english/legacy-preview-NOTICE.txt"] = (ROOT / "data/lexicon/NOTICE.txt").read_bytes()
@@ -170,7 +172,7 @@ def prepare(source_cache=None):
     hashes = {name: sha(content) for name, content in sorted(payload.items())}
     version = sha(json.dumps(hashes, sort_keys=True).encode())[:20]
     # Detail assets are covered by build/packaging receipts, but neither
-    # copied nor hashed during Rime startup. Kotlin reads the signed APK.
+    # copied nor hashed during engine startup. Kotlin reads the signed APK.
     payload.update(details)
     for old in ASSETS.rglob("*"):
         # Only the root manifest is replaced below; same-named nested files
@@ -179,7 +181,7 @@ def prepare(source_cache=None):
             safe(old).unlink()
     for name, content in payload.items():
         write(ASSETS / name, content)
-    manifest = {"format": 1, "version": version, "chineseSnapshot": cedict_lock["snapshot_date"],
+    manifest = {"format": 1, "version": version, "runtime": RUNTIME, "chineseSnapshot": cedict_lock["snapshot_date"],
                 "chineseEntries": snapshot["chineseDictionaryRows"], "englishEntries": snapshot["acceptedRecords"],
                 "englishTriggerReadings": snapshot["englishTriggerReadings"], "humanApproved": snapshot["humanApproved"],
                 "windowsLexiconCommit": snapshot["windowsCommit"],
@@ -187,6 +189,7 @@ def prepare(source_cache=None):
                 "status": "developer-preview", "files": hashes, "offlineNames": names_summary,
                 "detailFiles": {name: sha(content) for name, content in details.items()}}
     write(ENGINE_CASES, runtime["engine-cases.json"])
+    test_lexicon_assets(names)
     json_write(ASSETS / "manifest.json", manifest)
     json_write(CACHE / "data-receipt.json", {**manifest, "inputs": receipts})
     print(json.dumps({key: value for key, value in manifest.items() if key not in ("files", "detailFiles")}, ensure_ascii=False))
@@ -195,7 +198,7 @@ def prepare(source_cache=None):
 def notice_text(snapshot):
     return (
         "拾词 Android 开发预览 · 许可与数据来源\n"
-        "新 Kotlin、Rust 和桥接代码：GPL-3.0-or-later。\n"
+        "Kotlin 与 Rust 输入引擎：GPL-3.0-or-later。\n"
         "中文基础数据：CC-CEDICT 2026-11-06，wordfreq 3.1.1，Unihan 17.0.0；完整署名见 chinese。\n"
         f"英文词库：{snapshot['acceptedRecords']:,} 条开发记录；仅作开发预览，未获人工发布审批。来源见 english。\n"
         "英文拼写补全：The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies. "
@@ -207,7 +210,7 @@ def notice_text(snapshot):
         "本项目筛选简体词形、去掉声调、核对读音并重新赋权。"
         "来源为 https://github.com/amzxyz/rime-wanxiang-data/blob/92b32292f36285a8ddf98efcfb8b371fddc0b225/dicts/jichu.dict.yaml 。\n"
         "wordfreq 和 CC-CEDICT 的原始署名见 chinese。\n"
-        "Rime、librime-lua、LevelDB、marisa、OpenCC、yaml-cpp、Boost 与双拼方案的许可见 third-party。\n"
+        "拼写方案及旧版数据来源许可见 third-party。\n"
         "AndroidX、Kotlin 与 kotlinx.coroutines：Apache-2.0；Rust 标准库及 JNI/serde 依赖：MIT / Apache-2.0。\n"
         "NDK libc++：Apache-2.0 WITH LLVM-exception。源码、锁文件、构建脚本随开发预览材料提供。\n"
         "Quicksand 和 Fredoka 字体：SIL OFL 1.1；原始 TTF、固定来源和许可随 APK 提供。\n"

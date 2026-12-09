@@ -40,8 +40,8 @@ class EngineHost(context: Context) : AutoCloseable {
         handle = StartupTimings.measure(Phase.RESOURCE_OPEN) {
             deployer.open(initialize = { value ->
                 NativeCore.ensureLoaded()
-                StartupTimings.measure(Phase.RIME_CREATE) {
-                    NativeCore.create(value.shared.path, value.user.path, value.build.path).also { check(it != 0L) }
+                StartupTimings.measure(Phase.ENGINE_CREATE) {
+                    NativeCore.create(value.shared.path, value.user.path).also { check(it != 0L) }
                 }
             }, close = NativeCore::destroy)
         }
@@ -106,9 +106,9 @@ class EngineHost(context: Context) : AutoCloseable {
     companion object {
         private val nextGeneration = AtomicLong(0)
         private val worker by lazy {
-            Handler(HandlerThread("StudyRime", Process.THREAD_PRIORITY_DISPLAY).apply { start() }.looper)
+            Handler(HandlerThread("StudyRustEngine", Process.THREAD_PRIORITY_DISPLAY).apply { start() }.looper)
         }
-        private val dispatcher by lazy { worker.asCoroutineDispatcher("StudyRime") }
+        private val dispatcher by lazy { worker.asCoroutineDispatcher("StudyRustEngine") }
         // Accessed only on the serial worker, including during IME teardown.
         private var owner: EngineHost? = null
 

@@ -88,6 +88,9 @@ pub trait Engine {
     fn inspect(&mut self, index: usize) -> Result<Inspection>;
     fn commit_english(&mut self) -> Result<bool>;
     fn forget(&mut self, index: usize) -> Result<bool>;
+    /// Finish composition for a literal or mode change, including any raw
+    /// suffix. Return false to let the session select and drain segments.
+    fn finish_composition(&mut self) -> Result<bool> { Ok(false) }
     fn take_commit(&mut self) -> Result<Option<String>>;
 }
 
@@ -178,6 +181,9 @@ pub struct Session<E: Engine> {
 }
 
 impl<E: Engine> Session<E> {
+    /// Access out-of-band storage operations that preserve the current engine snapshot.
+    pub fn engine_mut(&mut self) -> &mut E { &mut self.engine }
+
     pub fn new(engine: E) -> Self {
         Self::with_english_lexicon(engine, EnglishLexicon::default())
     }
@@ -214,6 +220,9 @@ impl<E: Engine> Session<E> {
                 self.command(commands, "commit", text)?;
             }
             return Ok(());
+        }
+        if self.engine.finish_composition()? {
+            return self.drain(commands);
         }
         // A punctuation/mode key finishes remaining Chinese segments in order.
         for _ in 0..64 {

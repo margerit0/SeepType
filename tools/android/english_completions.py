@@ -9,7 +9,7 @@ import re
 from tools.android.common import ROOT, digest
 from tools.dictionary.wordfreq import frequency_groups
 
-ASSET = "rime/english-completions.tsv"
+ASSET = "han/english-completions.tsv"
 AI_HOTWORDS = ROOT / "android/rime/ai-hotwords.txt"
 # Place topical completions among familiar vocabulary, using wordfreq's rank scale.
 AI_HOTWORD_RANK = 450

@@ -16,8 +16,7 @@ class DataDeployer(
     private val asset: (String) -> ByteArray = { name -> context.assets.open(name).use { it.readBytes() } },
 ) {
     data class Resources(val version: String, val directory: File, val user: File) {
-        val shared get() = File(directory, "rime")
-        val build get() = File(directory, "build").apply { mkdirs() }
+        val shared get() = File(directory, "han")
     }
     private val active get() = AtomicFile(File(root, "active-version"))
 
@@ -50,7 +49,8 @@ class DataDeployer(
     private fun verified(directory: File, version: String): Boolean = runCatching {
         if (File(directory, ".verified").readTextOrNull() != version) return false
         val manifest = JSONObject(File(directory, "manifest.json").readText())
-        if (manifest.getString("version") != version || manifest.getInt("format") != 1) return false
+        if (manifest.getString("version") != version || manifest.getInt("format") != 1 ||
+            manifest.optString("runtime") != RUNTIME) return false
         val hashes = manifest.getJSONObject("files")
         // Still hash every byte on each open, without whole-dictionary arrays
         // or a locale-aware Formatter for each of the 32 digest bytes.
@@ -64,7 +64,7 @@ class DataDeployer(
     fun prepare(force: Boolean = false): Resources = synchronized(lock) {
         val manifestBytes = StartupTimings.measure(Phase.MANIFEST_READ) { asset("generated/manifest.json") }
         val manifest = JSONObject(String(manifestBytes, Charsets.UTF_8))
-        require(manifest.getInt("format") == 1)
+        require(manifest.getInt("format") == 1 && manifest.optString("runtime") == RUNTIME)
         val version = manifest.getString("version")
         require(version.matches(Regex("[a-f0-9]{20}")))
         val versions = File(root, "resources").apply { mkdirs() }
@@ -140,5 +140,8 @@ class DataDeployer(
     }.getOrNull()
 
     private fun File.readTextOrNull(): String? = if (isFile) readText() else null
-    companion object { private val lock = Any() }
+    companion object {
+        private const val RUNTIME = "study-chinese-v1"
+        private val lock = Any()
+    }
 }

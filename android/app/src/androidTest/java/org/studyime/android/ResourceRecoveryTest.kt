@@ -28,9 +28,9 @@ class ResourceRecoveryTest {
         fun version(text: String): String {
             val body = text.toByteArray()
             val version = hash(body).take(20)
-            val manifest = JSONObject().put("format", 1).put("version", version)
-                .put("files", JSONObject().put("rime/schema.yaml", hash(body)))
-            assets = mapOf("generated/manifest.json" to manifest.toString().toByteArray(), "generated/rime/schema.yaml" to body)
+            val manifest = JSONObject().put("format", 1).put("version", version).put("runtime", "study-chinese-v1")
+                .put("files", JSONObject().put("han/chinese.index", hash(body)))
+            assets = mapOf("generated/manifest.json" to manifest.toString().toByteArray(), "generated/han/chinese.index" to body)
             return version
         }
         val deployer = DataDeployer(context, root) { name -> assets[name] ?: error("missing synthetic asset") }
@@ -56,22 +56,23 @@ class ResourceRecoveryTest {
             val activated = deployer.open(initialize = { it.version }, close = {})
             check("Successful initialization atomically activates the new version", activated == b && deployer.previous()?.version == b)
             val corrupt = deployer.prepare()
-            File(corrupt.shared, "schema.yaml").writeText("damaged after verification")
+            File(corrupt.shared, "chinese.index").writeText("damaged after verification")
             val repaired = deployer.prepare()
-            check("Verified marker does not conceal asset corruption", File(repaired.shared, "schema.yaml").readText() == "synthetic version B")
+            check("Verified marker does not conceal asset corruption", File(repaired.shared, "chinese.index").readText() == "synthetic version B")
             check("Older complete resources remain available after activation", File(root, "resources/$a/.verified").isFile)
 
             val c = version("synthetic version C")
-            assets = assets + ("generated/rime/schema.yaml" to "wrong downloaded bytes".toByteArray())
+            assets = assets + ("generated/han/chinese.index" to "wrong downloaded bytes".toByteArray())
             val intact = deployer.open(initialize = { it.version }, close = {})
             check("Bad package hash leaves active resources usable", intact == b && !File(root, "resources/$c/.verified").exists())
 
             version("synthetic version B")
-            File(repaired.build, "broken-index").writeText("incomplete native deployment")
             var nativeAttempts = 0
             val recreated = deployer.open(initialize = {
                 nativeAttempts++
-                kotlin.check(!File(it.build, "broken-index").exists()) { "synthetic corrupt compiled index" }
+                val index = File(it.shared, "chinese.index")
+                if (nativeAttempts == 1) index.writeText("interrupted after verification")
+                kotlin.check(index.readText() == "synthetic version B") { "synthetic corrupt compiled index" }
                 it.version
             }, close = {})
             check("Native deployment failure rebuilds only resource indexes", recreated == b && nativeAttempts == 2 && File(first.user, "sentinel").isFile)
@@ -79,14 +80,14 @@ class ResourceRecoveryTest {
             val largeText = "0123456789".repeat(14_000)
             version(largeText)
             val large = deployer.prepare()
-            val largeFile = File(large.shared, "schema.yaml")
+            val largeFile = File(large.shared, "chinese.index")
             check("Streaming verification covers a resource larger than two buffers", deployer.prepare().version == large.version && largeFile.readText() == largeText)
             val modified = largeFile.lastModified()
             RandomAccessFile(largeFile, "rw").use { file -> file.seek(65_536); file.write('X'.code) }
             largeFile.setLastModified(modified)
-            check("Same-size corruption with unchanged mtime is still repaired", File(deployer.prepare().shared, "schema.yaml").readText() == largeText)
+            check("Same-size corruption with unchanged mtime is still repaired", File(deployer.prepare().shared, "chinese.index").readText() == largeText)
             largeFile.delete()
-            check("Missing previously verified resource is restored", File(deployer.prepare().shared, "schema.yaml").readText() == largeText)
+            check("Missing previously verified resource is restored", File(deployer.prepare().shared, "chinese.index").readText() == largeText)
             version("synthetic version B")
 
             File(root, "active-version").delete()

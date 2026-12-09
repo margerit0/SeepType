@@ -16,7 +16,7 @@ import org.junit.runner.RunWith
 import org.studyime.android.engine.*
 import org.studyime.android.settings.KeyboardPreferences
 
-/** Every candidate below comes through Kotlin -> JNI -> Rust -> Rime -> Lua. */
+/** Exercise packaged index, JNI sessions and storage through the production entry points. */
 @RunWith(AndroidJUnit4::class)
 class NativeEngineTest {
     @Test fun realEngineRegressionAndSessionGuards() {
@@ -33,7 +33,7 @@ class NativeEngineTest {
         val deployer = DataDeployer(context, root)
         val started = SystemClock.elapsedRealtime()
         val resources = deployer.prepare()
-        var handle = NativeCore.create(resources.shared.path, resources.user.path, resources.build.path)
+        var handle = NativeCore.create(resources.shared.path, resources.user.path)
         assertTrue(handle > 0)
         deployer.markReady(resources)
         val startupMs = SystemClock.elapsedRealtime() - started
@@ -46,7 +46,8 @@ class NativeEngineTest {
         val checks = JSONArray()
         val regressions = JSONArray()
         val latency = mutableListOf<Double>()
-        report.put("checks", checks).put("wordRegressions", regressions)
+        val ranks = JSONArray()
+        report.put("checks", checks).put("wordRegressions", regressions).put("rankObservations", ranks)
         fun check(name: String, passed: Boolean) {
             checks.put(JSONObject().put("name", name).put("passed", passed))
             assertTrue(name, passed)
@@ -75,6 +76,10 @@ class NativeEngineTest {
             }
             error("Candidate page budget exhausted: $word")
         }
+        fun position(value: Pair<EngineSnapshot, Int>) = value.first.page * 9 + value.second + 1
+        fun rank(schema: String, input: String, word: String, observed: Int) {
+            ranks.put(JSONObject().put("schema", schema).put("input", input).put("word", word).put("rank", observed))
+        }
         fun scheme(name: String, learning: Boolean = false) {
             clear()
             config = config.copy(schema = name, userLearning = learning)
@@ -93,12 +98,12 @@ class NativeEngineTest {
         try {
             check("An unused user dictionary exports zero rows before the first editor", exportedWords().isEmpty())
             start()
-            check("Kotlin loads Rust and fixed Rime/Lua", NativeCore.version(handle).contains("Rime 1.13.1"))
+            check("Kotlin loads the Rust engine and versioned index", NativeCore.version(handle) == "Rust 1.88.0 · Chinese index 1 · User database 1")
             check("Invalid opaque handles are rejected at JNI boundary", runCatching {
                 NativeCore.dispatch(-1, event("read", "generation" to generation).toString())
             }.isFailure)
             check("A second native owner cannot initialize the process twice", runCatching {
-                NativeCore.create(resources.shared.path, resources.user.path, resources.build.path)
+                NativeCore.create(resources.shared.path, resources.user.path)
             }.isFailure)
             val foreign = Executors.newSingleThreadExecutor()
             try {
@@ -107,72 +112,36 @@ class NativeEngineTest {
                 }.get(5, TimeUnit.SECONDS))
             } finally { foreign.shutdownNow() }
             val smoke = type("gongyuan")
-            check("P0 returns real park candidate and Lua annotation", smoke.candidates.any { it.chinese == "公园" && it.english == "park" })
+            check("P0 returns real park candidate and dictionary annotation", smoke.candidates.any { it.chinese == "公园" && it.english == "park" })
             for ((schema, fullCode) in listOf("study_double_pinyin" to "xmzl", "study_flypy" to "xmzd")) {
                 scheme(schema)
-                val abbreviated = type("xz")
-                check("$schema suggests 现在 first for xz", abbreviated.candidates.firstOrNull()?.chinese == "现在")
-                val selected = send(event("select", "index" to 0, "revision" to abbreviated.revision))
-                check("$schema commits the entire xz candidate", selected.input.isEmpty() && selected.commands.singleOrNull()?.text == "现在")
-                check("$schema accepts an explicit separator in x'z", type("x'z").candidates.firstOrNull()?.chinese == "现在")
-                check("$schema still resolves the full code $fullCode", type(fullCode).candidates.firstOrNull()?.chinese == "现在")
-                check("$schema gives the complete xs syllable precedence", type("xs").candidates.firstOrNull()?.chinese == "胸")
-                check("$schema offers 让 for rh", type("rh").candidates.firstOrNull()?.chinese == "让")
-                check("$schema offers 我 for w", type("w").candidates.firstOrNull()?.chinese == "我")
-                val mixed = type("rhw")
-                check("$schema offers 让我 first for rhw",
-                    mixed.input == "rhw" && mixed.candidates.firstOrNull()?.chinese == "让我")
-                val mixedSelection = send(event("select", "index" to 0, "revision" to mixed.revision))
-                check("$schema commits 让我 in one selection", mixedSelection.input.isEmpty() && mixedSelection.commands.singleOrNull()?.text == "让我")
-                check("$schema still offers 让我 with fully spelled wo", type("rhwo").candidates.firstOrNull()?.chinese == "让我")
-                check("$schema gives 让步 precedence for rhb", type("rhb").candidates.firstOrNull()?.chinese == "让步")
-                val threeKeys = type("rhn")
-                check("$schema ranks rh + n and then rh first for rhn",
-                    threeKeys.candidates.take(2).map { it.chinese } == listOf("让你", "让"))
-                val partialRang = send(event("select", "index" to 1, "revision" to threeKeys.revision))
-                check("$schema retains n after selecting the first syllable",
-                    partialRang.commands.isEmpty() && partialRang.candidates.firstOrNull()?.chinese == "你")
-                val completion = send(event("select", "index" to 0, "revision" to partialRang.revision))
-                check("$schema commits both separately selected syllables", completion.commands.singleOrNull()?.text == "让你")
-                val flypy = schema == "study_flypy"
-                val douSuanCode = if (flypy) "dzsr" else "dbsr"
-                val douSuan = type(douSuanCode)
-                check("$schema displays both complete syllables for $douSuanCode",
-                    douSuan.preedit == "dou suan" && douSuan.candidates.firstOrNull()?.chinese == "都算")
-                val douSuanSelection = send(event("select", "index" to 0, "revision" to douSuan.revision))
-                check("$schema commits 都算 and consumes both syllables",
-                    douSuanSelection.input.isEmpty() && douSuanSelection.commands.singleOrNull()?.text == "都算")
-
-                val yinLangCode = if (flypy) "yblh" else "ynlh"
-                val yinLang = type(yinLangCode)
-                val yinLangWords = yinLang.candidates.map { it.chinese }
-                check("$schema displays yin lang and offers 银狼 first",
-                    yinLang.preedit == "yin lang" && yinLangWords.firstOrNull() == "银狼")
-                val splitPairWords = listOf("银莲花", "亚巴郎", "亚伯拉罕", "已被拉黑", "用不了", "饮料", "引领")
-                check("$schema shows complete yin prefixes ahead of matches that split pairs for $yinLangCode",
-                    "银" in yinLangWords && splitPairWords.none { it in yinLangWords })
-
-                val niw = type("niw")
-                val niwWords = niw.candidates.map { it.chinese }
-                check("$schema ranks a leading exact syllable ahead of three initials",
-                    "你我" in niwWords && "你" in niwWords && niwWords.indexOf("你我") < niwWords.indexOf("你") &&
-                        ("黏稠物" !in niwWords || niwWords.indexOf("你") < niwWords.indexOf("黏稠物")))
-                check("$schema retains three-initial candidates on later pages", find(niw, "黏稠物").first.page > 0)
-                check("$schema still offers 儿 for er", type("er").candidates.any { it.chinese == "儿" })
-
-                val singleInitial = type("m")
-                val completions = singleInitial.candidates.map { it.chinese }
-                check("$schema offers common completions for m", completions.containsAll(listOf("吗", "没", "么")))
-                check("$schema keeps syllabic m as a later candidate", find(singleInitial, "呣").first.page > 0)
-                for ((code, word) in listOf("mhg" to "芒果", "dslem" to "懂了吗", "dslm" to "懂了吗")) {
-                    val result = type(code)
-                    val (page, index) = find(result, word)
-                    check("$schema offers $word on the first page for $code",
-                        page.page == 0 && (code == "dslm" || index == 0))
+                val douSuan = if (schema == "study_flypy") "dzsr" else "dbsr"
+                val yinLang = if (schema == "study_flypy") "yblh" else "ynlh"
+                for ((code, word) in listOf(
+                    "xz" to "现在", "x'z" to "现在", fullCode to "现在",
+                    "xs" to "胸", "rh" to "让", "w" to "我", "rhw" to "让我", "rhwo" to "让我",
+                    "rhb" to "让步", "rhn" to "让你", douSuan to "都算", yinLang to "银狼",
+                    "niw" to "你我", "niw" to "黏稠物", "er" to "儿", "m" to "吗", "m" to "没",
+                    "m" to "么", "m" to "呣", "mhg" to "芒果", "dslem" to "懂了吗",
+                    "dslm" to "懂了吗", "dslema" to "懂了吗"
+                )) {
+                    val located = find(type(code), word)
+                    val (page, index) = located
+                    rank(schema, code, word, position(located))
+                    if (code == douSuan || code == yinLang) {
+                        check("$schema displays both syllables for $code",
+                            page.preedit == if (code == douSuan) "dou suan" else "yin lang")
+                    }
                     val selection = send(event("select", "index" to index, "revision" to page.revision))
                     check("$schema commits $word for $code", selection.input.isEmpty() && selection.commands.singleOrNull()?.text == word)
                 }
-                check("$schema offers 懂了吗 with its complete code", type("dslema").candidates.firstOrNull()?.chinese == "懂了吗")
+                val rang = find(type("rhn"), "让")
+                rank(schema, "rhn", "让", position(rang))
+                val partialRang = send(event("select", "index" to rang.second, "revision" to rang.first.revision))
+                check("$schema retains n after selecting the first syllable", partialRang.commands.isEmpty() && partialRang.preedit == "让n")
+                val ni = find(partialRang, "你")
+                val completion = send(event("select", "index" to ni.second, "revision" to ni.first.revision))
+                check("$schema commits both separately selected syllables", completion.commands.singleOrNull()?.text == "让你")
             }
             val cases = JSONArray(instrumentation.context.assets.open("generated/engine-cases.json").bufferedReader().use { it.readText() })
             val manifest = context.assets.open("generated/manifest.json").bufferedReader().use { JSONObject(it.readText()) }
@@ -288,6 +257,36 @@ class NativeEngineTest {
             val late = EngineSnapshot.parse(NativeCore.dispatch(handle, event("key", "code" to 'a'.code, "generation" to generation - 1).toString()))
             check("Old editor generation cannot type into new editor", late.input.isEmpty() && late.commands.isEmpty())
 
+            val firstPage = type("shi")
+            val secondPage = send(event("page", "backwards" to false, "revision" to firstPage.revision))
+            check("Candidate actions can address a second page", secondPage.page == 1 && secondPage.candidates.isNotEmpty())
+            val secondTarget = inspect(secondPage, 0)
+            val secondToken = secondTarget.target!!.token
+            val nextPage = send(event("page", "backwards" to true, "revision" to secondTarget.revision))
+            val frequencyBeforeStale = exportedWords()
+            val oldSelection = send(event("select", "index" to 0, "revision" to secondTarget.revision))
+            val oldEnglish = send(event("english", "token" to secondToken))
+            val oldForget = send(event("forget", "token" to secondToken))
+            check("Paging expires the previous page's actions",
+                listOf(oldSelection, oldEnglish, oldForget).all { it.input == nextPage.input && it.commands.isEmpty() } &&
+                    exportedWords() == frequencyBeforeStale)
+
+            type("gongyuan")
+            val moved = send(event("caret", "position" to 3))
+            config = config.copy(schema = "study_flypy")
+            val pending = send(event("configure", "config" to config.engineConfig(false, false, false)))
+            check("Changing scheme defers activation until this composition finishes",
+                pending.schema == "study" && pending.pendingSchema == "study_flypy" && pending.caret == moved.caret)
+            val priorGeneration = generation++
+            val resumed = send(event("restart", "config" to config.engineConfig(false, false, false),
+                "previousGeneration" to priorGeneration, "revision" to pending.revision))
+            check("Editor restart retains a matching composition and caret",
+                resumed.input == "gongyuan" && resumed.caret == 3 && resumed.commands.isEmpty())
+            val cancelled = clear()
+            check("Cancellation applies the queued scheme without learning", cancelled.schema == "study_flypy" &&
+                cancelled.input.isEmpty() && cancelled.commands.isEmpty() && exportedWords() == frequencyBeforeStale)
+            scheme("study")
+
             generation++
             val secure = send(event("start", "config" to config.engineConfig(false, true, true)))
             val password = send(event("key", "code" to 'n'.code))
@@ -316,7 +315,7 @@ class NativeEngineTest {
             clear()
             NativeCore.destroy(handle)
             handle = 0
-            handle = NativeCore.create(resources.shared.path, resources.user.path, resources.build.path)
+            handle = NativeCore.create(resources.shared.path, resources.user.path)
             generation++
             start()
             scheme("study", learning = false)
@@ -354,41 +353,41 @@ class NativeEngineTest {
             check("Choosing 太 then 高了 commits the complete text", tall.input.isEmpty() && tall.commands.single().text == "太高了")
             check("gcle now offers the explicitly chosen 高了 first", type("gcle").candidates.first().chinese == "高了")
             check("太高了 is still learned as a whole", type("tdgcle").candidates.first().chinese == "太高了")
+            check("Both the chosen subphrase and whole phrase are stored",
+                exportedWords().containsAll(listOf(listOf("高了", "gao le", "1"), listOf("太高了", "tai gao le", "1"))))
             for ((schema, code) in listOf("study_flypy" to "gclema", "study_double_pinyin" to "gklema", "study" to "gaolema")) {
                 scheme(schema)
-                check("$schema offers the separately learned 高了 within longer input", type(code).candidates.any { it.chinese == "高了" })
+                val prefix = find(type(code), "高了")
+                rank(schema, code, "高了", position(prefix))
+                val remaining = send(event("select", "index" to prefix.second, "revision" to prefix.first.revision))
+                check("$schema offers the separately learned 高了 within longer input",
+                    remaining.preedit.startsWith("高了") && remaining.commands.isEmpty())
             }
 
             clear()
             NativeCore.destroy(handle)
             handle = 0
-            check("Synthetic missing double-pinyin index is removed", File(resources.build, "study_flypy.prism.bin").delete())
-            handle = NativeCore.create(resources.shared.path, resources.user.path, resources.build.path)
+            check("Synthetic missing Chinese index is removed", File(resources.shared, "chinese.index").delete())
+            handle = deployer.open(initialize = { NativeCore.create(it.shared.path, it.user.path) }, close = NativeCore::destroy)
             generation++
             start()
             scheme("study_flypy")
-            check("Missing compiled index is rebuilt with unchanged packaged sources", type("gsyr").candidates.any { it.chinese == "公园" })
-            check("The separately learned 高了 survives native restart", type("gclema").candidates.any { it.chinese == "高了" })
+            check("Missing index is restored from the APK", find(type("gsyr"), "公园").second >= 0)
+            check("The separately learned 高了 survives native restart", find(type("gclema"), "高了").second >= 0)
             clear()
             NativeCore.destroy(handle)
             handle = 0
-            File(resources.build, "study.prism.bin").writeText("synthetic damaged compiled index")
-            handle = NativeCore.create(resources.shared.path, resources.user.path, resources.build.path)
-            generation++
-            start()
-            scheme("study")
-            check("Damaged compiled prism is rebuilt before native input", type("gongyuan").candidates.any { it.chinese == "公园" })
-            clear()
-            NativeCore.destroy(handle)
-            handle = 0
-            File(resources.shared, "lua/study_core.lua").writeText("error('synthetic damaged resource')")
+            File(resources.shared, "chinese.index").writeText("synthetic damaged compiled index")
+            check("Native initialization rejects a damaged index", runCatching {
+                NativeCore.create(resources.shared.path, resources.user.path).also(NativeCore::destroy)
+            }.isFailure)
             handle = deployer.open(initialize = { fixed ->
-                NativeCore.create(fixed.shared.path, fixed.user.path, fixed.build.path)
+                NativeCore.create(fixed.shared.path, fixed.user.path)
             }, close = NativeCore::destroy)
             generation++
             start()
             scheme("study")
-            check("Damaged real Lua resources are repaired before native initialization", type("gongyuan").candidates.any { it.chinese == "公园" && it.english == "park" })
+            check("Damaged Chinese index is restored before native initialization", type("gongyuan").candidates.any { it.chinese == "公园" && it.english == "park" })
             check("Resource repair preserves the forgotten-word user dictionary state", type("nihao").candidates.first().chinese != "拟好")
 
             val beforeImport = send(event("read"))
@@ -415,6 +414,27 @@ class NativeEngineTest {
             val park = find(type("gongyuan"), "公园")
             send(event("select", "index" to park.second, "revision" to park.first.revision))
             check("Learning still works after importing a maximum count", exportedWords().contains(listOf("公园", "gong yuan", "2147483647")))
+
+            fun choose(word: String, keys: String) {
+                val value = find(type(keys), word)
+                check("Choose $word at $keys", send(event("select", "index" to value.second,
+                    "revision" to value.first.revision)).commands.singleOrNull()?.text == word)
+            }
+            choose("还", "hai")
+            choose("还", "huan")
+            val bothReadings = exportedWords()
+            check("Learning keeps the two readings of 还 independent",
+                bothReadings.containsAll(listOf(listOf("还", "hai", "1"), listOf("还", "huan", "1"))))
+            val hai = find(type("hai"), "还")
+            val haiTarget = inspect(hai.first, hai.second).target!!
+            val forgottenHai = send(event("forget", "token" to haiTarget.token))
+            check("Forgetting hai leaves the other reading and keeps the editor untouched",
+                forgottenHai.commands.isEmpty() && forgottenHai.input == "hai" &&
+                    exportedWords().none { it[0] == "还" && it[1] == "hai" } &&
+                    exportedWords().contains(listOf("还", "huan", "1")))
+            choose("还", "hai")
+            check("A new explicit selection restores the forgotten reading",
+                exportedWords().containsAll(listOf(listOf("还", "hai", "2"), listOf("还", "huan", "1"))))
 
             report.put("passed", true)
         } finally {

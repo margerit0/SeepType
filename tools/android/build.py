@@ -118,15 +118,13 @@ def main():
     if args.unsigned_release and (args.step != "apk" or args.debug):
         parser.error("--unsigned-release is only for the optimized apk build")
     if args.step == "prepare":
-        from tools.android import bootstrap, prepare_sources, prepare_build_tools, prepare_data, build_native, build_rust
+        from tools.android import bootstrap, prepare_build_tools, prepare_data, build_rust
         if not (CACHE / "sdk-downloads.json").exists(): bootstrap.metadata()
         bootstrap.install_sdk()
         prepare_build_tools.prepare()
-        prepare_sources.prepare()
-        prepare_data.prepare(args.source_cache)
         for abi in ("x86_64", "arm64-v8a"):
-            build_native.build(abi)
             build_rust.build(abi)
+        prepare_data.prepare(args.source_cache)
         # Resolve managed dependencies before collecting their original
         # notices, then regenerate the versioned, complete asset payload.
         gradle([":app:compileDebugKotlin"], log="gradle-prepare-dependencies", locks=True)
