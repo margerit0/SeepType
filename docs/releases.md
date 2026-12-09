@@ -16,7 +16,7 @@ Android 公开预览沿用 AI 语义审校，并核对固定快照、来源署�
 
 ### Android Preview 13
 
-- Android 改用 Rust 中文输入引擎。全拼、自然码双拼和小鹤双拼使用同一份离线中文索引，候选继续按实际读音关联英文释义。
+- Android 原先基于 Rime 的中文输入引擎已用 Rust 重写。全拼、自然码双拼和小鹤双拼使用同一份离线中文索引，候选继续按实际读音关联英文释义。
 - 首次打开键盘时会迁移旧版选词记录。三种拼音方案继续共享选词记录，键盘设置仍支持 TSV 导入和导出。见[用户词库迁移说明](rust-engine-migration.md)。
 
 发行 APK、验证范围和校验文件见 [GitHub 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.13)。

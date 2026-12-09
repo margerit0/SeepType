@@ -66,7 +66,7 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 ## 安装
 
-**preview.13 更新。** Android 改用 Rust 中文输入引擎。全拼、自然码双拼和小鹤双拼共用离线中文索引。覆盖升级后，首次打开键盘会迁移旧版选词记录。见 [preview.13 发布说明](docs/releases.md#android-preview-13)。
+**preview.13 更新。** Android 原先基于 **Rime** 的中文输入引擎已用 **Rust** 重写。全拼、自然码双拼和小鹤双拼共用离线中文索引。覆盖升级后，首次打开键盘会迁移旧版选词记录。见 [preview.13 发布说明](docs/releases.md#android-preview-13)。
 
 目前可以安装的是 Android 公开预览版，要求 Android 10（API 29）及以上，APK 同时包含 `arm64-v8a` 和 `x86_64`。
 
