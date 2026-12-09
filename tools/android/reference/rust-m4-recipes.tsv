@@ -1,0 +1,51 @@
+# id	coverage	target	reading; use | for required segment boundaries
+complete-01	everyday	早上	zao shang
+complete-02	everyday	开门	kai men
+complete-03	everyday	后天	hou tian
+complete-04	everyday	晴天	qing tian
+complete-05	everyday	换乘	huan cheng
+complete-06	everyday	拍照	pai zhao
+complete-07	everyday	教室	jiao shi
+complete-08	everyday	候车	hou che
+complete-09	everyday	电影	dian ying
+complete-10	everyday	照顾	zhao gu
+complete-11	everyday	道路	dao lu
+complete-12	everyday	消息	xiao xi
+complete-13	everyday	手套	shou tao
+complete-14	everyday	茶水	cha shui
+complete-15	everyday	书包	shu bao
+complete-16	everyday	午饭	wu fan
+complete-17	everyday	收拾	shou shi
+complete-18	everyday	回家	hui jia
+complete-19	homophones	故事	gu shi
+complete-20	homophones	股市	gu shi
+complete-21	homophones	公式	gong shi
+complete-22	homophones	工时	gong shi
+complete-23	homophones	原来	yuan lai
+complete-24	homophones	园林	yuan lin
+complete-25	polyphonic	行业	hang ye
+complete-26	polyphonic	重庆	chong qing
+complete-27	polyphonic	音乐	yin yue
+complete-28	polyphonic	快乐	kuai le
+complete-29	polyphonic	重量	zhong liang
+complete-30	names	深圳	shen zhen
+segment-01	sentence	我|想|看|电影	wo|xiang|kan|dian ying
+segment-02	sentence	你|今天|吃|午饭	ni|jin tian|chi|wu fan
+segment-03	sentence	我们|明天|坐|地铁	wo men|ming tian|zuo|di tie
+segment-04	sentence	我|现在|在|教室	wo|xian zai|zai|jiao shi
+segment-05	sentence	她|喜欢|拍|照片	ta|xi huan|pai|zhao pian
+segment-06	sentence	我们|一起|去|机场	wo men|yi qi|qu|ji chang
+segment-07	sentence	我|回家|拿|衣服	wo|hui jia|na|yi fu
+segment-08	sentence	你|记得|看|消息	ni|ji de|kan|xiao xi
+segment-09	sentence	我|忘了|带|电脑	wo|wang le|dai|dian nao
+segment-10	sentence	明天|早上|有|会议	ming tian|zao shang|you|hui yi
+segment-11	sentence	我们|晚上|听|音乐	wo men|wan shang|ting|yin yue
+segment-12	sentence	他|要|买|饮料	ta|yao|mai|yin liao
+segment-13	sentence	我|今天|去|银行	wo|jin tian|qu|yin hang
+segment-14	sentence	他们|打算|去|深圳	ta men|da suan|qu|shen zhen
+segment-15	sentence	你|可以|看|地图	ni|ke yi|kan|di tu
+segment-16	sentence	我们|大家|都|快乐	wo men|da jia|dou|kuai le
+segment-17	sentence	我|想|听|故事	wo|xiang|ting|gu shi
+segment-18	sentence	他|正在|收拾|房间	ta|zheng zai|shou shi|fang jian
+segment-19	sentence	今天|外面|天气|很好	jin tian|wai mian|tian qi|hen hao
+segment-20	sentence	她|出门|去|买菜	ta|chu men|qu|mai cai

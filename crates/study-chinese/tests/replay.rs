@@ -262,6 +262,10 @@ fn phrases_sentences_homophones_and_readings() {
     run.type_keys("qingxuwending");
     run.select("情绪稳定", "qing xu wen ding");
     run.committed("情绪稳定");
+    run.type_keys("xiazai");
+    assert_eq!(run.snapshot.context.candidates[0].chinese, "下载");
+    run.select("下载", "xia zai");
+    run.committed("下载");
 
     for (schema, keys) in [
         (FULL, "nihaogongyuan"),
@@ -280,6 +284,12 @@ fn phrases_sentences_homophones_and_readings() {
     ] {
         let mut run = Replay::new(schema);
         run.type_keys(keys);
+        assert!(run
+            .snapshot
+            .context
+            .candidates
+            .iter()
+            .any(|candidate| candidate.chinese == "我"));
         for (word, reading) in [
             ("我", "wo"),
             ("今天", "jin tian"),

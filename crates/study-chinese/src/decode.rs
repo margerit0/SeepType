@@ -337,13 +337,35 @@ pub(crate) fn decode(
     let lattice = lattice(input, start, index.spellings(schema));
     let vocabulary = Vocabulary { base: index, user };
     let first_words = lookup(&vocabulary, &lattice, start);
+    let mut inferred = sentences(&vocabulary, &lattice, start, &first_words);
+    inferred.sort_unstable_by(Path::compare);
     let mut paths: Vec<_> = word_paths(&vocabulary, &first_words, usize::MAX).collect();
-    paths.extend(sentences(&vocabulary, &lattice, start, &first_words));
+    // Keep dictionary matches and a sentence proposal easy to reach. Other
+    // inferred sentences remain available after the selectable prefixes.
+    let fully_spelled = |path: &Path| {
+        path.words
+            .iter()
+            .flat_map(|word| word.syllables.iter())
+            .all(|span| span.quality <= Match::Alias)
+    };
+    // In a fully decoded sentence, take exact prefix choices ahead of
+    // whole-input candidates that rely on initials or completion.
+    let has_spelled_sentence = inferred.first().is_some_and(fully_spelled);
+    let priority = |path: &Path| match (path.end == input.len(), fully_spelled(path)) {
+        (true, true) => 0,
+        (false, true) if has_spelled_sentence => 1,
+        (true, false) => 2,
+        (false, true) => 3,
+        (false, false) => 4,
+    };
     paths.sort_unstable_by(|a, b| {
-        (b.end == input.len())
-            .cmp(&(a.end == input.len()))
-            .then_with(|| a.compare(b))
+        priority(a).cmp(&priority(b)).then_with(|| a.compare(b))
     });
+    if !inferred.is_empty() {
+        let next = paths.partition_point(|path| priority(path) == 0);
+        paths.insert(next, inferred.remove(0));
+        paths.extend(inferred);
+    }
 
     let mut seen = HashSet::new();
     let mut candidates = Vec::<Decoded>::new();
