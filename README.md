@@ -9,7 +9,7 @@
 离线拼音输入法，英文释义就写在中文候选的上方。<br>
 An offline pinyin keyboard that shows English glosses above the Chinese candidates.
 
-[下载 Android 预览版 0.1.0-preview.12](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.12) · [**Releases**](https://github.com/margerit0/SeepType/releases) · [跨设备剪贴板同步](#跨设备剪贴板同步) · [安装与启用](#安装) · [从源码构建](#从源码构建)
+[下载 Android 预览版 0.1.0-preview.13](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.13) · [**Releases**](https://github.com/margerit0/SeepType/releases) · [跨设备剪贴板同步](#跨设备剪贴板同步) · [安装与启用](#安装) · [从源码构建](#从源码构建)
 
 </div>
 
@@ -66,17 +66,17 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 ## 安装
 
-**preview.12 更新。** 自然码和小鹤双拼优先显示完整音节组成的词及其词首音节。离线 AI 热词也可在搜索框、邮箱框、网址框和关闭普通建议的文本框中选用。见 [preview.12 发布说明](docs/releases.md#android-preview-12)。
+**preview.13 更新。** Android 改用 Rust 中文输入引擎。全拼、自然码双拼和小鹤双拼共用离线中文索引。覆盖升级后，首次打开键盘会迁移旧版选词记录。见 [preview.13 发布说明](docs/releases.md#android-preview-13)。
 
 目前可以安装的是 Android 公开预览版，要求 Android 10（API 29）及以上，APK 同时包含 `arm64-v8a` 和 `x86_64`。
 
-1. 打开 [0.1.0-preview.12 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.12)，下载 `StudyIME-0.1.0-preview.12-arm64-x86_64.apk`。发布页附有 `SHA256SUMS.txt`，可以核对文件。
+1. 打开 [0.1.0-preview.13 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.13)，下载 `StudyIME-0.1.0-preview.13-arm64-x86_64.apk`。发布页附有 `SHA256SUMS.txt`，可以核对文件。
 2. 安装后打开「SeepType」，依次点「启用拾词」和「切换键盘」，在系统的选择框里选 SeepType。
 3. 回到拾词点「试打几句」，用全拼输入 `yishi`。点「仪式」输入中文，长按它打开英文详情。
 
 升级之前：
 
-- 装过 GitHub 发布的 `preview.11`，可以直接覆盖升级。
+- 装过 GitHub 发布的 `preview.12`，可以直接覆盖升级。也可以在升级前从键盘设置导出一份词频 TSV。
 - 装过自己构建的开发签名版本，签名不同，无法互相覆盖。卸载会删除本机的选词记录，不要为了试用卸掉正在用的版本。
 
 文件名里的 StudyIME 是拾词的工程名，包名（`org.studyime.android`）和源码里也沿用它。
@@ -95,9 +95,9 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 这是公开预览，不是正式版：
 
 - **词义可能有误。** 23,429 条英文义项经过 AI 语义审校和自动引擎回归，没有逐条人工复审。
-- **还没有系统的真机验证。** 真机和 16 KiB 页面设备上的运行仍待验证。最低系统版本和打包架构，不等于所有设备都已实测。
+- **本版发行 APK 的真机运行仍待验证。** ARM64 测试副本的运行结果见 [Rust 引擎验证记录](docs/rust-engine-m5.md)。16 KiB 页面设备的运行也待验证。
 
-本版验证范围见 [preview.12 发布说明](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.12)，历次验证见[验证记录](docs/android-validation.md)。释义不对、装不上或打不了字，欢迎[提 Issue](https://github.com/margerit0/SeepType/issues)，带上机型和 Android 版本会很有帮助。
+本版验证范围见 [preview.13 发布说明](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.13)，历次验证见[验证记录](docs/android-validation.md)。释义不对、装不上或打不了字，欢迎[提 Issue](https://github.com/margerit0/SeepType/issues)，带上机型和 Android 版本会很有帮助。
 
 ## Windows 版
 
@@ -116,13 +116,13 @@ python -X utf8 tools/android/build.py apk
 
 ## 仓库结构
 
-Android 端由 Kotlin / Jetpack Compose 界面、Rust 会话核心和 NDK 构建的 librime 与 Lua 组成，候选上的英文由两个平台共用的 Lua 逻辑标注；Windows 端在 Weasel（小狼毫）的基础上开发。
+Android 端使用 Kotlin / Jetpack Compose 构建界面，Rust 负责中文解码、候选释义和选词学习。Windows 端在 Weasel（小狼毫）的基础上开发，使用 Rime 和 Lua。
 
 | 路径 | 内容 |
 | --- | --- |
 | [`android/`](android) | Android 输入法：Compose 界面、输入法服务、原生桥接与 Gradle 工程 |
-| [`crates/`](crates) | Rust 核心：会话与候选策略（`study-core`）、Rime 绑定（`study-rime-sys`、`study-rime`）、JNI 边界（`study-android`） |
-| [`src/study/`](src/study) | 共用的 Lua 逻辑（`lua/study_core.lua`）与 Windows 端 C++ 源码 |
+| [`crates/`](crates) | Rust 中文解码（`study-chinese`）、词频迁移与存储（`study-userdb`）、候选策略（`study-core`）和 JNI 接口（`study-android`） |
+| [`src/study/`](src/study) | Windows 端的 Lua 与 C++ 源码 |
 | [`packaging/`](packaging) | 三种输入方案的 Rime 配置，以及 Windows 打包脚本 |
 | [`data/`](data) | 词库快照、离线专名和各自的来源记录 |
 | [`tools/`](tools) | 构建、词库处理与设备验证脚本 |
