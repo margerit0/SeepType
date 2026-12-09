@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/study-core", "crates/study-rime-sys", "crates/study-rime", "crates/study-android", "crates/study-userdb"]
+members = ["crates/study-core", "crates/study-rime-sys", "crates/study-rime", "crates/study-android", "crates/study-userdb", "crates/study-chinese"]
 
 [workspace.package]
 version = "0.1.0"
