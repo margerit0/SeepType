@@ -1,7 +1,7 @@
 # Android-only composition; the imported dictionaries share the existing user DB ID.
 ---
 name: study_android
-version: '6'
+version: '7'
 sort: by_weight
 use_preset_vocabulary: false
 import_tables:
@@ -13,3 +13,4 @@ import_tables:
 让我	rang wo	10000
 让你	rang ni	10000
 懂了吗	dong le ma	10000
+都算	dou suan	10000

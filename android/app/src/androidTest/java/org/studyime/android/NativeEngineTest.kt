@@ -134,6 +134,24 @@ class NativeEngineTest {
                     partialRang.commands.isEmpty() && partialRang.candidates.firstOrNull()?.chinese == "你")
                 val completion = send(event("select", "index" to 0, "revision" to partialRang.revision))
                 check("$schema commits both separately selected syllables", completion.commands.singleOrNull()?.text == "让你")
+                val flypy = schema == "study_flypy"
+                val douSuanCode = if (flypy) "dzsr" else "dbsr"
+                val douSuan = type(douSuanCode)
+                check("$schema displays both complete syllables for $douSuanCode",
+                    douSuan.preedit == "dou suan" && douSuan.candidates.firstOrNull()?.chinese == "都算")
+                val douSuanSelection = send(event("select", "index" to 0, "revision" to douSuan.revision))
+                check("$schema commits 都算 and consumes both syllables",
+                    douSuanSelection.input.isEmpty() && douSuanSelection.commands.singleOrNull()?.text == "都算")
+
+                val yinLangCode = if (flypy) "yblh" else "ynlh"
+                val yinLang = type(yinLangCode)
+                val yinLangWords = yinLang.candidates.map { it.chinese }
+                check("$schema displays yin lang and offers 银狼 first",
+                    yinLang.preedit == "yin lang" && yinLangWords.firstOrNull() == "银狼")
+                val splitPairWords = listOf("银莲花", "亚巴郎", "亚伯拉罕", "已被拉黑", "用不了", "饮料", "引领")
+                check("$schema shows complete yin prefixes ahead of matches that split pairs for $yinLangCode",
+                    "银" in yinLangWords && splitPairWords.none { it in yinLangWords })
+
                 val niw = type("niw")
                 val niwWords = niw.candidates.map { it.chinese }
                 check("$schema ranks a leading exact syllable ahead of three initials",
