@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tomllib
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -12,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.android.common import CACHE, ROOT, digest, json_write, safe, write
 from tools.android.build_env import tool_env
 from tools.android.build import apk_version, input_hashes
-from tools.android.verify_artifact import verify
+from tools.android.verify_artifact import cargo_graphs, verify
 
 
 REQUIRED_REPORTS = ["native-engine-report.json", "resource-recovery-report.json", "release-ime-interaction-report.json",
@@ -104,6 +105,30 @@ def validate_evidence(apk):
     return reports
 
 
+def archive_native_sources(output, head):
+    graphs = cargo_graphs()
+    used = {tuple(line.split()[:2]) for graph in graphs.values() for line in graph}
+    registry = CACHE / "cargo/registry/cache"
+    lock = tomllib.loads((ROOT / "Cargo.lock").read_text(encoding="utf-8"))
+    with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as bundle:
+        manifest = {}
+        for item in lock["package"]:
+            name, version = item["name"], item["version"]
+            if (name, "v" + version) not in used or "source" not in item:
+                continue
+            filename = f"{name}-{version}.crate"
+            candidates = sorted(registry.glob("*/" + filename))
+            found = next((path for path in candidates if digest(path) == item["checksum"]), None)
+            if found is None:
+                raise ValueError("Missing or changed locked crate source: " + filename)
+            bundle.write(found, "registry/" + filename)
+            manifest[filename] = {"source": item["source"], "sha256": item["checksum"]}
+        bundle.writestr("source-receipt.json", json.dumps({
+            "gitCommit": head, "cargoGraphs": graphs, "registryArchives": manifest,
+            "workspaceSource": "StudyIME-Android-source.zip",
+        }, ensure_ascii=False, indent=2))
+
+
 def package():
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT).strip():
         raise ValueError("Commit the reviewed source and documentation before packaging the source snapshot")
@@ -129,13 +154,7 @@ def package():
     source = output / "StudyIME-Android-source.zip"
     subprocess.run(["git", "archive", "--format=zip", "--prefix=studyime/", "--output", str(source), head], cwd=ROOT, check=True)
     native = output / "StudyIME-native-sources.zip"
-    with zipfile.ZipFile(native, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as bundle:
-        source_root = CACHE / "src"
-        for file in sorted(source_root.rglob("*")):
-            if file.is_file():
-                bundle.write(file, "native-sources/" + file.relative_to(source_root).as_posix())
-        bundle.write(ROOT / "android/native/patches/rime-android.patch", "rime-android.patch")
-        bundle.write(CACHE / "native-sources.json", "original-source-receipts.json")
+    archive_native_sources(native, head)
     evidence = output / "StudyIME-verification.zip"
     with zipfile.ZipFile(evidence, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as bundle:
         evidence_root = CACHE / "evidence"
@@ -164,7 +183,7 @@ def package():
     if "android.permission.INTERNET" not in permissions:
         raise ValueError("Clipboard sync requires android.permission.INTERNET")
     write(output / "APK-PERMISSIONS.txt", permissions)
-    for name in ("dependency-receipt.json", "data-receipt.json", "native-sources.json", "build-tools-receipt.json", "assembly-release.json"):
+    for name in ("dependency-receipt.json", "data-receipt.json", "build-tools-receipt.json", "assembly-release.json"):
         shutil.copy2(CACHE / name, output / name)
     readme = f"""拾词 Android {version_name}（versionCode={version['versionCode']}）
 
@@ -175,7 +194,7 @@ def package():
 中文候选（含读音）{resources["chineseEntries"]:,} 条；英文开发记录 {resources["englishEntries"]:,} 条，未获人工发布审批。输入、释义和选词学习离线运行。网络用于按需连接另一台设备进行剪贴板同步。用户词典不参与 Android 备份。
 
 StudyIME-Android-source.zip 保存本次提交的完整项目源码、GPL-3.0-or-later 许可、锁文件和构建脚本。
-StudyIME-native-sources.zip 保存实际构建使用的第三方源码（已应用 Android 补丁）及原始来源摘要。
+StudyIME-native-sources.zip 保存 Android Rust 依赖图中的第三方 crate 源码及锁定摘要。
 Maven、Cargo、NDK 与工具链的版本、来源和许可随源码锁文件、dependency-receipt.json 和 APK 内 notices 分发。
 按 android/README.md 的步骤可从固定输入重新构建；首次准备需要下载锁定的公开依赖，不依赖另一 Windows worktree。
 StudyIME-verification.zip 包含实际运行报告、截图、交互录像及其对应构建摘要。报告中的绘制耗时不等于物理屏幕呈现延迟。

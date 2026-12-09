@@ -5,12 +5,19 @@ plugins {
 }
 
 val unsignedRelease = providers.gradleProperty("studyimeUnsignedRelease").map(String::toBoolean).orElse(false)
+val reproducibleApk = providers.gradleProperty("studyimeReproducibleApk").map(String::toBoolean).orElse(false)
 
 android {
     namespace = "org.studyime.android"
     compileSdk = 35
     buildToolsVersion = "35.0.0"
     ndkVersion = "27.2.12479018"
+
+    if (reproducibleApk.get()) {
+        dependenciesInfo {
+            includeInApk = false
+        }
+    }
 
     defaultConfig {
         applicationId = "org.studyime.android"

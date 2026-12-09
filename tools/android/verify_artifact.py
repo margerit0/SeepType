@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import struct
 import subprocess
 import sys
@@ -10,7 +11,40 @@ import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.android.common import CACHE, ROOT, digest, json_write, safe
-from tools.android.build_env import ndk
+from tools.android.build_env import cargo, ndk, tool_env
+
+LEGACY_LIBRARY = re.compile(r"rime|lua|leveldb|c\+\+_shared", re.IGNORECASE)
+LEGACY_SYMBOL = re.compile(r"\brime::|(?:^|\s)(?:Rime[A-Z]\w*|lua[A-Z]?_\w*|leveldb::)", re.MULTILINE)
+RUST_IDENTITY = ("Java_org_studyime_android_engine_NativeCore_dispatch",
+                 "study_chinese::", "study_userdb::read_legacy")
+TARGETS = ("aarch64-linux-android", "x86_64-linux-android")
+
+
+def cargo_graphs():
+    graphs = {}
+    for target in TARGETS:
+        graph = subprocess.check_output(
+            [str(cargo()), "tree", "--locked", "--offline", "-p", "study-android", "--target", target,
+             "--edges", "normal,build", "--prefix", "none", "--charset", "ascii"],
+            cwd=ROOT, env=tool_env(), text=True, encoding="utf-8",
+        ).splitlines()
+        names = {line.split()[0] for line in graph if line}
+        if not {"study-chinese", "study-userdb"}.issubset(names) or any(
+                name.startswith(("study-rime", "librime", "lua", "mlua", "leveldb", "cxx")) for name in names):
+            raise ValueError(f"Unexpected Android Cargo dependency graph for {target}")
+        graphs[target] = sorted(set(graph))
+    return graphs
+
+
+def verify_rust_symbols(path):
+    nm = ndk() / "toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-nm.exe"
+    symbols = subprocess.check_output([str(nm), "-C", str(path)], text=True, encoding="utf-8")
+    if LEGACY_SYMBOL.search(symbols) or not all(symbol in symbols for symbol in RUST_IDENTITY):
+        raise ValueError(f"Native symbols do not match the Rust engine and migration reader: {path}")
+    if re.search(r"\bU\s+(?:dlopen|android_dlopen_ext|dlsym)\b", symbols):
+        raise ValueError(f"Unexpected dynamic loading entry point in engine: {path}")
+    return {"symbolsSha256": hashlib.sha256(symbols.encode("utf-8")).hexdigest(),
+            "identities": list(RUST_IDENTITY)}
 
 
 def elf(data):
@@ -46,8 +80,10 @@ def verify(apk=None):
             result = elf(path.read_bytes())
             if result["machine"] != machine or set(result["needed"]) - allowed:
                 raise ValueError(f"Wrong ABI or unresolved runtime dependency in {abi}/{name}: {result}")
-            records.append({"abi": abi, "file": name, "sha256": digest(path), **result})
-    output = {"scope": "Static ELF ABI/alignment verification; actual 16 KB-device execution remains a separate check", "passed": True, "libraries": records}
+            records.append({"abi": abi, "file": name, "sha256": digest(path),
+                            **result, **verify_rust_symbols(path)})
+    output = {"scope": "ELF ABI, static symbols, link closure, and alignment; device execution is a separate check",
+              "passed": True, "libraries": records, "cargoGraphs": cargo_graphs()}
     if apk:
         apk = Path(apk)
         binary = apk.read_bytes()
@@ -60,10 +96,19 @@ def verify(apk=None):
             index_receipt = json.loads(bundle.read(asset_root + "notices/chinese/index.json"))
             index_sha = hashlib.sha256(index).hexdigest()
             if (asset_manifest.get("runtime") != "study-chinese-v1"
+                    or not index.startswith(b"STUDYHAN")
                     or asset_manifest["files"][index_name] != index_sha
                     or index_receipt["sha256"] != index_sha
                     or any(name.startswith(asset_root + "rime/") for name in bundle.namelist())):
                 raise ValueError("APK resources do not match the Rust engine index")
+            hashes = asset_manifest["files"] | asset_manifest["detailFiles"]
+            assets = {name.removeprefix(asset_root) for name in bundle.namelist()
+                      if name.startswith(asset_root) and not name.endswith("/")}
+            if assets != hashes.keys() | {"manifest.json"}:
+                raise ValueError("APK resource inventory differs from the generated manifest")
+            for name, expected in hashes.items():
+                if hashlib.sha256(bundle.read(asset_root + name)).hexdigest() != expected:
+                    raise ValueError("APK resource hash mismatch: " + name)
             for item in bundle.infolist():
                 if not item.filename.endswith(".so"):
                     continue
@@ -76,8 +121,8 @@ def verify(apk=None):
                 abi = item.filename.split("/")[1]
                 if native["machine"] != {"arm64-v8a": 183, "x86_64": 62}.get(abi):
                     raise ValueError("APK library ABI differs from its directory: " + item.filename)
-                if Path(item.filename).name == "libstudy_rime.so":
-                    raise ValueError("APK contains the legacy engine")
+                if LEGACY_LIBRARY.search(Path(item.filename).name):
+                    raise ValueError("APK contains a legacy native runtime: " + item.filename)
                 entries.append({"file": item.filename, "sha256": hashlib.sha256(content).hexdigest(), "dataOffset": offset, "alignment": 16384, **native})
         expected = {f"lib/{record['abi']}/{record['file']}" for record in records}
         if not expected.issubset({entry["file"] for entry in entries}):

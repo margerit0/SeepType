@@ -25,7 +25,7 @@ python -X utf8 tools/android/validate_phone.py `
   --sections native recovery ime input reopen --install-helpers
 ```
 
-替换 `TEST_PHONE_SERIAL` 和 `RUN_NAME`，每次用新的输出目录。脚本冻结三个 APK，核对已安装包的 SHA-256、Debug／Release 的 Rime 和详情资源，以及测试包是否包含当前固定快照的原生用例。`--install-helpers` 只更新 Debug 和测试 APK，不替换 Release。
+替换 `TEST_PHONE_SERIAL` 和 `RUN_NAME`，每次用新的输出目录。脚本冻结三个 APK，核对已安装包的 SHA-256、Debug／Release 的 Rust 中文索引和详情资源，以及测试包是否包含当前固定快照的原生用例。`--install-helpers` 只更新 Debug 和测试 APK。
 
 - `native` 用当前快照的原生矩阵验证输入、会话和保护规则；`recovery` 在隔离数据目录验证资源修复。
 - `ime` 和 `input` 用 Release 键盘验证真实提交。`input` 还检查三种方案、两条「解决」释义、显式输入 `solve` 和离线专名「那维莱特」。

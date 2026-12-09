@@ -38,7 +38,7 @@ SUITES = {
 
 def verify_preview_assets(release, debug, test):
     # Never reuse the preview.2 matrix: the current snapshot pins its own cases
-    # and includes extra word-detail assets outside the Rime deployment map.
+    # and includes extra word-detail assets outside the engine deployment map.
     snapshot, lock, _, _ = load_snapshot()
     manifest_path = "assets/generated/manifest.json"
     with zipfile.ZipFile(release) as bundle:
@@ -47,7 +47,9 @@ def verify_preview_assets(release, debug, test):
     if not details or deploy.keys() & details.keys():
         raise ValueError("Invalid APK word-detail assets")
     hashes = {**deploy, **details}
-    if (manifest["windowsLexiconCommit"] != snapshot["windowsCommit"]
+    if (manifest.get("runtime") != "study-chinese-v1"
+            or "han/chinese.index" not in deploy
+            or manifest["windowsLexiconCommit"] != snapshot["windowsCommit"]
             or deploy["notices/english/snapshot.json"] != hashlib.sha256(lock).hexdigest()
             or manifest["offlineNames"]["tsvSha256"] != digest(ROOT / "data/lexicon-expansion/android-names/names.tsv")):
         raise ValueError("APK does not contain the current pinned preview resources")

@@ -96,11 +96,11 @@ Android 旧库位于应用私有目录 `noBackupFilesDir/rime/user/cedict_study.
 | M2　完成中文输入 | 构建侧索引、平台无关引擎、三方案和词句解码 | 从真实词库生成索引，I01–I03 和中文编辑、翻页可回放。保留同音、异读、前缀及部分选择路径。 |
 | M3　接回完整产品体验 | 新引擎接入 Android 的 JNI、资源部署、学习、详情、TSV 和设置 | I01–I08 全部通过；既有英文、热词、Emoji、编辑器生命周期和资源恢复回归通过。坏索引可从随包资源恢复，词库更新不覆盖用户库。 |
 | M4　排序与设备验证 | 按 Q1 冻结口径的新旧对照、性能报告及差异清单 | 各组达到已确认质量阈值；披露未达性能目标的设备和指标，提交维护者决定是否发布。 |
-| M5　交付 Android | 可复现构建的双 ABI Release APK、升级与安装报告、依赖清单及摘要 | 完成下列发布检查。Windows 后续使用同一份核心与逻辑用户库契约，另行对接现有 Weasel 服务。 |
+| M5　交付 Android | 可复现构建的双 ABI Release APK、升级与安装报告、依赖清单及摘要 | 完成下列发布检查。实测范围见 [M5 Android 交付与验证](rust-engine-m5.md)。Windows 后续使用同一份核心与逻辑用户库契约，另行对接现有 Weasel 服务。 |
 
 ### Release 验收清单
 
-- [ ] 从干净构建目录生成 Release。核对 Cargo 依赖、Gradle 原生库清单、NDK 链接输入及 APK 内全部 ABI 的 ELF 依赖，同时排查静态链接和运行时动态加载。两个 ABI（`arm64-v8a`、`x86_64`）均不含旧引擎、旧 Lua 运行时及 C/C++ 旧库读取器；保留现有 16 KB 对齐检查。[Gradle 构建](../android/app/build.gradle.kts) · [现有产物校验](../tools/android/verify_artifact.py)
-- [ ] 更新原有“必须加载 Rime/Lua”的版本与资源断言，使其验证新引擎、索引和迁移器身份。协议、输入、学习、许可和资源完整性检查继续执行；桌面参考引擎的依赖限于对照构建。[构建入口](../tools/android/build.py) · [预览包构建](../tools/android/package_preview.py)
+- [x] 从干净构建目录生成 Release。核对 Cargo 依赖、Gradle 原生库清单、NDK 链接输入及 APK 内全部 ABI 的 ELF 依赖，同时排查静态链接和运行时动态加载。两个 ABI（`arm64-v8a`、`x86_64`）均不含旧引擎、旧 Lua 运行时及 C/C++ 旧库读取器；保留现有 16 KB 对齐检查。[Gradle 构建](../android/app/build.gradle.kts) · [现有产物校验](../tools/android/verify_artifact.py)
+- [x] 更新原有“必须加载 Rime/Lua”的版本与资源断言，使其验证新引擎、索引和迁移器身份。协议、输入、学习、许可和资源完整性检查继续执行；桌面参考引擎的依赖限于对照构建。[构建入口](../tools/android/build.py) · [预览包构建](../tools/android/package_preview.py)
 - [ ] 在全新安装及同签名覆盖升级两条路径运行最终 APK，核对新用户空库、老用户历史、再次启动和升级后新选择。用模拟器覆盖双拼和恢复场景，另在 ARM64 真机验证真实编辑器提交、性能和冷启动；报告写明实际设备与覆盖范围。[真机复验入口](android-phone-validation.md) · [发布包复验](android-public-preview.md)
-- [ ] 将 M0–M5 的结果与源码提交、索引摘要、排序参数、设备和最终 APK 摘要绑定。开发侧参考输出只使用合成输入。产品诊断日志和性能报告不得包含用户键序、候选文本或私有学习库内容。
+- [x] 将 M0–M5 的结果与源码提交、索引摘要、排序参数、设备和最终 APK 摘要绑定。开发侧参考输出只使用合成输入。产品诊断日志和性能报告不得包含用户键序、候选文本或私有学习库内容。
