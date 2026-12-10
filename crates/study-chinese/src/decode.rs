@@ -1,11 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 use crate::index::{ChineseIndex, Match, Scheme, Spellings};
 use crate::vocabulary::{base_entry, Branch, EntryId, UserWords, Vocabulary};
+use crate::PAGE_SIZE;
 use std::{cmp::Ordering, collections::HashSet, sync::Arc};
+
+#[cfg(test)]
+mod tests;
 
 const WORDS_PER_END: usize = 8;
 const SENTENCES_PER_START: usize = 24;
 const MAX_CANDIDATES: usize = 900;
+const COMMON_WORD_WEIGHT: u32 = 100;
 
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 struct SyllableSpan {
@@ -37,6 +42,13 @@ struct Path {
 }
 
 impl Path {
+    fn fully_spelled(&self) -> bool {
+        self.words
+            .iter()
+            .flat_map(|word| word.syllables.iter())
+            .all(|span| span.quality <= Match::Alias)
+    }
+
     fn compare(&self, other: &Self) -> Ordering {
         other
             .score
@@ -324,6 +336,34 @@ fn sentences(
     std::mem::take(&mut suffixes[start])
 }
 
+fn prioritize_complete_double_pinyin(paths: &mut [Path], vocabulary: &Vocabulary<'_>, end: usize) {
+    let has_common_word = paths.iter().any(|path| {
+        let (entry, boost) = vocabulary.entry(path.words[0].entry);
+        path.end == end && path.fully_spelled() && (entry.weight >= COMMON_WORD_WEIGHT || boost > 0)
+    });
+    let priority = |path: &Path| {
+        let word = &path.words[0];
+        let (entry, boost) = vocabulary.entry(word.entry);
+        match (path.end == end, path.fully_spelled()) {
+            (true, true) if has_common_word && entry.weight < COMMON_WORD_WEIGHT && boost == 0 => 3,
+            (true, true) => 0,
+            // Only a learned whole entry can promote an alternate split.
+            (true, false) if boost > 0 && word.syllables.len() > 1 => 1,
+            (false, true) => 2,
+            _ => 4,
+        }
+    };
+    paths.sort_unstable_by(|a, b| priority(a).cmp(&priority(b)).then_with(|| a.compare(b)));
+
+    // Let exact prefixes fill the first page, then offer the rare homophones
+    // before the remaining prefixes and ambiguous spellings.
+    let preferred = paths.partition_point(|path| priority(path) <= 1);
+    let rare_start = paths.partition_point(|path| priority(path) <= 2);
+    let rare_end = paths.partition_point(|path| priority(path) <= 3);
+    let insert = preferred.max(PAGE_SIZE.min(rare_start));
+    paths[insert..rare_end].rotate_left(rare_start - insert);
+}
+
 pub(crate) fn decode(
     index: &ChineseIndex,
     user: &UserWords,
@@ -340,32 +380,43 @@ pub(crate) fn decode(
     let mut inferred = sentences(&vocabulary, &lattice, start, &first_words);
     inferred.sort_unstable_by(Path::compare);
     let mut paths: Vec<_> = word_paths(&vocabulary, &first_words, usize::MAX).collect();
-    // Keep dictionary matches and a sentence proposal easy to reach. Other
-    // inferred sentences remain available after the selectable prefixes.
-    let fully_spelled = |path: &Path| {
-        path.words
-            .iter()
-            .flat_map(|word| word.syllables.iter())
-            .all(|span| span.quality <= Match::Alias)
-    };
-    // In a fully decoded sentence, take exact prefix choices ahead of
-    // whole-input candidates that rely on initials or completion.
-    let has_spelled_sentence = inferred.first().is_some_and(fully_spelled);
-    let priority = |path: &Path| match (path.end == input.len(), fully_spelled(path)) {
-        (true, true) => 0,
-        (false, true) if has_spelled_sentence => 1,
-        (true, false) => 2,
-        (false, true) => 3,
-        (false, false) => 4,
-    };
-    paths.sort_unstable_by(|a, b| {
-        priority(a).cmp(&priority(b)).then_with(|| a.compare(b))
-    });
-    if !inferred.is_empty() {
-        let next = paths.partition_point(|path| priority(path) == 0);
-        paths.insert(next, inferred.remove(0));
-        paths.extend(inferred);
+    if schema != Scheme::Full
+        && paths.iter().any(|path| path.end == input.len() && path.fully_spelled())
+    {
+        prioritize_complete_double_pinyin(&mut paths, &vocabulary, input.len());
+    } else {
+        // Keep a sentence proposal easy to reach when the entire double-pinyin
+        // input has no fully spelled dictionary match, or in full pinyin.
+        let key_count = |span: &SyllableSpan| {
+            input[span.start..span.end]
+                .trim_end_matches('\'')
+                .chars()
+                .count()
+        };
+        let has_spelled_sentence = inferred.first().is_some_and(Path::fully_spelled);
+        let priority = |path: &Path| match (path.end == input.len(), path.fully_spelled()) {
+            (true, true) => 0,
+            // Prefer a two-syllable word with a full leading pair to a
+            // sentence assembled from ambiguous initials.
+            (true, false)
+                if schema != Scheme::Full
+                    && matches!(path.words[0].syllables.as_ref(), [first, last]
+                        if first.quality <= Match::Alias && key_count(first) == 2 && key_count(last) == 1) =>
+            {
+                1
+            }
+            (false, true) if has_spelled_sentence => 2,
+            (true, false) => 3,
+            (false, true) => 4,
+            (false, false) => 5,
+        };
+        paths.sort_unstable_by(|a, b| priority(a).cmp(&priority(b)).then_with(|| a.compare(b)));
+        if !inferred.is_empty() {
+            let next = paths.partition_point(|path| priority(path) <= 1);
+            paths.insert(next, inferred.remove(0));
+        }
     }
+    paths.extend(inferred);
 
     let mut seen = HashSet::new();
     let mut candidates = Vec::<Decoded>::new();

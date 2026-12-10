@@ -14,6 +14,7 @@ data class EditorSpec(
     val actionLabel: String = "换行",
     val allowsSpellingSuggestions: Boolean = true,
     val allowsHotwordSuggestions: Boolean = false,
+    val allowsEmojiSuggestions: Boolean = true,
 ) {
     // The picker remembers recent emoji and skin-tone choices locally.
     val allowsEmoji: Boolean get() = !sensitive && !noPersonalization && !numeric && !asciiPreferred
@@ -47,11 +48,15 @@ data class EditorSpec(
                 EditorInfo.IME_ACTION_PREVIOUS -> "上一项"
                 else -> "换行"
             }
+            val textWithSuggestions = category == InputType.TYPE_CLASS_TEXT && !ascii
+            val ordinarySuggestions = textWithSuggestions && info.inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS == 0
+            // Search editors can suppress platform suggestions while still benefiting from offline word completion.
+            val search = !custom && action == EditorInfo.IME_ACTION_SEARCH
             return EditorSpec(password, info.imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0,
                 ascii, numeric, category == InputType.TYPE_CLASS_PHONE, action, label,
-                allowsSpellingSuggestions = category == InputType.TYPE_CLASS_TEXT && !ascii &&
-                    info.inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS == 0,
-                allowsHotwordSuggestions = category == InputType.TYPE_CLASS_TEXT && !password)
+                allowsSpellingSuggestions = ordinarySuggestions || (textWithSuggestions && search),
+                allowsHotwordSuggestions = category == InputType.TYPE_CLASS_TEXT && !password,
+                allowsEmojiSuggestions = ordinarySuggestions)
         }
     }
 }

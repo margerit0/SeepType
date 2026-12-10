@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package org.studyime.android
 
+import android.view.inputmethod.EditorInfo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiObject2
@@ -53,8 +54,16 @@ class EnglishCandidateTest {
         driver.expectText("Stable Diffusion")
     }
 
-    @Test fun selectHotwordsInSearchWithoutOrdinarySuggestions() {
+    @Test fun selectEnglishCandidatesInWebSearchWithNoSuggestionsFlag() {
         val driver = ImeDriver()
+        driver.launch("searchNoSuggestions")
+        driver.type("home")
+        driver.spelling(0, "home").click()
+        driver.expectText("home")
+        driver.tapKey("enter")
+        assertTrue(driver.device.wait(Until.hasObject(By.res(driver.context.packageName, "probe_action")
+            .text("action:${EditorInfo.IME_ACTION_SEARCH}")), 8000))
+
         driver.launch("searchNoSuggestions")
         driver.type("chatgpt")
         driver.spelling(0, "ChatGPT").click()
@@ -63,12 +72,17 @@ class EnglishCandidateTest {
         driver.launch("searchNoSuggestions")
         driver.tapKey("mode")
         driver.type("hom")
-        driver.expectText("hom")
-        assertTrue(driver.device.wait(Until.gone(By.res("spelling_candidate_0")), 8000))
+        driver.spelling(1, "home").click()
+        driver.expectText("home")
         driver.tapKey("space")
         driver.type("gemini")
-        driver.spelling(0, "Gemini").click()
-        driver.expectText("hom Gemini")
+        driver.spelling(1, "Gemini").click()
+        driver.expectText("home Gemini")
+
+        driver.launch("searchPassword")
+        driver.type("home")
+        assertTrue(driver.device.wait(Until.hasObject(By.text("密码输入 · 不记录选词")), 8000))
+        assertTrue(driver.device.wait(Until.gone(By.res("spelling_candidate_0")), 8000))
     }
 
     @Test fun selectRawSingleLetterAlongsideDoublePinyinCandidates() {

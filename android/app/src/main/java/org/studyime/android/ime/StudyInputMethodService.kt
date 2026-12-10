@@ -202,7 +202,7 @@ class StudyInputMethodService : InputMethodService() {
     private fun config() = prefs.engineConfig(ascii, editor.sensitive, editor.noPersonalization)
         .put("suggestSpellings", editor.allowsSpellingSuggestions)
         .put("suggestHotwords", editor.allowsHotwordSuggestions)
-        .put("suggestEmoji", editor.allowsEmoji && editor.allowsSpellingSuggestions)
+        .put("suggestEmoji", editor.allowsEmoji && editor.allowsEmojiSuggestions)
 
     override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
         StartupTimings.mark(Phase.START_INPUT_VIEW)
