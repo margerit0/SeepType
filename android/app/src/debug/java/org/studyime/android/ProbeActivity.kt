@@ -87,18 +87,19 @@ class ProbeActivity : Activity() {
             textSize = 18f
             hint = "在这里输入"
             inputType = when (kind) {
-                "password" -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD
+                "password", "searchPassword" -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD
                 "numberPassword" -> InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
                 "email" -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
                 "url" -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
                 "number" -> InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL or InputType.TYPE_NUMBER_FLAG_SIGNED
                 "phone" -> InputType.TYPE_CLASS_PHONE
                 "multiline" -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
-                "searchNoSuggestions" -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                "searchNoSuggestions" -> InputType.TYPE_CLASS_TEXT or
+                    InputType.TYPE_TEXT_VARIATION_WEB_EDIT_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
                 else -> InputType.TYPE_CLASS_TEXT
             }
             imeOptions = when (kind) {
-                "search", "searchNoSuggestions" -> EditorInfo.IME_ACTION_SEARCH
+                "search", "searchNoSuggestions", "searchPassword" -> EditorInfo.IME_ACTION_SEARCH
                 "send" -> EditorInfo.IME_ACTION_SEND
                 "next" -> EditorInfo.IME_ACTION_NEXT
                 "multiline" -> EditorInfo.IME_ACTION_NONE or EditorInfo.IME_FLAG_NO_ENTER_ACTION
