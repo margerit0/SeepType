@@ -330,6 +330,50 @@ fn complete_double_pinyin_delays_rare_words_and_unlearned_sentences() {
 
 #[test]
 #[ignore = "requires the compiled Android Chinese index"]
+fn double_pinyin_keeps_the_complete_prefix_while_typing_the_next_syllable() {
+    for (schema, jia, hao) in [(FLYPY, "jx", "hc"), (NATURAL, "jw", "hk")] {
+        let dir = std::env::temp_dir().join(format!("study-pending-{schema}-{}", std::process::id()));
+        std::fs::create_dir(&dir).unwrap();
+        let scratch = Scratch(dir);
+        let mut store = UserStore::open(&scratch.0).unwrap();
+        for _ in 0..5 {
+            store
+                .learn_batch(
+                    [("的", "de"), ("啊", "a"), ("加", "jia"), ("和", "he")].map(|(word, reading)| {
+                        Key {
+                            word: word.into(),
+                            reading: reading.into(),
+                        }
+                    }),
+                )
+                .unwrap();
+        }
+
+        for mut run in [
+            Replay::with_engine(schema, ChineseEngine::with_user_store(index(), store)),
+            Replay::new(schema),
+        ] {
+            for keys in [format!("da{jia}h"), format!("da{jia}'h"), format!("da{jia}h'")] {
+                run.type_keys(&keys);
+                let candidates = &run.snapshot.context.candidates;
+                assert_eq!(candidates[0].chinese, "大家伙", "{schema} {keys}");
+                assert!(candidates.iter().any(|c| c.chinese == "大家"));
+                assert!(candidates.iter().all(|c| c.chinese != "的啊加和"));
+                run.select("大家", "da jia");
+                assert!(run.snapshot.commands.is_empty());
+                assert!(run.snapshot.context.preedit.starts_with("大家h"));
+                run.run(Action::Clear);
+            }
+            run.type_keys(&format!("da{jia}{hao}"));
+            assert_eq!(run.snapshot.context.candidates[0].chinese, "大家好");
+            run.select("大家好", "da jia hao");
+            run.committed("大家好");
+        }
+    }
+}
+
+#[test]
+#[ignore = "requires the compiled Android Chinese index"]
 fn i03_raw_space_return_and_editor_delete() {
     let mut run = Replay::new(FULL);
     for key in [SPACE, RETURN] {
