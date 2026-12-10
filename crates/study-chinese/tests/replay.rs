@@ -7,6 +7,7 @@ use std::{
 };
 use study_chinese::{ChineseEngine, ChineseIndex};
 use study_core::{Action, Config, Engine, Event, Session, Snapshot, BACKSPACE, RETURN, SPACE};
+use study_userdb::{Key, UserStore};
 
 const FULL: &str = "study";
 const NATURAL: &str = "study_double_pinyin";
@@ -35,7 +36,11 @@ struct Replay {
 
 impl Replay {
     fn new(schema: &str) -> Self {
-        let mut session = Session::new(ChineseEngine::new(index()));
+        Self::with_engine(schema, ChineseEngine::new(index()))
+    }
+
+    fn with_engine(schema: &str, engine: ChineseEngine) -> Self {
+        let mut session = Session::new(engine);
         let config = Config {
             schema: schema.into(),
             ..Config::default()
@@ -208,6 +213,65 @@ fn i02_direct_and_partial_selection_submit_once() {
         assert_eq!(run.snapshot.context.input, "rh");
         run.select("让", "rang");
         run.committed("让");
+    }
+}
+
+#[test]
+#[ignore = "requires the compiled Android Chinese index"]
+fn double_pinyin_prefers_words_with_a_complete_first_syllable() {
+    struct Scratch(PathBuf);
+
+    impl Drop for Scratch {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    for (schema, hao) in [(FLYPY, "hc"), (NATURAL, "hk")] {
+        let dir = std::env::temp_dir().join(format!("study-mixed-{schema}-{}", std::process::id()));
+        std::fs::create_dir(&dir).unwrap();
+        let scratch = Scratch(dir);
+        let mut store = UserStore::open(&scratch.0).unwrap();
+        for _ in 0..5 {
+            store
+                .learn_batch([("和", "he"), ("才", "cai"), ("吗", "ma")].map(|(word, reading)| Key {
+                    word: word.into(),
+                    reading: reading.into(),
+                }))
+                .unwrap();
+        }
+
+        // Personalizing the three characters separately must not promote their
+        // inferred sentence over words matching the leading two-key syllable.
+        let mut run = Replay::with_engine(schema, ChineseEngine::with_user_store(index(), store));
+        let keys = format!("{hao}m");
+        for typed in [&keys, &format!("{hao}'m"), &format!("{hao}m'")] {
+            run.type_keys(typed);
+            let candidates = &run.snapshot.context.candidates;
+            assert_eq!(candidates[0].chinese, "号码", "{schema} {typed}");
+            assert_eq!(candidates[1].chinese, "毫米", "{schema} {typed}");
+            run.run(Action::Clear);
+        }
+        run.type_keys(&keys);
+        if schema == FLYPY {
+            assert!(run.find("和才吗", "he cai ma").is_some());
+        }
+        run.select("毫米", "hao mi");
+        run.committed("毫米");
+        run.type_keys(&keys);
+        assert_eq!(run.snapshot.context.candidates[0].chinese, "毫米");
+        run.run(Action::Clear);
+
+        if schema == FLYPY {
+            run.type_keys("h'c'm");
+            run.select("和才吗", "he cai ma");
+            run.committed("和才吗");
+        }
+
+        let mut run = Replay::new(schema);
+        run.type_keys(&keys);
+        assert_eq!(run.snapshot.context.candidates[0].chinese, "号码");
+        assert_eq!(run.snapshot.context.candidates[1].chinese, "毫米");
     }
 }
 

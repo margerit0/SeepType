@@ -348,21 +348,36 @@ pub(crate) fn decode(
             .flat_map(|word| word.syllables.iter())
             .all(|span| span.quality <= Match::Alias)
     };
+    let key_count = |span: &SyllableSpan| {
+        input[span.start..span.end]
+            .trim_end_matches('\'')
+            .chars()
+            .count()
+    };
     // In a fully decoded sentence, take exact prefix choices ahead of
     // whole-input candidates that rely on initials or completion.
     let has_spelled_sentence = inferred.first().is_some_and(fully_spelled);
     let priority = |path: &Path| match (path.end == input.len(), fully_spelled(path)) {
         (true, true) => 0,
-        (false, true) if has_spelled_sentence => 1,
-        (true, false) => 2,
-        (false, true) => 3,
-        (false, false) => 4,
+        // A two-syllable dictionary word beginning with a full double-pinyin
+        // pair comes before a sentence assembled from ambiguous initials.
+        (true, false)
+            if schema != Scheme::Full
+                && matches!(path.words[0].syllables.as_ref(), [first, last]
+                    if first.quality <= Match::Alias && key_count(first) == 2 && key_count(last) == 1) =>
+        {
+            1
+        }
+        (false, true) if has_spelled_sentence => 2,
+        (true, false) => 3,
+        (false, true) => 4,
+        (false, false) => 5,
     };
     paths.sort_unstable_by(|a, b| {
         priority(a).cmp(&priority(b)).then_with(|| a.compare(b))
     });
     if !inferred.is_empty() {
-        let next = paths.partition_point(|path| priority(path) == 0);
+        let next = paths.partition_point(|path| priority(path) <= 1);
         paths.insert(next, inferred.remove(0));
         paths.extend(inferred);
     }
