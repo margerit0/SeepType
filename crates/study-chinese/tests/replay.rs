@@ -13,6 +13,14 @@ const FULL: &str = "study";
 const NATURAL: &str = "study_double_pinyin";
 const FLYPY: &str = "study_flypy";
 
+struct Scratch(PathBuf);
+
+impl Drop for Scratch {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
 fn index_path() -> PathBuf {
     std::env::var_os("STUDY_CHINESE_INDEX")
         .map(PathBuf::from)
@@ -219,14 +227,6 @@ fn i02_direct_and_partial_selection_submit_once() {
 #[test]
 #[ignore = "requires the compiled Android Chinese index"]
 fn double_pinyin_prefers_words_with_a_complete_first_syllable() {
-    struct Scratch(PathBuf);
-
-    impl Drop for Scratch {
-        fn drop(&mut self) {
-            let _ = std::fs::remove_dir_all(&self.0);
-        }
-    }
-
     for (schema, hao) in [(FLYPY, "hc"), (NATURAL, "hk")] {
         let dir = std::env::temp_dir().join(format!("study-mixed-{schema}-{}", std::process::id()));
         std::fs::create_dir(&dir).unwrap();
@@ -272,6 +272,59 @@ fn double_pinyin_prefers_words_with_a_complete_first_syllable() {
         run.type_keys(&keys);
         assert_eq!(run.snapshot.context.candidates[0].chinese, "号码");
         assert_eq!(run.snapshot.context.candidates[1].chinese, "毫米");
+    }
+}
+
+#[test]
+#[ignore = "requires the compiled Android Chinese index"]
+fn complete_double_pinyin_delays_rare_words_and_unlearned_sentences() {
+    for (schema, jia) in [(FLYPY, "jx"), (NATURAL, "jw")] {
+        let dir = std::env::temp_dir().join(format!("study-complete-{schema}-{}", std::process::id()));
+        std::fs::create_dir(&dir).unwrap();
+        let scratch = Scratch(dir);
+        let mut store = UserStore::open(&scratch.0).unwrap();
+        for _ in 0..5 {
+            store
+                .learn_batch([("的", "de"), ("啊", "a"), ("加", "jia")].map(|(word, reading)| Key {
+                    word: word.into(),
+                    reading: reading.into(),
+                }))
+                .unwrap();
+        }
+
+        let keys = format!("da{jia}");
+        for mut run in [
+            Replay::new(schema),
+            Replay::with_engine(schema, ChineseEngine::with_user_store(index(), store)),
+        ] {
+            for typed in [&keys, &format!("da'{jia}")] {
+                run.type_keys(typed);
+                let candidates = &run.snapshot.context.candidates;
+                assert_eq!(candidates[0].chinese, "大家", "{schema} {typed}");
+                assert!(candidates.iter().all(|c| c.chinese != "大驾" && c.chinese != "的啊加"));
+                assert!(run.find("大驾", "da jia").is_some());
+                assert!(run.snapshot.context.page > 0);
+                run.run(Action::Clear);
+            }
+            run.type_keys(&keys);
+            run.select("大驾", "da jia");
+            run.committed("大驾");
+            run.type_keys("xz");
+            run.select("现在", "xian zai");
+            run.committed("现在");
+        }
+        let store = UserStore::open(&scratch.0).unwrap();
+        let mut run = Replay::with_engine(schema, ChineseEngine::with_user_store(index(), store));
+        run.type_keys(&keys);
+        assert!(run.snapshot.context.candidates.iter().any(|c| c.chinese == "大驾"));
+        run.run(Action::Clear);
+
+        run.type_keys(&format!("d'a'{jia}"));
+        run.select("的啊加", "de a jia");
+        run.committed("的啊加");
+        run.type_keys(&keys);
+        assert_eq!(run.snapshot.context.candidates[0].chinese, "大家");
+        assert!(run.snapshot.context.candidates.iter().any(|c| c.chinese == "的啊加"));
     }
 }
 
