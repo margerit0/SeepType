@@ -69,6 +69,7 @@ fn everyday_double_pinyin_first_page() {
         ] {
             let (mut first, mut first_page, mut inferred_pages, mut rare_pages) = (0, 0, 0, 0);
             let mut homophones = Vec::new();
+            let mut pending_cases = 0;
             for &(word, reading) in &words {
                 let input: String = reading
                     .split(' ')
@@ -119,12 +120,33 @@ fn everyday_double_pinyin_first_page() {
                 }
                 inferred_pages += usize::from(inferred);
                 rare_pages += usize::from(rare);
+
+                for initial in ['h', 'm', 'n', 'z'] {
+                    let pending = format!("{input}{initial}");
+                    let candidates = decode(&index, &user, schema, &pending, 0);
+                    pending_cases += 1;
+                    for candidate in candidates.iter().take(PAGE_SIZE) {
+                        if candidate.words.len() > 1
+                            && candidate
+                                .words
+                                .iter()
+                                .flat_map(|word| word.syllables.iter())
+                                .any(|span| span.start < input.len() && span.quality > Match::Alias)
+                        {
+                            issues.push(format!(
+                                "{schema_name} / {state} / {pending}: inferred from split pairs {}",
+                                candidate.text
+                            ));
+                        }
+                    }
+                }
             }
             eprintln!(
                 "{schema_name} / {state}: {first}/100 first, {first_page}/100 first page, \
                 {inferred_pages}/100 pages with inferred sentences, {rare_pages}/100 with rare complete words"
             );
             eprintln!("Other first choices (target, observed): {homophones:?}");
+            eprintln!("{pending_cases} cases with a pending initial checked");
         }
     }
     assert!(issues.is_empty(), "{}", issues.join("\n"));

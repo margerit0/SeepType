@@ -24,6 +24,7 @@ struct SyllableSpan {
 struct WordMatch {
     branch: Branch,
     end: usize,
+    spelled_end: usize,
     penalty: i32,
     syllables: Arc<[SyllableSpan]>,
 }
@@ -38,22 +39,26 @@ struct Word {
 struct Path {
     words: Vec<Word>,
     end: usize,
+    spelled_end: usize,
+    base_score: i32,
     score: i32,
 }
 
 impl Path {
     fn fully_spelled(&self) -> bool {
-        self.words
-            .iter()
-            .flat_map(|word| word.syllables.iter())
-            .all(|span| span.quality <= Match::Alias)
+        self.spelled_end == self.end
     }
 
     fn compare(&self, other: &Self) -> Ordering {
         other
             .score
             .cmp(&self.score)
-            .then_with(|| other.end.cmp(&self.end))
+            .then_with(|| self.compare_coverage(other))
+    }
+
+    fn compare_coverage(&self, other: &Self) -> Ordering {
+        other.end
+            .cmp(&self.end)
             .then_with(|| self.words.len().cmp(&other.words.len()))
             .then_with(|| {
                 self.words
@@ -63,9 +68,25 @@ impl Path {
             })
     }
 
+    fn compare_spelling(&self, other: &Self) -> Ordering {
+        // Personalization for individual words ranks their dictionary entries.
+        // An inferred sentence uses the base scores of its component words.
+        other
+            .spelled_end
+            .cmp(&self.spelled_end)
+            .then_with(|| other.base_score.cmp(&self.base_score))
+            .then_with(|| self.compare_coverage(other))
+    }
+
     fn extend(&self, suffix: &Path) -> Path {
         Path {
             end: suffix.end,
+            spelled_end: if self.fully_spelled() {
+                suffix.spelled_end
+            } else {
+                self.spelled_end
+            },
+            base_score: self.base_score + suffix.base_score,
             score: self.score + suffix.score,
             words: self.words.iter().chain(&suffix.words).cloned().collect(),
         }
@@ -205,6 +226,10 @@ fn lookup(index: &Vocabulary<'_>, lattice: &[Vec<SyllableSpan>], start: usize) -
             matches.push(WordMatch {
                 branch,
                 end,
+                spelled_end: path
+                    .iter()
+                    .find(|span| span.quality > Match::Alias)
+                    .map_or(end, |span| span.start),
                 penalty,
                 syllables: Arc::from(path.as_slice()),
             });
@@ -258,9 +283,12 @@ fn word_paths<'a>(
             let weight = row.weight;
             let exponent = weight.ilog2();
             let fraction = (u64::from(weight) * 8 >> exponent) as i32 - 8;
+            let base_score = exponent as i32 * 8 + fraction - 200 - hit.penalty;
             Path {
                 end: hit.end,
-                score: exponent as i32 * 8 + fraction - 200 - hit.penalty + boost,
+                spelled_end: hit.spelled_end,
+                base_score,
+                score: base_score + boost,
                 words: vec![Word {
                     entry,
                     syllables: Arc::clone(&hit.syllables),
@@ -270,9 +298,28 @@ fn word_paths<'a>(
     })
 }
 
+fn reserve_best_spelling(paths: &mut [Path], limit: usize) {
+    if paths.len() <= limit {
+        return;
+    }
+    let (retained, overflow) = paths.split_at_mut(limit);
+    let best = overflow
+        .iter_mut()
+        .min_by(|a, b| a.compare_spelling(b))
+        .unwrap();
+    if retained
+        .iter()
+        .all(|path| path.compare_spelling(best).is_gt())
+    {
+        let last = retained.iter_mut().max_by(|a, b| a.compare(b)).unwrap();
+        std::mem::swap(last, best);
+    }
+}
+
 fn sentences(
     index: &Vocabulary<'_>,
     lattice: &[Vec<SyllableSpan>],
+    schema: Scheme,
     start: usize,
     first_words: &[WordMatch],
 ) -> Vec<Path> {
@@ -296,6 +343,7 @@ fn sentences(
         return Vec::new();
     }
 
+    let double_pinyin = schema != Scheme::Full;
     for pos in (start..end).rev() {
         let matches = if pos == start {
             first_words
@@ -318,7 +366,10 @@ fn sentences(
             .collect();
         words.sort_unstable_by(|a, b| a.end.cmp(&b.end).then_with(|| a.compare(b)));
         let mut paths = Vec::new();
-        for group in words.chunk_by(|a, b| a.end == b.end) {
+        for group in words.chunk_by_mut(|a, b| a.end == b.end) {
+            if double_pinyin {
+                reserve_best_spelling(group, WORDS_PER_END);
+            }
             for word in group.iter().take(WORDS_PER_END) {
                 if word.end == end {
                     paths.push(word.clone());
@@ -329,26 +380,40 @@ fn sentences(
         }
         if paths.len() > SENTENCES_PER_START {
             paths.select_nth_unstable_by(SENTENCES_PER_START, Path::compare);
+            // Preserve a path with the longest run of complete pairs, even
+            // when personalization fills the beam with abbreviated paths.
+            if double_pinyin {
+                reserve_best_spelling(&mut paths, SENTENCES_PER_START);
+            }
             paths.truncate(SENTENCES_PER_START);
         }
         suffixes[pos] = paths;
     }
-    std::mem::take(&mut suffixes[start])
+    let mut result = std::mem::take(&mut suffixes[start]);
+    result.sort_unstable_by(if double_pinyin {
+        Path::compare_spelling
+    } else {
+        Path::compare
+    });
+    result
+}
+
+fn common_word(vocabulary: &Vocabulary<'_>, word: &Word) -> bool {
+    let (entry, boost) = vocabulary.entry(word.entry);
+    entry.weight >= COMMON_WORD_WEIGHT || boost > 0
 }
 
 fn prioritize_complete_double_pinyin(paths: &mut [Path], vocabulary: &Vocabulary<'_>, end: usize) {
     let has_common_word = paths.iter().any(|path| {
-        let (entry, boost) = vocabulary.entry(path.words[0].entry);
-        path.end == end && path.fully_spelled() && (entry.weight >= COMMON_WORD_WEIGHT || boost > 0)
+        path.end == end && path.fully_spelled() && common_word(vocabulary, &path.words[0])
     });
     let priority = |path: &Path| {
         let word = &path.words[0];
-        let (entry, boost) = vocabulary.entry(word.entry);
         match (path.end == end, path.fully_spelled()) {
-            (true, true) if has_common_word && entry.weight < COMMON_WORD_WEIGHT && boost == 0 => 3,
+            (true, true) if has_common_word && !common_word(vocabulary, word) => 3,
             (true, true) => 0,
             // Only a learned whole entry can promote an alternate split.
-            (true, false) if boost > 0 && word.syllables.len() > 1 => 1,
+            (true, false) if word.syllables.len() > 1 && vocabulary.entry(word.entry).1 > 0 => 1,
             (false, true) => 2,
             _ => 4,
         }
@@ -377,41 +442,44 @@ pub(crate) fn decode(
     let lattice = lattice(input, start, index.spellings(schema));
     let vocabulary = Vocabulary { base: index, user };
     let first_words = lookup(&vocabulary, &lattice, start);
-    let mut inferred = sentences(&vocabulary, &lattice, start, &first_words);
-    inferred.sort_unstable_by(Path::compare);
+    let mut inferred = sentences(&vocabulary, &lattice, schema, start, &first_words);
     let mut paths: Vec<_> = word_paths(&vocabulary, &first_words, usize::MAX).collect();
     if schema != Scheme::Full
         && paths.iter().any(|path| path.end == input.len() && path.fully_spelled())
     {
         prioritize_complete_double_pinyin(&mut paths, &vocabulary, input.len());
     } else {
-        // Keep a sentence proposal easy to reach when the entire double-pinyin
-        // input has no fully spelled dictionary match, or in full pinyin.
-        let key_count = |span: &SyllableSpan| {
-            input[span.start..span.end]
-                .trim_end_matches('\'')
-                .chars()
-                .count()
-        };
         let has_spelled_sentence = inferred.first().is_some_and(Path::fully_spelled);
+        let spelled_prefix = paths
+            .iter()
+            .filter(|path| path.fully_spelled())
+            .map(|path| path.end)
+            .max()
+            .unwrap_or(start);
+        let pending_double_pinyin =
+            schema != Scheme::Full && !has_spelled_sentence && spelled_prefix > start;
         let priority = |path: &Path| match (path.end == input.len(), path.fully_spelled()) {
             (true, true) => 0,
-            // Prefer a two-syllable word with a full leading pair to a
-            // sentence assembled from ambiguous initials.
+            // An exact word with only its final key pending is still a
+            // useful suggestion, regardless of the number of syllables.
             (true, false)
                 if schema != Scheme::Full
-                    && matches!(path.words[0].syllables.as_ref(), [first, last]
-                        if first.quality <= Match::Alias && key_count(first) == 2 && key_count(last) == 1) =>
+                    && path.spelled_end > start
+                    && input[path.spelled_end..].trim_end_matches('\'').chars().count() == 1
+                    && common_word(&vocabulary, &path.words[0]) =>
             {
                 1
             }
+            // When the next syllable is pending, offer the longest known
+            // complete word before guessing how to finish the composition.
+            (false, true) if pending_double_pinyin && path.end == spelled_prefix => 2,
             (false, true) if has_spelled_sentence => 2,
             (true, false) => 3,
             (false, true) => 4,
             (false, false) => 5,
         };
         paths.sort_unstable_by(|a, b| priority(a).cmp(&priority(b)).then_with(|| a.compare(b)));
-        if !inferred.is_empty() {
+        if !inferred.is_empty() && !pending_double_pinyin {
             let next = paths.partition_point(|path| priority(path) <= 1);
             paths.insert(next, inferred.remove(0));
         }
