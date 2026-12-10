@@ -4,7 +4,7 @@ Android 与 Windows 共用项目主页，分别编号、验证和发布。这里
 
 ## Android
 
-**公开预览 [0.1.0-preview.13](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.13)。** 最低系统版本为 Android 10，支持 `arm64-v8a` 和 `x86_64`。从 GitHub 发行版 `preview.12` 可覆盖升级。
+**公开预览 [0.1.0-preview.14](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.14)。** 最低系统版本为 Android 10，支持 `arm64-v8a` 和 `x86_64`。从 GitHub 发行版 `preview.13` 可覆盖升级。
 
 1. 从发布页下载已签名的 APK。若已安装同包名但签名不同的开发版本，不能直接覆盖安装；不要为了试用就卸载有本地词频数据的版本。
 2. 在测试设备上安装 APK，打开「SeepType」，依次点「启用拾词」和「切换键盘」，在系统选择框里选 SeepType。
@@ -13,6 +13,13 @@ Android 与 Windows 共用项目主页，分别编号、验证和发布。这里
 Android 公开预览沿用 AI 语义审校，并核对固定快照、来源署名及自动引擎回归，不要求逐条人工复审。词义仍可能有误，欢迎反馈。本版签名 APK 的验证范围见发布说明，不以其他分支或旧 APK 的结果代替。
 
 也可以在 Windows x64 电脑上按 [Android 构建说明](../android/README.md#构建环境)自行构建；默认生成的是本地开发签名 APK，不是发布页提供的发行签名 APK。
+
+### Android Preview 14
+
+- 关闭系统建议的搜索框也可使用离线英文补全。例如在「英」模式输入 `hom` 后点选 `home`。密码框保持逐字输入。
+- 自然码和小鹤双拼优先显示与「完整音节＋声母」匹配的词，完整双拼输入会降低生僻词和未学习的拼接句子的排序。
+
+发行 APK、验证范围和校验文件见 [GitHub 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.14)。
 
 ### Android Preview 13
 
