@@ -12,7 +12,7 @@ An offline pinyin keyboard that shows English glosses above the Chinese candidat
 **Android 原先基于 Rime 的中文输入引擎，现已用 Rust 重写，更快且更小。**<br>
 双架构发行 APK 缩小 **42.1%**。 [查看引擎改进](#rust-引擎改进)
 
-[下载 Android 预览版 0.1.0-preview.14](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.14) · [**Releases**](https://github.com/margerit0/SeepType/releases) · [跨设备剪贴板同步](#跨设备剪贴板同步) · [安装与启用](#安装) · [从源码构建](#从源码构建)
+[下载 Android 预览版 0.1.0-preview.15](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.15) · [**Releases**](https://github.com/margerit0/SeepType/releases) · [跨设备剪贴板同步](#跨设备剪贴板同步) · [安装与启用](#安装) · [从源码构建](#从源码构建)
 
 </div>
 
@@ -20,10 +20,10 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 <sub>合成演示，约 40 秒，有配乐（GitHub 的播放器默认静音）。键盘和详情卡是 0.1.0-preview.4 在 Android 模拟器上的截图，轻彩皮肤；触控圆点、候选描边和镜头推拉是后期加的，开头和结尾是手绘动画，操作过程有压缩。</sub>
 
-## Android Preview 14
+## Android Preview 15
 
-- **搜索框英文补全**：网页搜索框即使关闭系统建议，也可以在「英」模式输入 `hom` 后点选 `home`，或在中文混输时点选 `home`、`ChatGPT` 等英文候选。密码框保持逐字输入。
-- **双拼候选排序**：自然码和小鹤在完整音节后接声母时，优先显示匹配的词。例如自然码输入 `hkm`、小鹤输入 `hcm`，首选「号码」。完整双拼输入也会把生僻词和未学习的拼接句子往后排，例如「大家」优先于「大驾」。
+- **随时收起键盘**：点工具栏最右侧的短横线与蓝色向下折线，即可收起整个键盘；再点输入框重新打开，继续打字。默认和轻彩皮肤、浅深色、数字页和密码框均支持。
+- **双拼分段选词**：输入下一音节时，前面完整的词仍保留在候选中。例如自然码输入 `dajwh`、小鹤输入 `dajxh`，仍可选「大家」并继续输入后面的音节；已学习的单字不会把这个完整词挤走。
 
 ## Rust 引擎改进
 
@@ -82,6 +82,7 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 - **表情符号**：全拼和双拼均可联想 Emoji。例如全拼输入 `qie` 可选 🐧，输入 `zhongguoguoqi` 可选 🇨🇳。也可在工具栏打开离线表情面板。
 - **两套皮肤**：默认和轻彩，各有浅色、深色，也能跟随系统；键盘高度和字号可调。见[皮肤说明](docs/android-skins.md)。
 - **数字与符号**：九宫格数字页，左侧运算符栏可以按住滑选 `+ − × ÷ %`；轻彩皮肤的字母键长按输入左下角的数字或符号。
+- **收起键盘**：工具栏最右侧的按钮收起整个键盘，再点输入框即可重新打开，保留正在编辑的内容。
 - **词频备份**：在键盘设置中导出或导入 TSV。导入时合并本机记录，相同词条和拼音保留较高的选词次数。
 
 <img src="docs/images/soft-pop-letters.png" width="390" alt="轻彩浅色皮肤的字母页：白色圆角键帽，右上是字母，左下是彩色数字或灰色符号。">
@@ -92,15 +93,15 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 ## 安装
 
-目前可以安装的是 Android 公开预览版，要求 Android 10（API 29）及以上，APK 同时包含 `arm64-v8a` 和 `x86_64`。见 [preview.14 发布说明](docs/releases.md#android-preview-14)。
+目前可以安装的是 Android 公开预览版，要求 Android 10（API 29）及以上，APK 同时包含 `arm64-v8a` 和 `x86_64`。见 [preview.15 发布说明](docs/releases.md#android-preview-15)。
 
-1. 打开 [0.1.0-preview.14 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.14)，下载 `StudyIME-0.1.0-preview.14-arm64-x86_64.apk`。发布页附有 `SHA256SUMS.txt`，可以核对文件。
+1. 打开 [0.1.0-preview.15 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.15)，下载 `StudyIME-0.1.0-preview.15-arm64-x86_64.apk`。发布页附有 `SHA256SUMS.txt`，可以核对文件。
 2. 安装后打开「SeepType」，依次点「启用拾词」和「切换键盘」，在系统的选择框里选 SeepType。
 3. 回到拾词点「试打几句」，用全拼输入 `yishi`。点「仪式」输入中文，长按它打开英文详情。
 
 升级之前：
 
-- 装过 GitHub 发布的 `preview.13`，可以直接覆盖升级，并保留本机选词记录。也可以在升级前从键盘设置导出一份词频 TSV。
+- 装过 GitHub 发布的 `preview.14`，可以直接覆盖升级，并保留本机选词记录。也可以在升级前从键盘设置导出一份词频 TSV。
 - 装过自己构建的开发签名版本，签名不同，无法互相覆盖。卸载会删除本机的选词记录，不要为了试用卸掉正在用的版本。
 
 文件名里的 StudyIME 是拾词的工程名，包名（`org.studyime.android`）和源码里也沿用它。
@@ -120,8 +121,9 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 - **词义可能有误。** 23,429 条英文义项经过 AI 语义审校和自动引擎回归，没有逐条人工复审。
 - **本版发行 APK 的真机运行仍待验证。** ARM64 测试副本的运行结果见 [Rust 引擎验证记录](docs/rust-engine-m5.md)。16 KiB 页面设备的运行也待验证。
+- **使用无障碍服务时仍需进一步验证。** Android 15 模拟器的无障碍自动交互触发了系统节点异常；关闭无障碍后的普通触控打字和收起／重开检查通过。具体范围见本版发布说明。
 
-本版验证范围见 [preview.14 发布说明](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.14)，历次验证见[验证记录](docs/android-validation.md)。释义不对、装不上或打不了字，欢迎[提 Issue](https://github.com/margerit0/SeepType/issues)，带上机型和 Android 版本会很有帮助。
+本版验证范围见 [preview.15 发布说明](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.15)，历次验证见[验证记录](docs/android-validation.md)。释义不对、装不上或打不了字，欢迎[提 Issue](https://github.com/margerit0/SeepType/issues)，带上机型和 Android 版本会很有帮助。
 
 ## Windows 版
 
