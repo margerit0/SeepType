@@ -96,6 +96,7 @@ fun StudyKeyboard(
     clipboard: ClipboardHistoryState, onClipboardEnabled: (Boolean) -> Unit,
     onPasteClipboard: (String, Long) -> Unit, onPinClipboard: (String) -> Unit,
     onDeleteClipboard: (String) -> Unit, onClearClipboard: () -> Unit,
+    onHideKeyboard: () -> Unit,
 ) {
     val compositionStarted = SystemClock.elapsedRealtimeNanos()
     val colors = LocalStudyColors.current
@@ -227,7 +228,7 @@ fun StudyKeyboard(
             EmojiPanel(if (landscape) 60.dp else statusHeight, keyRowsHeight, landscape,
                 onClose = { emojiOpen = false }, onPick = { onPickEmoji(it, state.generation) })
         } else if (landscape) {
-            IdleToolbar(state, prefs, editor, update, openSettings, openClipboard, openEmoji, onRetry,
+            IdleToolbar(state, prefs, editor, update, openSettings, openClipboard, openEmoji, onRetry, onHideKeyboard,
                 Modifier.fillMaxWidth().height(60.dp))
             val row = Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 3.dp)
             if (clipboardShowing) keys(row)
@@ -249,7 +250,7 @@ fun StudyKeyboard(
                 if (hasCandidates && !quickSettings && !clipboardShowing) {
                     CandidateStrip(candidates, state, effectivePrefs, send, expanded, openSettings,
                         openEmoji.takeIf { expanded && active && editor.allowsEmoji }) { expanded = !expanded }
-                } else IdleToolbar(state, prefs, editor, update, openSettings, openClipboard, openEmoji, onRetry, Modifier.fillMaxSize())
+                } else IdleToolbar(state, prefs, editor, update, openSettings, openClipboard, openEmoji, onRetry, onHideKeyboard, Modifier.fillMaxSize())
             }
             keys(Modifier.fillMaxWidth().padding(horizontal = 4.dp))
         }
@@ -299,7 +300,7 @@ internal fun ToolButton(icon: ImageVector, description: String, enabled: Boolean
 private fun IdleToolbar(state: EngineSnapshot, prefs: KeyboardPreferences, editor: EditorSpec,
                         update: ((KeyboardPreferences) -> KeyboardPreferences) -> Unit,
                         settings: () -> Unit, clipboard: () -> Unit, emoji: () -> Unit,
-                        retry: () -> Unit, modifier: Modifier) {
+                        retry: () -> Unit, hideKeyboard: () -> Unit, modifier: Modifier) {
     val colors = LocalStudyColors.current
     val toolbar = modifier.testTag("idle_toolbar")
     if (!state.ready || state.error || editor.sensitive) {
@@ -307,9 +308,10 @@ private fun IdleToolbar(state: EngineSnapshot, prefs: KeyboardPreferences, edito
             ToolbarButton(ToolbarGlyph.Menu, "键盘设置", onClick = settings)
             ReadyHint(state, editor, retry, Modifier.weight(1f))
             ToolbarButton(ToolbarGlyph.Clipboard, "剪贴板历史", enabled = false, onClick = clipboard)
+            ToolbarButton(ToolbarGlyph.HideKeyboard, "收起键盘", onClick = hideKeyboard)
         }
     } else {
-        Row(toolbar, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+        Row(toolbar.padding(horizontal = 7.dp), horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically) {
             ToolbarButton(ToolbarGlyph.Menu, "键盘设置", onClick = settings)
             ToolbarButton(ToolbarGlyph.Emoji, EMOJI_LABEL, enabled = editor.allowsEmoji, onClick = emoji)
@@ -318,6 +320,7 @@ private fun IdleToolbar(state: EngineSnapshot, prefs: KeyboardPreferences, edito
                 update { it.copy(theme = if (colors.dark) "light" else "dark") }
             }
             GlossBubble(prefs.showEnglish) { checked -> update { it.copy(showEnglish = checked) } }
+            ToolbarButton(ToolbarGlyph.HideKeyboard, "收起键盘", onClick = hideKeyboard)
         }
     }
 }

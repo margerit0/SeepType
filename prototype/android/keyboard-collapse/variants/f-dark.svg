@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>收起键盘 · F 侧边箭头</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.4 6.5H17.9C20.2 6.5 21.4 7.7 21.4 10V16.4C21.4 18.7 20.2 19.9 17.9 19.9H6.4C4.1 19.9 2.9 18.7 2.9 16.4V10C2.9 7.7 4.1 6.5 6.4 6.5Z" stroke="#EEF0F4" stroke-width="2.45"/>
+    <path d="M7.3 11H8.15M11.75 11H12.6M16.2 11H17.05" stroke="#EEF0F4" stroke-width="1.8"/>
+    <path d="M8.4 15.9H15.9" stroke="#EEF0F4" stroke-width="1.9"/>
+    <path d="M26 12.6V26.1M22.6 22.7L26 26.1L29.4 22.7" stroke="#A8BFF7" stroke-width="2.45"/>
+  </g>
+</svg>

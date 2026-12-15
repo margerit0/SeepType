@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>收起键盘 · C 下沿折线</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.7 20.7H9C6.4 20.7 4.85 19.2 4.85 16.6V9.8C4.85 7.2 6.4 5.7 9 5.7H23C25.6 5.7 27.15 7.2 27.15 9.8V16.6C27.15 19.2 25.6 20.7 23 20.7H21.3" stroke="#EEF0F4" stroke-width="2.45"/>
+    <path d="M9.65 10.65H10.6M15.52 10.65H16.48M21.4 10.65H22.35" stroke="#EEF0F4" stroke-width="1.9"/>
+    <path d="M12.4 15.05H19.6" stroke="#EEF0F4" stroke-width="1.9"/>
+    <path d="M10.7 20.7L16 26L21.3 20.7" stroke="#A8BFF7" stroke-width="2.45"/>
+  </g>
+</svg>

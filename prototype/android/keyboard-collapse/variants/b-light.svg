@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>收起键盘 · B 完整键盘</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 5.9H24C26.5 5.9 28 7.4 28 9.9V15.6C28 18.1 26.5 19.6 24 19.6H8C5.5 19.6 4 18.1 4 15.6V9.9C4 7.4 5.5 5.9 8 5.9Z" stroke="#636363" stroke-width="2.45"/>
+    <path d="M9.1 10.3H9.65M13.55 10.3H14.1M17.9 10.3H18.45M22.35 10.3H22.9" stroke="#636363" stroke-width="1.7"/>
+    <path d="M10.7 15.0H21.3" stroke="#636363" stroke-width="1.9"/>
+    <path d="M9.7 23.2L16 27.1L22.3 23.2" stroke="#506598" stroke-width="2.45"/>
+  </g>
+</svg>

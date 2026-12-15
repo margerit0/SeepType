@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>收起键盘 · A 原稿</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.15 19.4H8.95C6.35 19.4 4.85 17.9 4.85 15.3V9.8C4.85 7.2 6.35 5.7 8.95 5.7H23.05C25.65 5.7 27.15 7.2 27.15 9.8V15.3C27.15 17.9 25.65 19.4 23.05 19.4H21.85" stroke="#636363" stroke-width="2.45"/>
+    <path d="M9.65 10.65H10.6M15.52 10.65H16.48M21.4 10.65H22.35" stroke="#636363" stroke-width="1.9"/>
+    <path d="M12.4 15.05H19.6" stroke="#636363" stroke-width="1.9"/>
+    <path d="M10.7 23.8L16 27.15L21.3 23.8" stroke="#506598" stroke-width="2.45"/>
+  </g>
+</svg>

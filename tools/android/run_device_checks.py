@@ -117,6 +117,7 @@ def test(section, serial, ime_package=None, *, names_baseline=False, apks=None, 
         "scenarios": ("ScenarioTest", "scenario-report.json"),
         "performance": ("PerformanceTest", "performance-report.json"),
         "reopen": ("ReopenDrawingTest", "reopen-drawing-report.json"),
+        "keyboard-hide": ("KeyboardHideTest", "keyboard-hide-report.json"),
         "draw": ("DrawRequestTest", "draw-request-report.json"),
         "apps": ("AppEditorTest", "app-editor-report.json"),
         "recording": ("PreviewRecordingTest", "preview-recording-report.json"),
@@ -294,7 +295,7 @@ def test(section, serial, ime_package=None, *, names_baseline=False, apks=None, 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=["install", "native", "offline-names-engine", "offline-names-ui", "offline-names-coverage", "offline-names-work-titles", "curated-phrases-engine", "curated-phrases-coverage", "ime", "preview-input", "emoji", "recovery", "visual", "skins", "number-pad", "word-details", "clipboard", "clipboard-persistence", "clipboard-privacy", "lifecycle", "scenarios", "performance", "reopen", "draw", "apps", "recording"])
+    parser.add_argument("step", choices=["install", "native", "offline-names-engine", "offline-names-ui", "offline-names-coverage", "offline-names-work-titles", "curated-phrases-engine", "curated-phrases-coverage", "ime", "preview-input", "emoji", "recovery", "visual", "skins", "number-pad", "word-details", "clipboard", "clipboard-persistence", "clipboard-privacy", "lifecycle", "scenarios", "performance", "reopen", "keyboard-hide", "draw", "apps", "recording"])
     parser.add_argument("--serial", default="emulator-5554")
     parser.add_argument("--ime-package", help="Test the installed optimized IME from the separate debug editor/runner")
     parser.add_argument("--release-apk", type=Path, help="Pin the installed optimized IME to a different APK, such as the final signed release")

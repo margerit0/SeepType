@@ -65,7 +65,7 @@ class CandidateWidthTest {
                     StudyTheme(mode = "light", skin = prefs.skin) {
                         StudyKeyboard(state.value, prefs, EditorSpec(), {}, { events.add(it) }, {}, {}, {},
                             onPickEmoji = { _, _ -> }, clipboard = ClipboardHistoryState(), onClipboardEnabled = {}, onPasteClipboard = { _, _ -> },
-                            onPinClipboard = {}, onDeleteClipboard = {}, onClearClipboard = {})
+                            onPinClipboard = {}, onDeleteClipboard = {}, onClearClipboard = {}, onHideKeyboard = {})
                     }
                 }
             }
