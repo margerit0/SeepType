@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1144" viewBox="0 0 1440 1144">
+<title>收起键盘图标：A 至 F 六个方案</title>
+<desc>保留原稿 A，新增 B 至 F 五个方案。每个方案包含放大图标、浅色工具栏和深色工具栏，工具栏最右侧为拟新增的收起键盘按钮。仅用于设计确认。</desc>
+<rect x="0" y="0" width="1440" height="1144" rx="0" fill="#F4F6F8"/>
+<text x="40" y="40.08" fill="#26333B" font-family="Microsoft YaHei, sans-serif" font-size="34" font-weight="600" text-anchor="start" dominant-baseline="hanging">收起键盘 · 6 个图标方案</text>
+<text x="40" y="92.04" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="hanging">A 为原稿，B–F 为新增方案。统一圆头线条与配色；每一行工具栏的最右侧都是新增按钮。</text>
+<text x="1400" y="49.8" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="400" text-anchor="end" dominant-baseline="hanging">仅设计 · 待确认</text>
+<rect x="40" y="148" width="438" height="445" rx="22" fill="#FFFFFF" stroke="#E3E8EC"/>
+<text x="64" y="167.76" fill="#26333B" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="600" text-anchor="start" dominant-baseline="hanging">A  原稿</text>
+<rect x="410" y="170" width="44" height="25" rx="8" fill="#EFF3FA"/>
+<text x="432" y="175.44" fill="#506598" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" text-anchor="middle" dominant-baseline="hanging">对照</text>
+<text x="64" y="205.68" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="400" text-anchor="start" dominant-baseline="hanging">开放轮廓，下面保留独立折线。</text>
+<path d="M10.15 19.4H8.95C6.35 19.4 4.85 17.9 4.85 15.3V9.8C4.85 7.2 6.35 5.7 8.95 5.7H23.05C25.65 5.7 27.15 7.2 27.15 9.8V15.3C27.15 17.9 25.65 19.4 23.05 19.4H21.85" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(191 239) scale(4.25)"/>
+<path d="M9.65 10.65H10.6M15.52 10.65H16.48M21.4 10.65H22.35" fill="none" stroke="#636363" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(191 239) scale(4.25)"/>
+<path d="M12.4 15.05H19.6" fill="none" stroke="#636363" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(191 239) scale(4.25)"/>
+<path d="M10.7 23.8L16 27.15L21.3 23.8" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(191 239) scale(4.25)"/>
+<text x="259" y="391.56" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="400" text-anchor="middle" dominant-baseline="hanging">键盘底部留缺口，延续上一版设计。</text>
+<text x="64" y="416.44" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" text-anchor="start" dominant-baseline="hanging">浅色工具栏</text>
+<rect x="64" y="438" width="390" height="54" rx="11" fill="#F0EFF4"/>
+<path d="M11.5 7.5H23.1M5.1 16H26.9M7.7 24.5H19.3" fill="none" stroke="#636363" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(81.5 451.5) scale(0.84375)"/>
+<path d="M4 19.1C4 12.45 9.37 7.1 16 7.1S28 12.45 28 19.1" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(147.1 451.5) scale(0.84375)"/>
+<path d="M12.35 20.65C12.35 22.69 13.97 24.35 16 24.35S19.65 22.69 19.65 20.65" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(147.1 451.5) scale(0.84375)"/>
+<path d="M4.85 24.5V11.23C4.85 8.3 6.86 6.7 9.61 6.7H22.39C25.14 6.7 27.15 8.3 27.15 11.23V24.5" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(212.7 451.5) scale(0.84375)"/>
+<path d="M11.75 15.35H20.25" fill="none" stroke="#ED6E76" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(212.7 451.5) scale(0.84375)"/>
+<path d="M14.45 5.75C12 14.3 18.7 22.15 26.55 20.15C24.47 25.25 19.23 27.85 14.02 26.55C8.13 25.08 4.65 20.2 5.6 14.62C6.26 10.1 9.76 6.49 14.45 5.75Z" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(278.3 451.5) scale(0.84375)"/>
+<path d="M26.27 15.7V10.83C26.27 7.5 24.18 5.65 20.97 5.65H10.57C7.31 5.65 5.1 7.68 5.1 10.98V17.72C5.1 20.88 7.03 22.89 9.72 23.08L9.65 26.06C9.65 26.49 9.93 26.65 10.32 26.39L15.03 23.14H17.2" fill="none" stroke="#636363" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 451.5) scale(0.84375)"/>
+<path d="M11.03 18.09L14.55 10.45C14.82 9.27 15.34 9.27 15.61 10.45L19.13 18.09" fill="none" stroke="#636363" stroke-width="1.82" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 451.5) scale(0.84375)"/>
+<path d="M12.22 15.51H17.94" fill="none" stroke="#636363" stroke-width="1.69" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 451.5) scale(0.84375)"/>
+<path d="M20.42 21.86L23.03 24.3L27.74 18.99" fill="none" stroke="#237963" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 451.5) scale(0.84375)"/>
+<path d="M10.15 19.4H8.95C6.35 19.4 4.85 17.9 4.85 15.3V9.8C4.85 7.2 6.35 5.7 8.95 5.7H23.05C25.65 5.7 27.15 7.2 27.15 9.8V15.3C27.15 17.9 25.65 19.4 23.05 19.4H21.85" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(409.5 451.5) scale(0.84375)"/>
+<path d="M9.65 10.65H10.6M15.52 10.65H16.48M21.4 10.65H22.35" fill="none" stroke="#636363" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(409.5 451.5) scale(0.84375)"/>
+<path d="M12.4 15.05H19.6" fill="none" stroke="#636363" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(409.5 451.5) scale(0.84375)"/>
+<path d="M10.7 23.8L16 27.15L21.3 23.8" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(409.5 451.5) scale(0.84375)"/>
+<text x="64" y="503.44" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" text-anchor="start" dominant-baseline="hanging">深色工具栏</text>
+<rect x="64" y="525" width="390" height="54" rx="11" fill="#292B36"/>
+<path d="M11.5 7.5H23.1M5.1 16H26.9M7.7 24.5H19.3" fill="none" stroke="#EEF0F4" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(81.5 538.5) scale(0.84375)"/>
+<path d="M4 19.1C4 12.45 9.37 7.1 16 7.1S28 12.45 28 19.1" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(147.1 538.5) scale(0.84375)"/>
+<path d="M12.35 20.65C12.35 22.69 13.97 24.35 16 24.35S19.65 22.69 19.65 20.65" fill="none" stroke="#A8BFF7" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(147.1 538.5) scale(0.84375)"/>
+<path d="M4.85 24.5V11.23C4.85 8.3 6.86 6.7 9.61 6.7H22.39C25.14 6.7 27.15 8.3 27.15 11.23V24.5" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(212.7 538.5) scale(0.84375)"/>
+<path d="M11.75 15.35H20.25" fill="none" stroke="#FF909A" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(212.7 538.5) scale(0.84375)"/>
+<circle cx="291.8" cy="552" r="4.30312" fill="none" stroke="#EEF0F4" stroke-width="1.94062"/>
+<path d="M16 4.25V6.62M16 25.38V27.75M4.25 16H6.62M25.38 16H27.75M7.69 7.69L9.37 9.37M22.63 22.63L24.31 24.31M7.69 24.31L9.37 22.63M22.63 9.37L24.31 7.69" fill="none" stroke="#EEF0F4" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" transform="translate(278.3 538.5) scale(0.84375)"/>
+<path d="M26.27 15.7V10.83C26.27 7.5 24.18 5.65 20.97 5.65H10.57C7.31 5.65 5.1 7.68 5.1 10.98V17.72C5.1 20.88 7.03 22.89 9.72 23.08L9.65 26.06C9.65 26.49 9.93 26.65 10.32 26.39L15.03 23.14H17.2" fill="none" stroke="#EEF0F4" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 538.5) scale(0.84375)"/>
+<path d="M11.03 18.09L14.55 10.45C14.82 9.27 15.34 9.27 15.61 10.45L19.13 18.09" fill="none" stroke="#EEF0F4" stroke-width="1.82" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 538.5) scale(0.84375)"/>
+<path d="M12.22 15.51H17.94" fill="none" stroke="#EEF0F4" stroke-width="1.69" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 538.5) scale(0.84375)"/>
+<path d="M20.42 21.86L23.03 24.3L27.74 18.99" fill="none" stroke="#8DE0C6" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 538.5) scale(0.84375)"/>
+<path d="M10.15 19.4H8.95C6.35 19.4 4.85 17.9 4.85 15.3V9.8C4.85 7.2 6.35 5.7 8.95 5.7H23.05C25.65 5.7 27.15 7.2 27.15 9.8V15.3C27.15 17.9 25.65 19.4 23.05 19.4H21.85" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(409.5 538.5) scale(0.84375)"/>
+<path d="M9.65 10.65H10.6M15.52 10.65H16.48M21.4 10.65H22.35" fill="none" stroke="#EEF0F4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(409.5 538.5) scale(0.84375)"/>
+<path d="M12.4 15.05H19.6" fill="none" stroke="#EEF0F4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(409.5 538.5) scale(0.84375)"/>
+<path d="M10.7 23.8L16 27.15L21.3 23.8" fill="none" stroke="#A8BFF7" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(409.5 538.5) scale(0.84375)"/>
+<rect x="501" y="148" width="438" height="445" rx="22" fill="#FFFFFF" stroke="#E3E8EC"/>
+<text x="525" y="167.76" fill="#26333B" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="600" text-anchor="start" dominant-baseline="hanging">B  完整键盘</text>
+<rect x="871" y="170" width="44" height="25" rx="8" fill="#EFF3FA"/>
+<text x="893" y="175.44" fill="#506598" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" text-anchor="middle" dominant-baseline="hanging">推荐</text>
+<text x="525" y="205.68" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="400" text-anchor="start" dominant-baseline="hanging">闭合的键盘轮廓 + 独立向下折线。</text>
+<path d="M8 5.9H24C26.5 5.9 28 7.4 28 9.9V15.6C28 18.1 26.5 19.6 24 19.6H8C5.5 19.6 4 18.1 4 15.6V9.9C4 7.4 5.5 5.9 8 5.9Z" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(652 239) scale(4.25)"/>
+<path d="M9.1 10.3H9.65M13.55 10.3H14.1M17.9 10.3H18.45M22.35 10.3H22.9" fill="none" stroke="#636363" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="translate(652 239) scale(4.25)"/>
+<path d="M10.7 15.0H21.3" fill="none" stroke="#636363" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(652 239) scale(4.25)"/>
+<path d="M9.7 23.2L16 27.1L22.3 23.2" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(652 239) scale(4.25)"/>
+<text x="720" y="391.56" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="400" text-anchor="middle" dominant-baseline="hanging">键盘形状明确，蓝色折线单独表示收起。</text>
+<text x="525" y="416.44" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" text-anchor="start" dominant-baseline="hanging">浅色工具栏</text>
+<rect x="525" y="438" width="390" height="54" rx="11" fill="#F0EFF4"/>
+<path d="M11.5 7.5H23.1M5.1 16H26.9M7.7 24.5H19.3" fill="none" stroke="#636363" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(542.5 451.5) scale(0.84375)"/>
+<path d="M4 19.1C4 12.45 9.37 7.1 16 7.1S28 12.45 28 19.1" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(608.1 451.5) scale(0.84375)"/>
+<path d="M12.35 20.65C12.35 22.69 13.97 24.35 16 24.35S19.65 22.69 19.65 20.65" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(608.1 451.5) scale(0.84375)"/>
+<path d="M4.85 24.5V11.23C4.85 8.3 6.86 6.7 9.61 6.7H22.39C25.14 6.7 27.15 8.3 27.15 11.23V24.5" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(673.7 451.5) scale(0.84375)"/>
+<path d="M11.75 15.35H20.25" fill="none" stroke="#ED6E76" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(673.7 451.5) scale(0.84375)"/>
+<path d="M14.45 5.75C12 14.3 18.7 22.15 26.55 20.15C24.47 25.25 19.23 27.85 14.02 26.55C8.13 25.08 4.65 20.2 5.6 14.62C6.26 10.1 9.76 6.49 14.45 5.75Z" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(739.3 451.5) scale(0.84375)"/>
+<path d="M26.27 15.7V10.83C26.27 7.5 24.18 5.65 20.97 5.65H10.57C7.31 5.65 5.1 7.68 5.1 10.98V17.72C5.1 20.88 7.03 22.89 9.72 23.08L9.65 26.06C9.65 26.49 9.93 26.65 10.32 26.39L15.03 23.14H17.2" fill="none" stroke="#636363" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 451.5) scale(0.84375)"/>
+<path d="M11.03 18.09L14.55 10.45C14.82 9.27 15.34 9.27 15.61 10.45L19.13 18.09" fill="none" stroke="#636363" stroke-width="1.82" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 451.5) scale(0.84375)"/>
+<path d="M12.22 15.51H17.94" fill="none" stroke="#636363" stroke-width="1.69" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 451.5) scale(0.84375)"/>
+<path d="M20.42 21.86L23.03 24.3L27.74 18.99" fill="none" stroke="#237963" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 451.5) scale(0.84375)"/>
+<path d="M8 5.9H24C26.5 5.9 28 7.4 28 9.9V15.6C28 18.1 26.5 19.6 24 19.6H8C5.5 19.6 4 18.1 4 15.6V9.9C4 7.4 5.5 5.9 8 5.9Z" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(870.5 451.5) scale(0.84375)"/>
+<path d="M9.1 10.3H9.65M13.55 10.3H14.1M17.9 10.3H18.45M22.35 10.3H22.9" fill="none" stroke="#636363" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="translate(870.5 451.5) scale(0.84375)"/>
+<path d="M10.7 15.0H21.3" fill="none" stroke="#636363" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(870.5 451.5) scale(0.84375)"/>
+<path d="M9.7 23.2L16 27.1L22.3 23.2" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(870.5 451.5) scale(0.84375)"/>
+<text x="525" y="503.44" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" text-anchor="start" dominant-baseline="hanging">深色工具栏</text>
+<rect x="525" y="525" width="390" height="54" rx="11" fill="#292B36"/>
+<path d="M11.5 7.5H23.1M5.1 16H26.9M7.7 24.5H19.3" fill="none" stroke="#EEF0F4" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(542.5 538.5) scale(0.84375)"/>
+<path d="M4 19.1C4 12.45 9.37 7.1 16 7.1S28 12.45 28 19.1" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(608.1 538.5) scale(0.84375)"/>
+<path d="M12.35 20.65C12.35 22.69 13.97 24.35 16 24.35S19.65 22.69 19.65 20.65" fill="none" stroke="#A8BFF7" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(608.1 538.5) scale(0.84375)"/>
+<path d="M4.85 24.5V11.23C4.85 8.3 6.86 6.7 9.61 6.7H22.39C25.14 6.7 27.15 8.3 27.15 11.23V24.5" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(673.7 538.5) scale(0.84375)"/>
+<path d="M11.75 15.35H20.25" fill="none" stroke="#FF909A" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(673.7 538.5) scale(0.84375)"/>
+<circle cx="752.8" cy="552" r="4.30312" fill="none" stroke="#EEF0F4" stroke-width="1.94062"/>
+<path d="M16 4.25V6.62M16 25.38V27.75M4.25 16H6.62M25.38 16H27.75M7.69 7.69L9.37 9.37M22.63 22.63L24.31 24.31M7.69 24.31L9.37 22.63M22.63 9.37L24.31 7.69" fill="none" stroke="#EEF0F4" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" transform="translate(739.3 538.5) scale(0.84375)"/>
+<path d="M26.27 15.7V10.83C26.27 7.5 24.18 5.65 20.97 5.65H10.57C7.31 5.65 5.1 7.68 5.1 10.98V17.72C5.1 20.88 7.03 22.89 9.72 23.08L9.65 26.06C9.65 26.49 9.93 26.65 10.32 26.39L15.03 23.14H17.2" fill="none" stroke="#EEF0F4" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 538.5) scale(0.84375)"/>
+<path d="M11.03 18.09L14.55 10.45C14.82 9.27 15.34 9.27 15.61 10.45L19.13 18.09" fill="none" stroke="#EEF0F4" stroke-width="1.82" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 538.5) scale(0.84375)"/>
+<path d="M12.22 15.51H17.94" fill="none" stroke="#EEF0F4" stroke-width="1.69" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 538.5) scale(0.84375)"/>
+<path d="M20.42 21.86L23.03 24.3L27.74 18.99" fill="none" stroke="#8DE0C6" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 538.5) scale(0.84375)"/>
+<path d="M8 5.9H24C26.5 5.9 28 7.4 28 9.9V15.6C28 18.1 26.5 19.6 24 19.6H8C5.5 19.6 4 18.1 4 15.6V9.9C4 7.4 5.5 5.9 8 5.9Z" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(870.5 538.5) scale(0.84375)"/>
+<path d="M9.1 10.3H9.65M13.55 10.3H14.1M17.9 10.3H18.45M22.35 10.3H22.9" fill="none" stroke="#EEF0F4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="translate(870.5 538.5) scale(0.84375)"/>
+<path d="M10.7 15.0H21.3" fill="none" stroke="#EEF0F4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(870.5 538.5) scale(0.84375)"/>
+<path d="M9.7 23.2L16 27.1L22.3 23.2" fill="none" stroke="#A8BFF7" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(870.5 538.5) scale(0.84375)"/>
+<rect x="962" y="148" width="438" height="445" rx="22" fill="#FFFFFF" stroke="#E3E8EC"/>
+<text x="986" y="167.76" fill="#26333B" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="600" text-anchor="start" dominant-baseline="hanging">C  下沿折线</text>
+<text x="986" y="205.68" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="400" text-anchor="start" dominant-baseline="hanging">把向下折线融入键盘的下边缘。</text>
+<path d="M10.7 20.7H9C6.4 20.7 4.85 19.2 4.85 16.6V9.8C4.85 7.2 6.4 5.7 9 5.7H23C25.6 5.7 27.15 7.2 27.15 9.8V16.6C27.15 19.2 25.6 20.7 23 20.7H21.3" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1113 239) scale(4.25)"/>
+<path d="M9.65 10.65H10.6M15.52 10.65H16.48M21.4 10.65H22.35" fill="none" stroke="#636363" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(1113 239) scale(4.25)"/>
+<path d="M12.4 15.05H19.6" fill="none" stroke="#636363" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(1113 239) scale(4.25)"/>
+<path d="M10.7 20.7L16 26L21.3 20.7" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1113 239) scale(4.25)"/>
+<text x="1181" y="391.56" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="400" text-anchor="middle" dominant-baseline="hanging">轮廓与折线相连，形成更紧凑的一体形状。</text>
+<text x="986" y="416.44" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" text-anchor="start" dominant-baseline="hanging">浅色工具栏</text>
+<rect x="986" y="438" width="390" height="54" rx="11" fill="#F0EFF4"/>
+<path d="M11.5 7.5H23.1M5.1 16H26.9M7.7 24.5H19.3" fill="none" stroke="#636363" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(1003.5 451.5) scale(0.84375)"/>
+<path d="M4 19.1C4 12.45 9.37 7.1 16 7.1S28 12.45 28 19.1" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1069.1 451.5) scale(0.84375)"/>
+<path d="M12.35 20.65C12.35 22.69 13.97 24.35 16 24.35S19.65 22.69 19.65 20.65" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1069.1 451.5) scale(0.84375)"/>
+<path d="M4.85 24.5V11.23C4.85 8.3 6.86 6.7 9.61 6.7H22.39C25.14 6.7 27.15 8.3 27.15 11.23V24.5" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1134.7 451.5) scale(0.84375)"/>
+<path d="M11.75 15.35H20.25" fill="none" stroke="#ED6E76" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1134.7 451.5) scale(0.84375)"/>
+<path d="M14.45 5.75C12 14.3 18.7 22.15 26.55 20.15C24.47 25.25 19.23 27.85 14.02 26.55C8.13 25.08 4.65 20.2 5.6 14.62C6.26 10.1 9.76 6.49 14.45 5.75Z" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1200.3 451.5) scale(0.84375)"/>
+<path d="M26.27 15.7V10.83C26.27 7.5 24.18 5.65 20.97 5.65H10.57C7.31 5.65 5.1 7.68 5.1 10.98V17.72C5.1 20.88 7.03 22.89 9.72 23.08L9.65 26.06C9.65 26.49 9.93 26.65 10.32 26.39L15.03 23.14H17.2" fill="none" stroke="#636363" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 451.5) scale(0.84375)"/>
+<path d="M11.03 18.09L14.55 10.45C14.82 9.27 15.34 9.27 15.61 10.45L19.13 18.09" fill="none" stroke="#636363" stroke-width="1.82" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 451.5) scale(0.84375)"/>
+<path d="M12.22 15.51H17.94" fill="none" stroke="#636363" stroke-width="1.69" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 451.5) scale(0.84375)"/>
+<path d="M20.42 21.86L23.03 24.3L27.74 18.99" fill="none" stroke="#237963" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 451.5) scale(0.84375)"/>
+<path d="M10.7 20.7H9C6.4 20.7 4.85 19.2 4.85 16.6V9.8C4.85 7.2 6.4 5.7 9 5.7H23C25.6 5.7 27.15 7.2 27.15 9.8V16.6C27.15 19.2 25.6 20.7 23 20.7H21.3" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 451.5) scale(0.84375)"/>
+<path d="M9.65 10.65H10.6M15.52 10.65H16.48M21.4 10.65H22.35" fill="none" stroke="#636363" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 451.5) scale(0.84375)"/>
+<path d="M12.4 15.05H19.6" fill="none" stroke="#636363" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 451.5) scale(0.84375)"/>
+<path d="M10.7 20.7L16 26L21.3 20.7" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 451.5) scale(0.84375)"/>
+<text x="986" y="503.44" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" text-anchor="start" dominant-baseline="hanging">深色工具栏</text>
+<rect x="986" y="525" width="390" height="54" rx="11" fill="#292B36"/>
+<path d="M11.5 7.5H23.1M5.1 16H26.9M7.7 24.5H19.3" fill="none" stroke="#EEF0F4" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(1003.5 538.5) scale(0.84375)"/>
+<path d="M4 19.1C4 12.45 9.37 7.1 16 7.1S28 12.45 28 19.1" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1069.1 538.5) scale(0.84375)"/>
+<path d="M12.35 20.65C12.35 22.69 13.97 24.35 16 24.35S19.65 22.69 19.65 20.65" fill="none" stroke="#A8BFF7" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1069.1 538.5) scale(0.84375)"/>
+<path d="M4.85 24.5V11.23C4.85 8.3 6.86 6.7 9.61 6.7H22.39C25.14 6.7 27.15 8.3 27.15 11.23V24.5" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1134.7 538.5) scale(0.84375)"/>
+<path d="M11.75 15.35H20.25" fill="none" stroke="#FF909A" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1134.7 538.5) scale(0.84375)"/>
+<circle cx="1213.8" cy="552" r="4.30312" fill="none" stroke="#EEF0F4" stroke-width="1.94062"/>
+<path d="M16 4.25V6.62M16 25.38V27.75M4.25 16H6.62M25.38 16H27.75M7.69 7.69L9.37 9.37M22.63 22.63L24.31 24.31M7.69 24.31L9.37 22.63M22.63 9.37L24.31 7.69" fill="none" stroke="#EEF0F4" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" transform="translate(1200.3 538.5) scale(0.84375)"/>
+<path d="M26.27 15.7V10.83C26.27 7.5 24.18 5.65 20.97 5.65H10.57C7.31 5.65 5.1 7.68 5.1 10.98V17.72C5.1 20.88 7.03 22.89 9.72 23.08L9.65 26.06C9.65 26.49 9.93 26.65 10.32 26.39L15.03 23.14H17.2" fill="none" stroke="#EEF0F4" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 538.5) scale(0.84375)"/>
+<path d="M11.03 18.09L14.55 10.45C14.82 9.27 15.34 9.27 15.61 10.45L19.13 18.09" fill="none" stroke="#EEF0F4" stroke-width="1.82" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 538.5) scale(0.84375)"/>
+<path d="M12.22 15.51H17.94" fill="none" stroke="#EEF0F4" stroke-width="1.69" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 538.5) scale(0.84375)"/>
+<path d="M20.42 21.86L23.03 24.3L27.74 18.99" fill="none" stroke="#8DE0C6" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 538.5) scale(0.84375)"/>
+<path d="M10.7 20.7H9C6.4 20.7 4.85 19.2 4.85 16.6V9.8C4.85 7.2 6.4 5.7 9 5.7H23C25.6 5.7 27.15 7.2 27.15 9.8V16.6C27.15 19.2 25.6 20.7 23 20.7H21.3" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 538.5) scale(0.84375)"/>
+<path d="M9.65 10.65H10.6M15.52 10.65H16.48M21.4 10.65H22.35" fill="none" stroke="#EEF0F4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 538.5) scale(0.84375)"/>
+<path d="M12.4 15.05H19.6" fill="none" stroke="#EEF0F4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 538.5) scale(0.84375)"/>
+<path d="M10.7 20.7L16 26L21.3 20.7" fill="none" stroke="#A8BFF7" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 538.5) scale(0.84375)"/>
+<rect x="40" y="616" width="438" height="445" rx="22" fill="#FFFFFF" stroke="#E3E8EC"/>
+<text x="64" y="635.76" fill="#26333B" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="600" text-anchor="start" dominant-baseline="hanging">D  极简收起</text>
+<rect x="378" y="638" width="76" height="25" rx="8" fill="#EFF3FA"/>
+<text x="416" y="643.44" fill="#506598" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" text-anchor="middle" dominant-baseline="hanging">极简推荐</text>
+<text x="64" y="673.68" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="400" text-anchor="start" dominant-baseline="hanging">短横线 + 单个向下折线。</text>
+<path d="M7.4 9H24.6" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(191 707) scale(4.25)"/>
+<path d="M7.4 16.1L16 23.8L24.6 16.1" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(191 707) scale(4.25)"/>
+<text x="259" y="859.56" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="400" text-anchor="middle" dominant-baseline="hanging">减少内部细节，放在工具栏里更清爽。</text>
+<text x="64" y="884.44" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" text-anchor="start" dominant-baseline="hanging">浅色工具栏</text>
+<rect x="64" y="906" width="390" height="54" rx="11" fill="#F0EFF4"/>
+<path d="M11.5 7.5H23.1M5.1 16H26.9M7.7 24.5H19.3" fill="none" stroke="#636363" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(81.5 919.5) scale(0.84375)"/>
+<path d="M4 19.1C4 12.45 9.37 7.1 16 7.1S28 12.45 28 19.1" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(147.1 919.5) scale(0.84375)"/>
+<path d="M12.35 20.65C12.35 22.69 13.97 24.35 16 24.35S19.65 22.69 19.65 20.65" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(147.1 919.5) scale(0.84375)"/>
+<path d="M4.85 24.5V11.23C4.85 8.3 6.86 6.7 9.61 6.7H22.39C25.14 6.7 27.15 8.3 27.15 11.23V24.5" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(212.7 919.5) scale(0.84375)"/>
+<path d="M11.75 15.35H20.25" fill="none" stroke="#ED6E76" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(212.7 919.5) scale(0.84375)"/>
+<path d="M14.45 5.75C12 14.3 18.7 22.15 26.55 20.15C24.47 25.25 19.23 27.85 14.02 26.55C8.13 25.08 4.65 20.2 5.6 14.62C6.26 10.1 9.76 6.49 14.45 5.75Z" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(278.3 919.5) scale(0.84375)"/>
+<path d="M26.27 15.7V10.83C26.27 7.5 24.18 5.65 20.97 5.65H10.57C7.31 5.65 5.1 7.68 5.1 10.98V17.72C5.1 20.88 7.03 22.89 9.72 23.08L9.65 26.06C9.65 26.49 9.93 26.65 10.32 26.39L15.03 23.14H17.2" fill="none" stroke="#636363" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 919.5) scale(0.84375)"/>
+<path d="M11.03 18.09L14.55 10.45C14.82 9.27 15.34 9.27 15.61 10.45L19.13 18.09" fill="none" stroke="#636363" stroke-width="1.82" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 919.5) scale(0.84375)"/>
+<path d="M12.22 15.51H17.94" fill="none" stroke="#636363" stroke-width="1.69" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 919.5) scale(0.84375)"/>
+<path d="M20.42 21.86L23.03 24.3L27.74 18.99" fill="none" stroke="#237963" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 919.5) scale(0.84375)"/>
+<path d="M7.4 9H24.6" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(409.5 919.5) scale(0.84375)"/>
+<path d="M7.4 16.1L16 23.8L24.6 16.1" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(409.5 919.5) scale(0.84375)"/>
+<text x="64" y="971.44" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" text-anchor="start" dominant-baseline="hanging">深色工具栏</text>
+<rect x="64" y="993" width="390" height="54" rx="11" fill="#292B36"/>
+<path d="M11.5 7.5H23.1M5.1 16H26.9M7.7 24.5H19.3" fill="none" stroke="#EEF0F4" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(81.5 1006.5) scale(0.84375)"/>
+<path d="M4 19.1C4 12.45 9.37 7.1 16 7.1S28 12.45 28 19.1" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(147.1 1006.5) scale(0.84375)"/>
+<path d="M12.35 20.65C12.35 22.69 13.97 24.35 16 24.35S19.65 22.69 19.65 20.65" fill="none" stroke="#A8BFF7" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(147.1 1006.5) scale(0.84375)"/>
+<path d="M4.85 24.5V11.23C4.85 8.3 6.86 6.7 9.61 6.7H22.39C25.14 6.7 27.15 8.3 27.15 11.23V24.5" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(212.7 1006.5) scale(0.84375)"/>
+<path d="M11.75 15.35H20.25" fill="none" stroke="#FF909A" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(212.7 1006.5) scale(0.84375)"/>
+<circle cx="291.8" cy="1020" r="4.30312" fill="none" stroke="#EEF0F4" stroke-width="1.94062"/>
+<path d="M16 4.25V6.62M16 25.38V27.75M4.25 16H6.62M25.38 16H27.75M7.69 7.69L9.37 9.37M22.63 22.63L24.31 24.31M7.69 24.31L9.37 22.63M22.63 9.37L24.31 7.69" fill="none" stroke="#EEF0F4" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" transform="translate(278.3 1006.5) scale(0.84375)"/>
+<path d="M26.27 15.7V10.83C26.27 7.5 24.18 5.65 20.97 5.65H10.57C7.31 5.65 5.1 7.68 5.1 10.98V17.72C5.1 20.88 7.03 22.89 9.72 23.08L9.65 26.06C9.65 26.49 9.93 26.65 10.32 26.39L15.03 23.14H17.2" fill="none" stroke="#EEF0F4" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 1006.5) scale(0.84375)"/>
+<path d="M11.03 18.09L14.55 10.45C14.82 9.27 15.34 9.27 15.61 10.45L19.13 18.09" fill="none" stroke="#EEF0F4" stroke-width="1.82" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 1006.5) scale(0.84375)"/>
+<path d="M12.22 15.51H17.94" fill="none" stroke="#EEF0F4" stroke-width="1.69" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 1006.5) scale(0.84375)"/>
+<path d="M20.42 21.86L23.03 24.3L27.74 18.99" fill="none" stroke="#8DE0C6" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round" transform="translate(343.9 1006.5) scale(0.84375)"/>
+<path d="M7.4 9H24.6" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(409.5 1006.5) scale(0.84375)"/>
+<path d="M7.4 16.1L16 23.8L24.6 16.1" fill="none" stroke="#A8BFF7" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(409.5 1006.5) scale(0.84375)"/>
+<rect x="501" y="616" width="438" height="445" rx="22" fill="#FFFFFF" stroke="#E3E8EC"/>
+<text x="525" y="635.76" fill="#26333B" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="600" text-anchor="start" dominant-baseline="hanging">E  双折线</text>
+<text x="525" y="673.68" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="400" text-anchor="start" dominant-baseline="hanging">两道圆头折线，强调向下收起。</text>
+<path d="M8.1 7.8L16 14.6L23.9 7.8" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(652 707) scale(4.25)"/>
+<path d="M8.1 17.1L16 23.9L23.9 17.1" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(652 707) scale(4.25)"/>
+<text x="720" y="859.56" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="400" text-anchor="middle" dominant-baseline="hanging">上下两层，延续灰色主线与蓝色点缀。</text>
+<text x="525" y="884.44" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" text-anchor="start" dominant-baseline="hanging">浅色工具栏</text>
+<rect x="525" y="906" width="390" height="54" rx="11" fill="#F0EFF4"/>
+<path d="M11.5 7.5H23.1M5.1 16H26.9M7.7 24.5H19.3" fill="none" stroke="#636363" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(542.5 919.5) scale(0.84375)"/>
+<path d="M4 19.1C4 12.45 9.37 7.1 16 7.1S28 12.45 28 19.1" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(608.1 919.5) scale(0.84375)"/>
+<path d="M12.35 20.65C12.35 22.69 13.97 24.35 16 24.35S19.65 22.69 19.65 20.65" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(608.1 919.5) scale(0.84375)"/>
+<path d="M4.85 24.5V11.23C4.85 8.3 6.86 6.7 9.61 6.7H22.39C25.14 6.7 27.15 8.3 27.15 11.23V24.5" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(673.7 919.5) scale(0.84375)"/>
+<path d="M11.75 15.35H20.25" fill="none" stroke="#ED6E76" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(673.7 919.5) scale(0.84375)"/>
+<path d="M14.45 5.75C12 14.3 18.7 22.15 26.55 20.15C24.47 25.25 19.23 27.85 14.02 26.55C8.13 25.08 4.65 20.2 5.6 14.62C6.26 10.1 9.76 6.49 14.45 5.75Z" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(739.3 919.5) scale(0.84375)"/>
+<path d="M26.27 15.7V10.83C26.27 7.5 24.18 5.65 20.97 5.65H10.57C7.31 5.65 5.1 7.68 5.1 10.98V17.72C5.1 20.88 7.03 22.89 9.72 23.08L9.65 26.06C9.65 26.49 9.93 26.65 10.32 26.39L15.03 23.14H17.2" fill="none" stroke="#636363" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 919.5) scale(0.84375)"/>
+<path d="M11.03 18.09L14.55 10.45C14.82 9.27 15.34 9.27 15.61 10.45L19.13 18.09" fill="none" stroke="#636363" stroke-width="1.82" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 919.5) scale(0.84375)"/>
+<path d="M12.22 15.51H17.94" fill="none" stroke="#636363" stroke-width="1.69" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 919.5) scale(0.84375)"/>
+<path d="M20.42 21.86L23.03 24.3L27.74 18.99" fill="none" stroke="#237963" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 919.5) scale(0.84375)"/>
+<path d="M8.1 7.8L16 14.6L23.9 7.8" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(870.5 919.5) scale(0.84375)"/>
+<path d="M8.1 17.1L16 23.9L23.9 17.1" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(870.5 919.5) scale(0.84375)"/>
+<text x="525" y="971.44" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" text-anchor="start" dominant-baseline="hanging">深色工具栏</text>
+<rect x="525" y="993" width="390" height="54" rx="11" fill="#292B36"/>
+<path d="M11.5 7.5H23.1M5.1 16H26.9M7.7 24.5H19.3" fill="none" stroke="#EEF0F4" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(542.5 1006.5) scale(0.84375)"/>
+<path d="M4 19.1C4 12.45 9.37 7.1 16 7.1S28 12.45 28 19.1" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(608.1 1006.5) scale(0.84375)"/>
+<path d="M12.35 20.65C12.35 22.69 13.97 24.35 16 24.35S19.65 22.69 19.65 20.65" fill="none" stroke="#A8BFF7" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(608.1 1006.5) scale(0.84375)"/>
+<path d="M4.85 24.5V11.23C4.85 8.3 6.86 6.7 9.61 6.7H22.39C25.14 6.7 27.15 8.3 27.15 11.23V24.5" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(673.7 1006.5) scale(0.84375)"/>
+<path d="M11.75 15.35H20.25" fill="none" stroke="#FF909A" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(673.7 1006.5) scale(0.84375)"/>
+<circle cx="752.8" cy="1020" r="4.30312" fill="none" stroke="#EEF0F4" stroke-width="1.94062"/>
+<path d="M16 4.25V6.62M16 25.38V27.75M4.25 16H6.62M25.38 16H27.75M7.69 7.69L9.37 9.37M22.63 22.63L24.31 24.31M7.69 24.31L9.37 22.63M22.63 9.37L24.31 7.69" fill="none" stroke="#EEF0F4" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" transform="translate(739.3 1006.5) scale(0.84375)"/>
+<path d="M26.27 15.7V10.83C26.27 7.5 24.18 5.65 20.97 5.65H10.57C7.31 5.65 5.1 7.68 5.1 10.98V17.72C5.1 20.88 7.03 22.89 9.72 23.08L9.65 26.06C9.65 26.49 9.93 26.65 10.32 26.39L15.03 23.14H17.2" fill="none" stroke="#EEF0F4" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 1006.5) scale(0.84375)"/>
+<path d="M11.03 18.09L14.55 10.45C14.82 9.27 15.34 9.27 15.61 10.45L19.13 18.09" fill="none" stroke="#EEF0F4" stroke-width="1.82" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 1006.5) scale(0.84375)"/>
+<path d="M12.22 15.51H17.94" fill="none" stroke="#EEF0F4" stroke-width="1.69" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 1006.5) scale(0.84375)"/>
+<path d="M20.42 21.86L23.03 24.3L27.74 18.99" fill="none" stroke="#8DE0C6" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round" transform="translate(804.9 1006.5) scale(0.84375)"/>
+<path d="M8.1 7.8L16 14.6L23.9 7.8" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(870.5 1006.5) scale(0.84375)"/>
+<path d="M8.1 17.1L16 23.9L23.9 17.1" fill="none" stroke="#A8BFF7" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(870.5 1006.5) scale(0.84375)"/>
+<rect x="962" y="616" width="438" height="445" rx="22" fill="#FFFFFF" stroke="#E3E8EC"/>
+<text x="986" y="635.76" fill="#26333B" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="600" text-anchor="start" dominant-baseline="hanging">F  侧边箭头</text>
+<text x="986" y="673.68" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="400" text-anchor="start" dominant-baseline="hanging">紧凑键盘 + 右侧向下箭头。</text>
+<path d="M6.4 6.5H17.9C20.2 6.5 21.4 7.7 21.4 10V16.4C21.4 18.7 20.2 19.9 17.9 19.9H6.4C4.1 19.9 2.9 18.7 2.9 16.4V10C2.9 7.7 4.1 6.5 6.4 6.5Z" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1113 707) scale(4.25)"/>
+<path d="M7.3 11H8.15M11.75 11H12.6M16.2 11H17.05" fill="none" stroke="#636363" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1113 707) scale(4.25)"/>
+<path d="M8.4 15.9H15.9" fill="none" stroke="#636363" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(1113 707) scale(4.25)"/>
+<path d="M26 12.6V26.1M22.6 22.7L26 26.1L29.4 22.7" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1113 707) scale(4.25)"/>
+<text x="1181" y="859.56" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="400" text-anchor="middle" dominant-baseline="hanging">键盘与动作分开，箭头放到右边。</text>
+<text x="986" y="884.44" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" text-anchor="start" dominant-baseline="hanging">浅色工具栏</text>
+<rect x="986" y="906" width="390" height="54" rx="11" fill="#F0EFF4"/>
+<path d="M11.5 7.5H23.1M5.1 16H26.9M7.7 24.5H19.3" fill="none" stroke="#636363" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(1003.5 919.5) scale(0.84375)"/>
+<path d="M4 19.1C4 12.45 9.37 7.1 16 7.1S28 12.45 28 19.1" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1069.1 919.5) scale(0.84375)"/>
+<path d="M12.35 20.65C12.35 22.69 13.97 24.35 16 24.35S19.65 22.69 19.65 20.65" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1069.1 919.5) scale(0.84375)"/>
+<path d="M4.85 24.5V11.23C4.85 8.3 6.86 6.7 9.61 6.7H22.39C25.14 6.7 27.15 8.3 27.15 11.23V24.5" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1134.7 919.5) scale(0.84375)"/>
+<path d="M11.75 15.35H20.25" fill="none" stroke="#ED6E76" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1134.7 919.5) scale(0.84375)"/>
+<path d="M14.45 5.75C12 14.3 18.7 22.15 26.55 20.15C24.47 25.25 19.23 27.85 14.02 26.55C8.13 25.08 4.65 20.2 5.6 14.62C6.26 10.1 9.76 6.49 14.45 5.75Z" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1200.3 919.5) scale(0.84375)"/>
+<path d="M26.27 15.7V10.83C26.27 7.5 24.18 5.65 20.97 5.65H10.57C7.31 5.65 5.1 7.68 5.1 10.98V17.72C5.1 20.88 7.03 22.89 9.72 23.08L9.65 26.06C9.65 26.49 9.93 26.65 10.32 26.39L15.03 23.14H17.2" fill="none" stroke="#636363" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 919.5) scale(0.84375)"/>
+<path d="M11.03 18.09L14.55 10.45C14.82 9.27 15.34 9.27 15.61 10.45L19.13 18.09" fill="none" stroke="#636363" stroke-width="1.82" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 919.5) scale(0.84375)"/>
+<path d="M12.22 15.51H17.94" fill="none" stroke="#636363" stroke-width="1.69" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 919.5) scale(0.84375)"/>
+<path d="M20.42 21.86L23.03 24.3L27.74 18.99" fill="none" stroke="#237963" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 919.5) scale(0.84375)"/>
+<path d="M6.4 6.5H17.9C20.2 6.5 21.4 7.7 21.4 10V16.4C21.4 18.7 20.2 19.9 17.9 19.9H6.4C4.1 19.9 2.9 18.7 2.9 16.4V10C2.9 7.7 4.1 6.5 6.4 6.5Z" fill="none" stroke="#636363" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 919.5) scale(0.84375)"/>
+<path d="M7.3 11H8.15M11.75 11H12.6M16.2 11H17.05" fill="none" stroke="#636363" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 919.5) scale(0.84375)"/>
+<path d="M8.4 15.9H15.9" fill="none" stroke="#636363" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 919.5) scale(0.84375)"/>
+<path d="M26 12.6V26.1M22.6 22.7L26 26.1L29.4 22.7" fill="none" stroke="#506598" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 919.5) scale(0.84375)"/>
+<text x="986" y="971.44" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" text-anchor="start" dominant-baseline="hanging">深色工具栏</text>
+<rect x="986" y="993" width="390" height="54" rx="11" fill="#292B36"/>
+<path d="M11.5 7.5H23.1M5.1 16H26.9M7.7 24.5H19.3" fill="none" stroke="#EEF0F4" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(1003.5 1006.5) scale(0.84375)"/>
+<path d="M4 19.1C4 12.45 9.37 7.1 16 7.1S28 12.45 28 19.1" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1069.1 1006.5) scale(0.84375)"/>
+<path d="M12.35 20.65C12.35 22.69 13.97 24.35 16 24.35S19.65 22.69 19.65 20.65" fill="none" stroke="#A8BFF7" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1069.1 1006.5) scale(0.84375)"/>
+<path d="M4.85 24.5V11.23C4.85 8.3 6.86 6.7 9.61 6.7H22.39C25.14 6.7 27.15 8.3 27.15 11.23V24.5" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1134.7 1006.5) scale(0.84375)"/>
+<path d="M11.75 15.35H20.25" fill="none" stroke="#FF909A" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1134.7 1006.5) scale(0.84375)"/>
+<circle cx="1213.8" cy="1020" r="4.30312" fill="none" stroke="#EEF0F4" stroke-width="1.94062"/>
+<path d="M16 4.25V6.62M16 25.38V27.75M4.25 16H6.62M25.38 16H27.75M7.69 7.69L9.37 9.37M22.63 22.63L24.31 24.31M7.69 24.31L9.37 22.63M22.63 9.37L24.31 7.69" fill="none" stroke="#EEF0F4" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" transform="translate(1200.3 1006.5) scale(0.84375)"/>
+<path d="M26.27 15.7V10.83C26.27 7.5 24.18 5.65 20.97 5.65H10.57C7.31 5.65 5.1 7.68 5.1 10.98V17.72C5.1 20.88 7.03 22.89 9.72 23.08L9.65 26.06C9.65 26.49 9.93 26.65 10.32 26.39L15.03 23.14H17.2" fill="none" stroke="#EEF0F4" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 1006.5) scale(0.84375)"/>
+<path d="M11.03 18.09L14.55 10.45C14.82 9.27 15.34 9.27 15.61 10.45L19.13 18.09" fill="none" stroke="#EEF0F4" stroke-width="1.82" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 1006.5) scale(0.84375)"/>
+<path d="M12.22 15.51H17.94" fill="none" stroke="#EEF0F4" stroke-width="1.69" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 1006.5) scale(0.84375)"/>
+<path d="M20.42 21.86L23.03 24.3L27.74 18.99" fill="none" stroke="#8DE0C6" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round" transform="translate(1265.9 1006.5) scale(0.84375)"/>
+<path d="M6.4 6.5H17.9C20.2 6.5 21.4 7.7 21.4 10V16.4C21.4 18.7 20.2 19.9 17.9 19.9H6.4C4.1 19.9 2.9 18.7 2.9 16.4V10C2.9 7.7 4.1 6.5 6.4 6.5Z" fill="none" stroke="#EEF0F4" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 1006.5) scale(0.84375)"/>
+<path d="M7.3 11H8.15M11.75 11H12.6M16.2 11H17.05" fill="none" stroke="#EEF0F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 1006.5) scale(0.84375)"/>
+<path d="M8.4 15.9H15.9" fill="none" stroke="#EEF0F4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 1006.5) scale(0.84375)"/>
+<path d="M26 12.6V26.1M22.6 22.7L26 26.1L29.4 22.7" fill="none" stroke="#A8BFF7" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(1331.5 1006.5) scale(0.84375)"/>
+<text x="40" y="1092.92" fill="#506598" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="600" text-anchor="start" dominant-baseline="hanging">B：保留明确的键盘形状。    D：更简洁的收起符号。</text>
+<text x="1400" y="1095.68" fill="#66737D" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="400" text-anchor="end" dominant-baseline="hanging">点按后隐藏整个键盘；应用代码仍未修改。</text>
+</svg>

@@ -20,7 +20,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 
-internal enum class ToolbarGlyph { Menu, Emoji, Moon, Sun, Clipboard, GlossOff, GlossOn }
+internal enum class ToolbarGlyph { Menu, Emoji, Moon, Sun, Clipboard, GlossOff, GlossOn, HideKeyboard }
 
 @Composable
 internal fun ToolbarButton(glyph: ToolbarGlyph, description: String, enabled: Boolean = true, onClick: () -> Unit) {
@@ -56,6 +56,8 @@ private object ToolbarArt {
     val crossbar = softPath("M12.22 15.51H17.94")
     val off = softPath("M21.05 22.81H26.69")
     val on = softPath("M20.42 21.86L23.03 24.3L27.74 18.99")
+    val hideRule = softPath("M7.4 9H24.6")
+    val hideChevron = softPath("M7.4 16.1L16 23.8L24.6 16.1")
     val menuPen = roundStroke(2.65f)
     val outline = roundStroke(2.45f)
     val bubblePen = roundStroke(2.3f)
@@ -98,6 +100,10 @@ private fun ToolbarIcon(glyph: ToolbarGlyph, enabled: Boolean = true) {
                         drawPath(crossbar, ink, style = crossbarPen)
                         if (glyph == ToolbarGlyph.GlossOn) drawPath(on, colors.accent, style = onPen)
                         else drawPath(off, colors.subtle, style = offPen)
+                    }
+                    ToolbarGlyph.HideKeyboard -> {
+                        drawPath(hideRule, ink, style = outline)
+                        drawPath(hideChevron, blue, style = outline)
                     }
                 }
             }

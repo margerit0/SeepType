@@ -132,6 +132,7 @@ class StudyInputMethodService : InputMethodService() {
                         clipboard = clipboardState, onClipboardEnabled = clipboard::setEnabled,
                         onPasteClipboard = ::pasteClipboard, onPinClipboard = clipboard::togglePin,
                         onDeleteClipboard = clipboard::remove, onClearClipboard = clipboard::clear,
+                        onHideKeyboard = { requestHideSelf(0) },
                     )
                 }
             }

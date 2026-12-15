@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>收起键盘 · D 极简收起</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.4 9H24.6" stroke="#636363" stroke-width="2.45"/>
+    <path d="M7.4 16.1L16 23.8L24.6 16.1" stroke="#506598" stroke-width="2.45"/>
+  </g>
+</svg>
