@@ -18,6 +18,7 @@ Android 公开预览沿用 AI 语义审校，并核对固定快照、来源署�
 
 - 工具栏最右侧新增收起键盘按钮，图标为短横线与蓝色向下折线。默认和轻彩皮肤、浅深色、数字页和密码框均支持；再点输入框即可重新打开，保留正在编辑的内容。
 - 自然码和小鹤双拼在输入下一音节时保留前面完整词的候选，避免已学习的单字挤走完整词。例如自然码 `dajwh`、小鹤 `dajxh` 仍可选「大家」，再继续输入后面的音节。
+- 发行构建保留压缩和混淆，关闭代码优化后，Android 11 和 Android 15 的收起／重开回归各通过 68 项检查。Android 11 的英文候选自动化仍有两项失败，详情见发布页的验证限制。
 
 发行 APK、验证范围和校验文件见 [GitHub 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.15)，对应改动见 [PR #3](https://github.com/margerit0/SeepType/pull/3)。
 

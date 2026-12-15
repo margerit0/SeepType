@@ -10,7 +10,7 @@
 An offline pinyin keyboard that shows English glosses above the Chinese candidates.
 
 **Android 原先基于 Rime 的中文输入引擎，现已用 Rust 重写，更快且更小。**<br>
-双架构发行 APK 缩小 **42.1%**。 [查看引擎改进](#rust-引擎改进)
+Rust 重写后的首个双架构发行 APK（`preview.13`）缩小 **42.1%**。 [查看引擎改进](#rust-引擎改进)
 
 [下载 Android 预览版 0.1.0-preview.15](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.15) · [**Releases**](https://github.com/margerit0/SeepType/releases) · [跨设备剪贴板同步](#跨设备剪贴板同步) · [安装与启用](#安装) · [从源码构建](#从源码构建)
 
@@ -121,7 +121,7 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 - **词义可能有误。** 23,429 条英文义项经过 AI 语义审校和自动引擎回归，没有逐条人工复审。
 - **本版发行 APK 的真机运行仍待验证。** ARM64 测试副本的运行结果见 [Rust 引擎验证记录](docs/rust-engine-m5.md)。16 KiB 页面设备的运行也待验证。
-- **使用无障碍服务时仍需进一步验证。** Android 15 模拟器的无障碍自动交互触发了系统节点异常；关闭无障碍后的普通触控打字和收起／重开检查通过。具体范围见本版发布说明。
+- **使用无障碍服务时仍需进一步验证。** Android 11 模拟器的英文候选自动化仍有两项失败；收起／重开回归已在 Android 11 和 Android 15 上各通过 68 项检查。具体范围见本版发布说明。
 
 本版验证范围见 [preview.15 发布说明](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.15)，历次验证见[验证记录](docs/android-validation.md)。释义不对、装不上或打不了字，欢迎[提 Issue](https://github.com/margerit0/SeepType/issues)，带上机型和 Android 版本会很有帮助。
 
