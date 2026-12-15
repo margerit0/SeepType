@@ -125,8 +125,22 @@ class ImeDriver {
             if (delayMs > 0) SystemClock.sleep(delayMs)
         }
     }
-    fun candidate(chinese: String): UiObject2 = device.wait(Until.findObject(By.descContains(chinese)), 8000)
-        ?: error("Missing real Chinese candidate: $chinese")
+    fun candidate(chinese: String): UiObject2 {
+        val minimumWidth = (48 * context.resources.displayMetrics.density).toInt() - 1
+        repeat(8) {
+            val node = device.wait(Until.findObject(By.descContains(chinese)), 8000)
+                ?: error("Missing real Chinese candidate: $chinese")
+            val bounds = try { node.visibleBounds } catch (_: StaleObjectException) {
+                device.waitForIdle()
+                return@repeat
+            }
+            if (bounds.width() >= minimumWidth && bounds.height() > 0) return node
+            val strip = device.findObject(By.res("candidate_scroll"))
+                ?: error("Chinese candidate is outside the visible keyboard: $chinese")
+            strip.scroll(Direction.RIGHT, .65f)
+        }
+        error("Chinese candidate did not scroll into view: $chinese")
+    }
     fun expectText(text: String) {
         assertTrue("Expected synthetic editor content: $text", device.wait(Until.hasObject(By.res(context.packageName, "probe_text").text(text)), 8000))
     }

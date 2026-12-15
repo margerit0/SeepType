@@ -23,6 +23,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
@@ -70,6 +71,39 @@ class CandidateWidthTest {
                 }
             }
         }
+    }
+
+    @Test fun touchSurvivesCandidateRevisionRefresh() {
+        showKeyboard(390)
+        compose.runOnIdle {
+            state.value = EngineSnapshot(ready = true, generation = 1, revision = 10, input = "yishi",
+                candidates = listOf(Candidate("仪式", "ceremony")))
+            events.clear()
+        }
+        compose.onNodeWithTag("candidate_0").performTouchInput { down(center) }
+        compose.runOnIdle { state.value = state.value.copy(revision = 11) }
+        compose.onNodeWithTag("candidate_0").performTouchInput { up() }
+        compose.runOnIdle {
+            assertEquals(1, events.size)
+            assertEquals("select", events.single().getString("type"))
+            assertEquals(11, events.single().getInt("revision"))
+            assertEquals(0, events.single().getInt("index"))
+        }
+    }
+
+    @Test fun changingCandidateCancelsAnUnfinishedTouch() {
+        showKeyboard(390)
+        compose.runOnIdle {
+            state.value = EngineSnapshot(ready = true, generation = 1, revision = 10, input = "yishi",
+                candidates = listOf(Candidate("仪式", "ceremony")))
+            events.clear()
+        }
+        compose.onNodeWithTag("candidate_0").performTouchInput { down(center) }
+        compose.runOnIdle {
+            state.value = state.value.copy(revision = 11, candidates = listOf(Candidate("意识", "consciousness")))
+        }
+        compose.onNodeWithTag("candidate_0").performTouchInput { up() }
+        compose.runOnIdle { assertTrue(events.isEmpty()) }
     }
 
     @Test fun compactStripFitsShortWordsAndScrollsToLongOnes() {

@@ -471,9 +471,13 @@ private fun CandidateCard(candidate: KeyboardCandidate, state: EngineSnapshot, p
         if (prefs.haptics) view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         inspect()
     }
+    val currentSelect by rememberUpdatedState { select() }
+    val currentLongPress by rememberUpdatedState(longPress)
     Column(modifier.background(if (highlighted) colors.tint else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(11.dp))
-        .pointerInput(state.generation, state.revision, kind, index) {
-            detectTapGestures(onTap = { select() }, onLongPress = longPress)
+        // Refreshing the same candidate must not cancel a finger already down.
+        .pointerInput(state.generation, state.page, kind, index, candidate.text) {
+            detectTapGestures(onTap = { currentSelect() },
+                onLongPress = if (kind == CandidateKind.CHINESE) { offset -> currentLongPress?.invoke(offset) } else null)
         }
         .semantics(mergeDescendants = true) {
             if (kind == CandidateKind.SPELLING) text = AnnotatedString(candidate.text)
