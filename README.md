@@ -22,8 +22,10 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 ## Android Preview 15
 
-- **随时收起键盘**：点工具栏最右侧的短横线与蓝色向下折线，即可收起整个键盘；再点输入框重新打开，继续打字。默认和轻彩皮肤、浅深色、数字页和密码框均支持。
+- **随时收起键盘**：点工具栏最右侧的短横线与蓝色向下折线，即可收起整个键盘；再点输入框重新打开，继续打字。默认和轻彩皮肤、浅深色、数字页和密码框均支持。新增按钮后，普通工具栏的六个图标仍整组居中、等距排列，窄屏会自动缩小间距。
 - **双拼分段选词**：输入下一音节时，前面完整的词仍保留在候选中。例如自然码输入 `dajwh`、小鹤输入 `dajxh`，仍可选「大家」并继续输入后面的音节；已学习的单字不会把这个完整词挤走。
+
+<img src="docs/images/android-toolbar-preview15.png" width="540" alt="preview.15 工具栏实拍：设置、表情、剪贴板、浅深色、英文释义和收起键盘六个图标整组居中、等距排列。">
 
 ## Rust 引擎改进
 
@@ -121,7 +123,7 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 - **词义可能有误。** 23,429 条英文义项经过 AI 语义审校和自动引擎回归，没有逐条人工复审。
 - **本版发行 APK 的真机运行仍待验证。** ARM64 测试副本的运行结果见 [Rust 引擎验证记录](docs/rust-engine-m5.md)。16 KiB 页面设备的运行也待验证。
-- **使用无障碍服务时仍需进一步验证。** Android 11 模拟器的英文候选自动化仍有两项失败；收起／重开回归已在 Android 11 和 Android 15 上各通过 68 项检查。具体范围见本版发布说明。
+- **部分设备验证仍未通过。** Android 11 的实际输入检查，以及 Android 11 和 Android 15 的无障碍自动化仍有未通过项，运行期间系统自带键盘及系统服务也记录了异常。Android 15 最终 APK 的实际触摸检查通过；完整范围与限制见本版发布说明。
 
 本版验证范围见 [preview.15 发布说明](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.15)，历次验证见[验证记录](docs/android-validation.md)。释义不对、装不上或打不了字，欢迎[提 Issue](https://github.com/margerit0/SeepType/issues)，带上机型和 Android 版本会很有帮助。
 

@@ -98,8 +98,15 @@ class ImeDriver {
         assertTrue("Inline settings closed", device.wait(Until.gone(By.res("quick_settings")), 5000))
     }
     fun chooseScheme(name: String) {
-        val scroll = device.wait(Until.findObject(By.res("quick_settings_scroll")), 5000) ?: error("Settings scroll missing")
-        repeat(3) { if ((device.findObject(By.text(name))?.visibleBounds?.height() ?: 0) < 40) scroll.scroll(Direction.DOWN, .75f) }
+        repeat(3) {
+            // Scrolling replaces Compose accessibility nodes; resolve a fresh
+            // scroll container for each gesture instead of retaining one.
+            if ((device.findObject(By.text(name))?.visibleBounds?.height() ?: 0) < 40) {
+                val scroll = device.wait(Until.findObject(By.res("quick_settings_scroll")), 5000)
+                    ?: error("Settings scroll missing")
+                scroll.scroll(Direction.DOWN, .75f)
+            }
+        }
         (device.findObject(By.text(name)) ?: error("Scheme missing: $name")).click()
     }
     fun toggleEnglish() {

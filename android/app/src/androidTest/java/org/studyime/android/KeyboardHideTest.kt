@@ -64,6 +64,14 @@ class KeyboardHideTest {
             val density = d.context.resources.displayMetrics.density
             check("$name: hide target keeps the existing 48dp size",
                 bounds.width() >= (48*density).toInt()-1 && bounds.height() >= (48*density).toInt()-1)
+            if (others.size == 5) {
+                val buttons = (others + bounds).sortedBy { it.left }
+                check("$name: the complete six-button group remains centered",
+                    kotlin.math.abs(buttons.first().left + buttons.last().right - toolbar.left - toolbar.right) <= 2)
+                val gaps = buttons.zipWithNext { left, right -> right.left - left.right }
+                check("$name: toolbar gaps are equal and compact",
+                    gaps.max() - gaps.min() <= 2 && gaps.min() >= 0 && gaps.max() <= (6*density).toInt()+1)
+            }
         }
         fun hideAndReopen(name: String, text: String, reopenKey: String? = "g") {
             expectEditorText(text)

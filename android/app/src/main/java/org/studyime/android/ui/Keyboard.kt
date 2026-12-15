@@ -311,16 +311,22 @@ private fun IdleToolbar(state: EngineSnapshot, prefs: KeyboardPreferences, edito
             ToolbarButton(ToolbarGlyph.HideKeyboard, "收起键盘", onClick = hideKeyboard)
         }
     } else {
-        Row(toolbar.padding(horizontal = 7.dp), horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically) {
-            ToolbarButton(ToolbarGlyph.Menu, "键盘设置", onClick = settings)
-            ToolbarButton(ToolbarGlyph.Emoji, EMOJI_LABEL, enabled = editor.allowsEmoji, onClick = emoji)
-            ToolbarButton(ToolbarGlyph.Clipboard, "剪贴板历史", enabled = !editor.noPersonalization, onClick = clipboard)
-            ToolbarButton(if (colors.dark) ToolbarGlyph.Sun else ToolbarGlyph.Moon, "切换浅深色") {
-                update { it.copy(theme = if (colors.dark) "light" else "dark") }
+        BoxWithConstraints(toolbar.padding(horizontal = 7.dp)) {
+            // Center the complete six-button group, keeping every touch target
+            // at 48dp while reducing only the gaps on narrow keyboards.
+            val gap = ((maxWidth - 48.dp * 6) / 5).coerceIn(0.dp, 6.dp)
+            Row(Modifier.fillMaxSize(),
+                horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically) {
+                ToolbarButton(ToolbarGlyph.Menu, "键盘设置", onClick = settings)
+                ToolbarButton(ToolbarGlyph.Emoji, EMOJI_LABEL, enabled = editor.allowsEmoji, onClick = emoji)
+                ToolbarButton(ToolbarGlyph.Clipboard, "剪贴板历史", enabled = !editor.noPersonalization, onClick = clipboard)
+                ToolbarButton(if (colors.dark) ToolbarGlyph.Sun else ToolbarGlyph.Moon, "切换浅深色") {
+                    update { it.copy(theme = if (colors.dark) "light" else "dark") }
+                }
+                GlossBubble(prefs.showEnglish) { checked -> update { it.copy(showEnglish = checked) } }
+                ToolbarButton(ToolbarGlyph.HideKeyboard, "收起键盘", onClick = hideKeyboard)
             }
-            GlossBubble(prefs.showEnglish) { checked -> update { it.copy(showEnglish = checked) } }
-            ToolbarButton(ToolbarGlyph.HideKeyboard, "收起键盘", onClick = hideKeyboard)
         }
     }
 }
@@ -676,10 +682,14 @@ internal data class KeyCapFrame(val side: Dp, val vertical: Dp, val radius: Dp) 
 
     fun defaultFace(modifier: Modifier, pressed: Boolean, fill: () -> Color) = inset(modifier).drawWithCache {
         val corner = CornerRadius(radius.toPx())
+        // Resolve density-dependent geometry with the cached face, rather
+        // than calling Density's default methods from the draw callback.
+        val lowerShadow = Offset(0f, 1.dp.toPx())
+        val upperShadow = Offset(0f, .5.dp.toPx())
         onDrawBehind {
             if (!pressed) {
-                drawRoundRect(Color.Black.copy(alpha = .06f), topLeft = Offset(0f, 1.dp.toPx()), size = size, cornerRadius = corner)
-                drawRoundRect(Color.Black.copy(alpha = .08f), topLeft = Offset(0f, .5.dp.toPx()), size = size, cornerRadius = corner)
+                drawRoundRect(Color.Black.copy(alpha = .06f), topLeft = lowerShadow, size = size, cornerRadius = corner)
+                drawRoundRect(Color.Black.copy(alpha = .08f), topLeft = upperShadow, size = size, cornerRadius = corner)
             }
             drawRoundRect(fill(), cornerRadius = corner)
         }
