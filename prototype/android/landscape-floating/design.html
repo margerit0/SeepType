@@ -1,0 +1,253 @@
+<div id="seeptype-landscape-aligned-preview" class="viz-dotted-background" aria-label="拾词横屏键盘设计">
+  <style>
+    #seeptype-landscape-aligned-preview { color-scheme: light dark; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; padding: 12px 0; }
+    #seeptype-landscape-aligned-preview * { box-sizing: border-box; }
+    #seeptype-landscape-aligned-preview .phone {
+      --board: light-dark(#f0eff4, #292b36); --key: light-dark(#ffffff, #3c3f4e);
+      --ink: light-dark(#636363, #eef0f4); --muted-ink: light-dark(#737580, #bec0cb);
+      --accent: light-dark(#237963, #8de0c6); --tint: light-dark(#d9eee7, #364f47);
+      --line: light-dark(#e7e8ee, #454754); --app: light-dark(#f8faf8, #141c19);
+      --field: light-dark(#ffffff, #26352d); --app-ink: light-dark(#24352e, #e4eee8);
+      --gap: 27%; --half: calc((100% - var(--gap)) / 2); --home-offset: calc((100% - var(--gap)) / 15);
+      position: relative; width: 100%; height: 390px; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 20px; background: var(--app); color: var(--app-ink);
+    }
+    #seeptype-landscape-aligned-preview .phone[data-skin="default"] {
+      --board: light-dark(#e8eeea, #202d25); --key: light-dark(#ffffff, #35433a);
+      --ink: light-dark(#24352e, #e4eee8); --muted-ink: light-dark(#53665b, #b0beb4);
+      --accent: light-dark(#2d6b53, #acd5bb); --tint: light-dark(#d6e7dc, #3b5141);
+      --line: light-dark(#dce5de, #425448);
+    }
+    #seeptype-landscape-aligned-preview .app-bar { display: flex; align-items: center; gap: 12px; padding: 14px 24px; height: 64px; }
+    #seeptype-landscape-aligned-preview .brand { font-size: 14px; font-weight: 600; white-space: nowrap; }
+    #seeptype-landscape-aligned-preview .editor { flex: 1; min-width: 0; height: 38px; border: 1px solid var(--line); border-radius: 20px; background: var(--field); color: var(--app-ink); padding: 0 16px; font: inherit; font-size: 16px; }
+    #seeptype-landscape-aligned-preview .app-send { border: 0; background: transparent; color: var(--accent); padding: 8px; font-size: 18px; }
+    #seeptype-landscape-aligned-preview .message { display: inline-block; margin: 12px 24px; padding: 10px 14px; background: var(--field); border-radius: 12px; font-size: 14px; }
+    #seeptype-landscape-aligned-preview .keyboard { position: absolute; width: 88%; left: 6%; bottom: 12px; border-radius: 14px; background: var(--board); color: var(--ink); padding: 0 6px 6px; box-shadow: 0 5px 20px light-dark(#24352e24, #00000044); overflow: hidden; user-select: none; }
+    #seeptype-landscape-aligned-preview .handle { display: flex; justify-content: center; align-items: center; gap: 10px; height: 32px; width: 100%; padding: 0; border: 0; background: transparent; color: var(--muted-ink); touch-action: none; cursor: grab; }
+    #seeptype-landscape-aligned-preview .handle:active { cursor: grabbing; }
+    #seeptype-landscape-aligned-preview .handle-bar { display: block; width: 100px; height: 4px; border-radius: 4px; background: var(--muted-ink); opacity: .55; }
+    #seeptype-landscape-aligned-preview .keyboard[data-dragging="true"] .handle-bar { background: var(--accent); opacity: 1; }
+    #seeptype-landscape-aligned-preview .status { height: 56px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    #seeptype-landscape-aligned-preview .tool { width: 48px; height: 48px; border: 0; border-radius: 10px; background: transparent; color: var(--muted-ink); padding: 12px; font: inherit; font-size: 21px; }
+    #seeptype-landscape-aligned-preview .tool svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    #seeptype-landscape-aligned-preview .candidate { flex: 1; min-width: 0; height: 50px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; font: inherit; }
+    #seeptype-landscape-aligned-preview .candidate:first-child { background: var(--tint); }
+    #seeptype-landscape-aligned-preview .candidate small { font-size: 11px; color: var(--accent); }
+    #seeptype-landscape-aligned-preview .candidate span { font-size: 18px; }
+    #seeptype-landscape-aligned-preview .split-row { display: flex; height: 46px; gap: 0; }
+    #seeptype-landscape-aligned-preview .half { display: flex; flex: none; width: var(--half); }
+    #seeptype-landscape-aligned-preview .home-row .half.left { width: calc(var(--half) + var(--home-offset)); }
+    #seeptype-landscape-aligned-preview .split-gap { flex: 1; }
+    #seeptype-landscape-aligned-preview .row-tail { flex: none; width: var(--home-offset); }
+    #seeptype-landscape-aligned-preview .key { position: relative; flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 19px; display: flex; align-items: center; justify-content: center; }
+    #seeptype-landscape-aligned-preview .key::before { content: ''; position: absolute; inset: 2px; border-radius: 9px; background: var(--key); }
+    #seeptype-landscape-aligned-preview .key span { position: relative; }
+    #seeptype-landscape-aligned-preview .key[data-key="details"] svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    #seeptype-landscape-aligned-preview .key small { position: absolute; top: 4px; right: 7px; color: var(--muted-ink); font-size: 11px; }
+    #seeptype-landscape-aligned-preview .key.function { font-size: 16px; }
+    #seeptype-landscape-aligned-preview .key.function::before { background: color-mix(in srgb, var(--tint) 65%, var(--key)); }
+    #seeptype-landscape-aligned-preview .key.enter { color: light-dark(#ffffff, #203d33); font-size: 16px; }
+    #seeptype-landscape-aligned-preview .key.enter::before { background: var(--accent); }
+    #seeptype-landscape-aligned-preview .key:active::before { background: var(--tint); }
+    #seeptype-landscape-aligned-preview .home-pad { flex: .6666667; }
+    #seeptype-landscape-aligned-preview .third-pad { flex: .1; }
+    #seeptype-landscape-aligned-preview .right-delete { flex: 1.9; }
+    #seeptype-landscape-aligned-preview .bottom-row { display: flex; height: 46px; }
+    #seeptype-landscape-aligned-preview .bottom-side { display: flex; flex: 3.35; min-width: 0; }
+    #seeptype-landscape-aligned-preview .bottom-row .key { flex: 1.1; font-size: 16px; }
+    #seeptype-landscape-aligned-preview .bottom-row .key[data-key="mode"] { flex: .8; }
+    #seeptype-landscape-aligned-preview .bottom-row .space { flex: 4.5; }
+    #seeptype-landscape-aligned-preview .bottom-row .enter { flex: 1.5; }
+    #seeptype-landscape-aligned-preview .space-line { width: 46%; height: 3px; border-radius: 3px; background: var(--accent); opacity: .45; }
+    #seeptype-landscape-aligned-preview .live { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 540px) {
+      #seeptype-landscape-aligned-preview .phone { height: 390px; }
+      #seeptype-landscape-aligned-preview .keyboard { width: 96%; left: 2%; }
+      #seeptype-landscape-aligned-preview .app-bar { padding: 12px; gap: 8px; }
+      #seeptype-landscape-aligned-preview .brand { font-size: 12px; }
+      #seeptype-landscape-aligned-preview .key { font-size: 15px; }
+      #seeptype-landscape-aligned-preview .key small { top: 3px; right: 3px; font-size: 11px; }
+      #seeptype-landscape-aligned-preview .bottom-row .key { font-size: 12px; }
+      #seeptype-landscape-aligned-preview .tool { width: 44px; height: 48px; padding: 10px; }
+      #seeptype-landscape-aligned-preview .status { gap: 0; }
+      #seeptype-landscape-aligned-preview .message { margin: 10px 12px; font-size: 12px; }
+    }
+  </style>
+  <div class="phone" data-skin="soft_pop" aria-label="横屏输入场景">
+    <div class="app-bar">
+      <span class="brand">拾词</span>
+      <input class="editor" aria-label="消息输入框" placeholder="输入消息…" readonly>
+      <button class="app-send cursor-interaction" type="button" aria-label="发送消息">➤</button>
+    </div>
+    <div class="message">今天一起去公园吧。</div>
+    <div class="keyboard" aria-label="横屏悬浮键盘">
+      <button class="handle" type="button" aria-label="长按拖动键盘；方向键移动，回车居中">
+        <span class="handle-bar" aria-hidden="true"></span>
+      </button>
+      <div class="status" aria-label="工具栏与候选"></div>
+      <div class="rows" aria-label="左右分区字母键"></div>
+    </div>
+    <span class="live" role="status" aria-live="polite"></span>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById('seeptype-landscape-aligned-preview');
+      const phone = root.querySelector('.phone');
+      const board = root.querySelector('.keyboard');
+      const handle = root.querySelector('.handle');
+      const status = root.querySelector('.status');
+      const rows = root.querySelector('.rows');
+      const editor = root.querySelector('.editor');
+      const live = root.querySelector('.live');
+      const model = { skin: 'soft_pop', english: true, gap: 27 };
+      let spelling = '', committed = '', shifted = false, ascii = false;
+      let position = null, start = null, timer = null, dragging = false;
+      function restore(saved) {
+        if (saved?.modelContent?.layout !== 'reference-aligned-v2') return;
+        const content = saved.modelContent;
+        if (['soft_pop', 'default'].includes(content.skin)) model.skin = content.skin;
+        if (typeof content.english === 'boolean') model.english = content.english;
+        if (Number.isFinite(content.gap) && content.gap >= 20 && content.gap <= 34) model.gap = content.gap;
+        const stored = saved?.privateContent?.position;
+        position = stored && Number.isFinite(stored.x) && Number.isFinite(stored.y) ? stored : null;
+      }
+      restore(window.openai?.widgetState);
+      const marks = '1234567890!@#￥%&*（）～/-_:;？';
+      const letters = 'qwertyuiopasdfghjklzxcvbnm';
+      const icons = {
+        menu: '<path d="M5 5h10M3 12h18M5 19h10"/>',
+        emoji: '<path d="M3 13a9 9 0 1 1 18 0M9 16c1 4 5 4 6 0"/>',
+        clipboard: '<path d="M7 4h10M6 3H4v18m14-18h2v18M8 9h8"/>',
+        theme: '<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/>',
+        english: '<path d="M20 12V4H4v14h4v3l5-3M8 12l3-6 3 6M9 10h4m5 8 2 2 3-4"/>',
+        hide: '<path d="M4 6h16M6 12l6 6 6-6"/>'
+      };
+      function persist() {
+        window.openai?.setWidgetState({ modelContent: { layout: 'reference-aligned-v2', skin: model.skin, english: model.english, gap: model.gap }, privateContent: { position } }).catch(() => {});
+      }
+      function clampPosition(x, y) {
+        return { x: Math.max(6, Math.min(x, phone.clientWidth - board.offsetWidth - 6)), y: Math.max(6, Math.min(y, phone.clientHeight - board.offsetHeight - 6)) };
+      }
+      function place() {
+        if (!position) { board.style.left = ''; board.style.top = ''; board.style.bottom = ''; return; }
+        position = clampPosition(position.x, position.y);
+        board.style.left = position.x + 'px'; board.style.top = position.y + 'px'; board.style.bottom = 'auto';
+      }
+      function keyButton(id, label, options = {}) {
+        const button = document.createElement('button');
+        button.type = 'button'; button.className = 'key cursor-interaction' + (options.function ? ' function' : '') + (id === 'enter' ? ' enter' : '') + (id === 'space' ? ' space' : '');
+        button.dataset.key = options.tag || id; button.setAttribute('aria-label', options.spoken || label || id);
+        const text = document.createElement('span'); text.textContent = label; button.append(text);
+        if (id === 'details') text.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15M12 6C9 4 5 4 2 5v14c3-1 7-1 10 2 3-3 7-3 10-2V5c-3-1-7-1-10 1Z"/></svg>';
+        if (options.secondary) { const mark = document.createElement('small'); mark.textContent = options.secondary; button.append(mark); }
+        if (id === 'space') { text.className = 'space-line'; text.setAttribute('aria-hidden', 'true'); }
+        button.addEventListener('click', () => activate(id));
+        return button;
+      }
+      function activate(id) {
+        if (id === 'shift') shifted = !shifted;
+        else if (id === 'details') live.textContent = '查看当前候选词详情';
+        else if (id === 'mode') ascii = !ascii;
+        else if (id === 'delete') { if (spelling) spelling = spelling.slice(0, -1); else committed = committed.slice(0, -1); }
+        else if (id === 'space' || id === 'enter') { committed += spelling + (id === 'space' ? ' ' : ''); spelling = ''; }
+        else if (id === 'comma' || id === 'period') committed += id === 'comma' ? '，' : '。';
+        else if (/^[a-z]$/.test(id)) spelling += shifted ? id.toUpperCase() : id;
+        render();
+      }
+      function renderStatus() {
+        status.replaceChildren();
+        if (spelling.toLowerCase() === 'nihao' && !ascii) {
+          [['你好', 'hello'], ['你号', ''], ['拟好', '']].forEach(([chinese, english]) => {
+            const button = document.createElement('button'); button.type = 'button'; button.className = 'candidate cursor-interaction';
+            if (model.english) { const small = document.createElement('small'); small.textContent = english || ' '; button.append(small); }
+            const label = document.createElement('span'); label.textContent = chinese; button.append(label);
+            button.addEventListener('click', () => { committed += chinese; spelling = ''; render(); }); status.append(button);
+          });
+          return;
+        }
+        [['menu', '键盘设置'], ['emoji', '表情符号'], ['clipboard', '剪贴板历史'], ['theme', '切换浅深色'], ['english', '显示英文释义'], ['hide', '收起键盘']].forEach(([id, label]) => {
+          const button = document.createElement('button'); button.type = 'button'; button.className = 'tool cursor-interaction'; button.setAttribute('aria-label', label);
+          button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + icons[id] + '</svg>';
+          button.addEventListener('click', () => {
+            if (id === 'theme') phone.style.colorScheme = phone.style.colorScheme === 'dark' ? 'light' : 'dark';
+            else if (id === 'english') { model.english = !model.english; render(); persist(); }
+            else if (id === 'hide') { board.hidden = true; live.textContent = '键盘已收起，点击输入框重新打开'; }
+            else live.textContent = label;
+          }); status.append(button);
+        });
+      }
+      function render() {
+        phone.dataset.skin = model.skin; phone.style.setProperty('--gap', model.gap + '%');
+        editor.value = committed + spelling; rows.replaceChildren();
+        [['qwert', 'yuiop'], ['asdfg', 'ghjkl'], ['^zxcv', 'bnm<']].forEach(([left, right], index) => {
+          const row = document.createElement('div'); row.className = 'split-row' + (index === 1 ? ' home-row' : '');
+          [left, right].forEach((group, side) => {
+            if (side) { const gap = document.createElement('div'); gap.className = 'split-gap'; row.append(gap); }
+            const half = document.createElement('div'); half.className = 'half ' + (side ? 'right' : 'left');
+            if ((index === 1 && side === 0) || (index === 2 && side === 1)) {
+              const pad = document.createElement('span'); pad.className = index === 1 ? 'home-pad' : 'third-pad'; half.append(pad);
+            }
+            Array.from(group).forEach(char => {
+              if (char === '^') half.append(keyButton('shift', '⇧', { function: true, spoken: '切换大小写' }));
+              else if (char === '<') { const button = keyButton('delete', '⌫', { function: true, spoken: '删除' }); button.classList.add('right-delete'); half.append(button); }
+              else half.append(keyButton(char, char.toUpperCase(), { secondary: marks[letters.indexOf(char)], tag: index === 1 && side === 1 && char === 'g' ? 'g_right' : char }));
+            });
+            row.append(half);
+          });
+          if (index === 1) { const tail = document.createElement('span'); tail.className = 'row-tail'; row.append(tail); }
+          rows.append(row);
+        });
+        const bottom = document.createElement('div'); bottom.className = 'bottom-row';
+        const left = document.createElement('div'), right = document.createElement('div');
+        left.className = right.className = 'bottom-side';
+        function bottomKey(id, label) {
+          return keyButton(id, label, { function: ['details', 'page', 'mode'].includes(id), spoken: id === 'details' ? '查看当前候选词详情' : id === 'space' ? '空格' : id === 'mode' ? '切换中英文' : label });
+        }
+        [['details', ''], ['page', '123'], ['comma', '，']].forEach(([id, label]) => left.append(bottomKey(id, label)));
+        [['period', '。'], ['mode', ascii ? '英' : phone.clientWidth < 540 ? '中' : '中/英'], ['enter', '发送']].forEach(([id, label]) => right.append(bottomKey(id, label)));
+        bottom.append(left, bottomKey('space', ''), right);
+        rows.append(bottom); renderStatus(); place();
+      }
+      handle.addEventListener('pointerdown', event => {
+        if (event.button !== 0) return;
+        const rect = board.getBoundingClientRect(), bounds = phone.getBoundingClientRect();
+        start = { pointer: event.pointerId, x: event.clientX, y: event.clientY, bx: rect.left - bounds.left, by: rect.top - bounds.top };
+        handle.setPointerCapture(event.pointerId);
+        timer = setTimeout(() => { dragging = true; board.dataset.dragging = 'true'; live.textContent = '可拖动键盘'; }, 450);
+      });
+      handle.addEventListener('pointermove', event => {
+        if (!start || event.pointerId !== start.pointer) return;
+        const dx = event.clientX - start.x, dy = event.clientY - start.y;
+        if (!dragging && Math.hypot(dx, dy) > 8) { clearTimeout(timer); start = null; return; }
+        if (dragging) { position = clampPosition(start.bx + dx, start.by + dy); place(); }
+      });
+      function finishDrag() {
+        clearTimeout(timer); if (dragging) { persist(); live.textContent = '键盘位置已保留'; }
+        dragging = false; start = null; board.dataset.dragging = 'false';
+      }
+      handle.addEventListener('pointerup', finishDrag); handle.addEventListener('pointercancel', finishDrag);
+      handle.addEventListener('keydown', event => {
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+          const rect = board.getBoundingClientRect(), bounds = phone.getBoundingClientRect();
+          position = clampPosition(rect.left - bounds.left + (event.key === 'ArrowLeft' ? -12 : event.key === 'ArrowRight' ? 12 : 0), rect.top - bounds.top + (event.key === 'ArrowUp' ? -12 : event.key === 'ArrowDown' ? 12 : 0));
+          place(); persist(); event.preventDefault();
+        } else if (event.key === 'Enter') { position = null; place(); persist(); }
+      });
+      editor.addEventListener('click', () => { board.hidden = false; place(); });
+      root.querySelector('.app-send').addEventListener('click', () => { committed = ''; spelling = ''; render(); });
+      window.addEventListener('openai:set_globals', event => {
+        const snapshot = event.detail?.globals?.widgetState;
+        restore(snapshot); render();
+      });
+      new ResizeObserver(() => { render(); }).observe(phone);
+      render();
+      if (globalThis.Tweak) {
+        const tweak = new Tweak({ container: board, onChange: () => { render(); persist(); } });
+        tweak.addSelect(model, 'skin', { label: '皮肤', options: [{ label: '柔彩', value: 'soft_pop' }, { label: '清浅绿', value: 'default' }] });
+        tweak.addSlider(model, 'gap', { label: '中间留白', min: 20, max: 34, step: 1, unit: '%' });
+        tweak.addToggle(model, 'english', { label: '英文释义' });
+      }
+    })();
+  </script>
+</div>

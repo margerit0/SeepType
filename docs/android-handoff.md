@@ -1,5 +1,46 @@
 # 拾词 Android：开发预览接续
 
+更新于 2026-12-16（Asia/Shanghai）。本节是当前交接；后面的 2026-11-11／20 材料保留为历史记录，其旧任务、授权描述和设备命令不作为当前执行计划。
+
+## 2026-12-16 横屏布局接续
+
+当前工作区已实现悬浮分区横屏，并完成最新修正：只保留拖动横线，去掉额外“符”键，恢复左侧详情键，收窄中英文键并移到空格右侧，通过等宽左右分组使长空格严格居中。布局、最新实拍和 [SeepType-landscape-centered-20261216-api35.apk](../.cache/landscape-floating/20261216-02/delivery/SeepType-landscape-centered-20261216-api35.apk) 见[横屏记录](android-landscape.md)；APK SHA-256 `5ec731f5d9aaf11b6bdfd179c337677f4cfa40f3fae36ed507da49ac21f3b7e1`。
+
+最终工作区 APK 在 API35 通过 158 项横屏检查、7 项候选栏回归、14 项单元测试、Debug / Release lint，以及新独占设备的 30/30 轮普通输入、210 个阶段。输入法 PID 一致，无运行时异常。四个 AVD、专用 ADB 5113–5116 与已记录后台进程已退出，详见 `.cache/landscape-floating/20261216-02/REPORT.md`、`cleanup-verification.json` 和 `delivery/MANIFEST.json`。
+
+这是本次源码改动的开发安装包，已发布 preview.15 冻结 APK、标签和历史失败证据仍保留。此前英文配对／整体无障碍自动化继续按下面的原范围单独调查；横屏通过不替代其验收。
+
+## 当前测试范围
+
+用户已决定后续使用 **Android 15 / API35** 测试，Android 11 / API30 退出测试矩阵，不再作为验收门槛或排查下一步。已有 API30 失败报告保留为历史证据，不改写为通过。这项决定调整测试范围，不改变 APK 的 `minSdk`。
+
+当前工作目录为 `D:\SeepType-public`，基线提交 `4ee2167e4025e42881f8ca5d7921dffbbe8d3206`，已发布标签 `android-v0.1.0-preview.15`。此次继续调查与回归，不移动标签，不重新发布。保留六按钮工具栏整组居中行为。
+
+先读取根 [AGENTS.md](../AGENTS.md) 和本地当前 [下一步计划](../.cache/preview15-release/handoff/NEXT.md)。本地交接入口为 `.cache/preview15-release/handoff/START-PROMPT.txt`、`CONTEXT.md` 和 `NEXT.md`；冻结发行材料仍由同目录 `MANIFEST.json` 标识。`.cache` 不随 Git clone 自动复制，换工作目录时需另外取得这些证据。
+
+## 最新验证与待办
+
+| 范围 | 当前结果 | 证据 |
+| --- | --- | --- |
+| preview.15 冻结正式 APK，API35 普通触摸输入 | 30/30 轮、210 个业务阶段通过；无运行时异常，输入法进程未重启 | [.cache/p15-api35/20261215-144543Z/REPORT.md](../.cache/p15-api35/20261215-144543Z/REPORT.md) |
+| 每轮新编辑器的启动时序 | 被动等待新窗口获得焦点后再点击；文字、PID、显隐、无障碍及生命周期断言保留 | 同目录 `controller-provenance.json` 和窗口切换对照 |
+| API35 无障碍自动化 | KeyboardHide 单轮 82 项通过；英文配对运行仍有框架读取异常，整体未完成验收 | [.cache/preview15-investigation/20261215-085211Z/REPORT.md](../.cache/preview15-investigation/20261215-085211Z/REPORT.md) |
+| API30 调查 | 已退出后续任务，原始失败记录归档保留 | `.cache/p15-nojni/20261215-130856Z` 等历史目录 |
+
+冻结正式 APK 为 `.cache/preview15-release/handoff/baseline/StudyIME-0.1.0-preview.15-arm64-x86_64.apk`，SHA-256 `b7eac89ffe0675fc0f2f51bf40c708a6e13db450e68d8831a706975f57a3b20c`。30 轮结果来自一个 API35 x86_64 模拟器、默认浅色皮肤和独立普通编辑器；其他皮肤、输入场景、真机及无障碍自动化分别记录验证状态。
+
+下一步优先继续 **API35 英文配对无障碍自动化** 的首个异常调查，再补受影响的键盘与输入回归。业务改动后，在新的独占 API35 环境中重跑普通触摸流程，使用已核验的被动编辑器及窗口就绪等待；已有通过记录不需要仅因文档改动重跑。
+
+## 当前设备入口与清理
+
+`tools/android/emulator.py`、`tools/android/acceptance.py` 和根目录 `启动安卓验收.cmd` 仍硬编码 API30，暂不用于新测试。需要恢复这些入口时先迁移默认设备到 API35；当前使用最新 API35 调查目录中的专用脚本派生新运行。
+
+不要原地执行会覆盖既有目录的历史脚本。新运行复制并适配 `.cache/p15-api35/20261215-144543Z` 中的 `launch.py`、`server.py`、`run_control.py` 和清理脚本，在 D 盘创建唯一输出目录；启动时明确传入 `--api 35` 和 API35 `--image-dir`，核对 `ro.build.version.sdk=35`、fingerprint 及已安装 APK 摘要。API35 镜像已有本地副本：`D:\StudyIME-Android-Cache\sdk\system-images\android-35\default\x86_64`。
+
+AVD、Android 临时目录和大体积产物使用 D 盘；启动前重新检查空间。记录独占 AVD、ADB 序列号、服务端口及后台进程标识，结束前定向关闭并核验退出，详见根 AGENTS.md。上一轮两个 AVD、专用 ADB 5098 和日志进程均已退出；其旧 PID／序列号不能用于关闭当前不明归属的实例。共享 Ubuntu-24.04 因其他任务使用而保留。
+
+## 2026-11-11／20 历史交接
+
 更新于 2026-11-11。完整产品范围见 [安卓计划](android-plan.md)，实际构建、报告与限制见 [验证记录](android-validation.md)，构建命令见 [Android README](../android/README.md)。
 
 当前已实现 Kotlin／Compose 界面＋Rust 会话核心＋固定 Rime／Lua，并完成本次 P0–P3 的模拟器范围及开发预览材料。P0／P1 检查点为 `b5fa54f`；后续源码提交与交付目录由 `.cache/android/delivery-latest.json` 标识。P4 的性能目标尚未全部达到，真机等项目也仍待补验；不要重新从空工程开始。用户已允许在合适时提交，所有提交保持在现有 Android 分支。
@@ -8,7 +49,7 @@
 
 **2026-11-20 · Android 词库同步：** 已导入 Windows 分支 `1977d31` 的已接入开发快照：13,137 条英文开发记录，包含按读音匹配默认释义的运行逻辑。来源及复建见 [快照说明](../data/lexicon-expansion/android-runtime/README.md)。资源版本 `9efd4fb487a254b47f31` 已组装进 Debug 和 Release APK，并逐字节核对词典及 Lua；Android API 30 x86_64 模拟器实际通过 702 条三方案词库用例和 36 项引擎／会话检查。随后已将带相同词库的 Release APK 重建为 `0.1.0-preview.3`（`versionCode=3`），以实际 APK 清单为准。未在真机安装。下文的 200 条词库和原 APK 摘要属于历史验收构建，不代表当前源码。
 
-## 工作目录与授权
+### 历史工作目录与授权
 
 | 用途 | 目录 | 分支 |
 | --- | --- | --- |
@@ -25,7 +66,7 @@ git status --short --branch
 git log -5 --oneline
 ```
 
-## 当前能力与验证断点
+### 历史能力与验证断点
 
 - 已实现 26 键、全拼／自然码／小鹤双拼、中英文／数字／符号、删除、空格和编辑器动作；设置与启用引导齐全。
 - 原生双行候选、展开／翻页、完整释义、浅深色、字号与高度、按压反馈、大字号与横屏已实现。候选第一次出现保持窗口高度，避免快速触摸因重布局丢失。
@@ -38,7 +79,7 @@ git log -5 --oneline
 
 最终交付必须由当前源码与实际安装 APK 的报告共同支持。`.cache/android/evidence/history` 保留旧报告与失败尝试；不要把它们改成当前通过结果。`.cache/android/assembly-debug.json`、`assembly-release.json` 绑定源码、生成资源、原生库与构建日志；`package_preview.py` 会拒绝不匹配的报告、截图或录像。
 
-## 已确认的产品约定
+### 已确认的产品约定
 
 1. 候选英文在上、中文在下。点任何一行都提交中文；拼音输入中按回车或空格原样提交拼写；长按／释义按钮只打开面板，明确点击“输入英文”才提交英文。
 2. 英文值由 Lua／Rime 在提交前重新核验。仅整段组合且光标在末尾可输入英文；缺词、部分组合、过期动作和关闭英文显示时拒绝，并保留正常输入。
@@ -49,7 +90,7 @@ git log -5 --oneline
 
 参考：[说明](../prototype/android/README.md)、[可操作示意](../prototype/android/index.html)、[浅色](../prototype/android/light.png)、[深色](../prototype/android/dark.png)。网页参考不能充当 Android 运行结果。
 
-## 源码与工具入口
+### 历史源码与工具入口
 
 | 内容 | 入口 |
 | --- | --- |
@@ -65,7 +106,7 @@ git log -5 --oneline
 
 Rime 固定为 `1c23358157934bd6e6d6981f0c0164f05393b497`，librime-lua 为 `e3912a4b3ac2c202d89face3fef3d41eb1d7fcd6`。Android 使用 NDK 编译并携带 `Memory::OnCommit` 暂停中文学习补丁，不能替换成 Windows DLL 或另一任务的用户词典。
 
-## 交付与下一步
+### 历史交付与下一步
 
 1. 先读取验证记录和 `.cache/android/delivery-latest.json`，核对当前源码及 APK 摘要；已有功能、图像和录像证据不因切换聊天而失效。
 2. 下一轮重点是候选 p95 和新进程启动性能：先对资源逐文件校验、引擎初始化及 Compose／模拟器调度做分段分析，使用相同设备与输入序列比较，保留未达标样本。交付脚本 `tools/android/package_preview.py` 会把实际性能状态写入清单。

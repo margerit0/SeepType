@@ -81,7 +81,15 @@ python -X utf8 tools/android/verify_artifact.py --apk android/app/build/outputs/
 
 ## 模拟器和验证
 
-**Windows 手动交互验收：** 在仓库根目录双击 `启动安卓验收.cmd`，打开本地验收面板和真实 APK 的可操作手机窗口。支持输入场景、设置、窄屏／横屏、截图和录像，详见 [一键验收说明](../docs/android-acceptance.md)。
+横屏悬浮键盘的长空格已居中，中英文键保持窄宽度并移到右侧；底排左侧保留候选词详情键，拖动条只显示横线。当前开发安装包、实拍和 API35 验证见[横屏布局记录](../docs/android-landscape.md)。
+
+后续测试基线为 **Android 15 / API35**，Android 11 / API30 已退出测试矩阵。当前 `preview.15` 冻结正式 APK 的 30 轮普通触摸输入通过；无障碍自动化仍需单独验证。当前设备入口、窗口就绪等待和下一步任务见 [Android 交接](../docs/android-handoff.md)。
+
+`tools/android/emulator.py`、`tools/android/acceptance.py` 和 `启动安卓验收.cmd` 仍默认 API30，暂不用于新测试；需要使用时先迁移到 API35 并核验设备身份。当前从最新 API35 调查脚本派生独占运行，数据与临时目录使用 D 盘，结束前按根 AGENTS.md 关闭实例。
+
+以下为历史 API30 验证命令和结果，保留用于理解已有工具，不作为新运行入口。
+
+**历史 Windows 手动交互验收：** `启动安卓验收.cmd` 提供本地验收面板和真实 APK 的可操作手机窗口。支持输入场景、设置、窄屏／横屏、截图和录像，历史范围详见 [一键验收说明](../docs/android-acceptance.md)。
 
 本机使用已有 WSL2 / KVM 运行无窗口 AOSP Android 11 x86_64 模拟器，AVD 和系统镜像也在专用 D 盘缓存。以 `devices -l` 的实际序列号为准；本次 Windows ADB 使用 `127.0.0.1:5555`，脚本缺省值仍为 `emulator-5554`：
 

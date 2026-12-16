@@ -2,6 +2,7 @@
 package org.studyime.android.ui
 
 import android.provider.Settings
+import android.graphics.Rect
 import android.os.SystemClock
 import android.view.HapticFeedbackConstants
 import android.view.View
@@ -20,8 +21,6 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -97,6 +96,9 @@ fun StudyKeyboard(
     onPasteClipboard: (String, Long) -> Unit, onPinClipboard: (String) -> Unit,
     onDeleteClipboard: (String) -> Unit, onClearClipboard: () -> Unit,
     onHideKeyboard: () -> Unit,
+    floatingPosition: FloatingKeyboardPosition = FloatingKeyboardPosition(),
+    onFloatingPositionChange: (FloatingKeyboardPosition) -> Unit = {},
+    onFloatingBoundsChange: (Rect?) -> Unit = {},
 ) {
     val compositionStarted = SystemClock.elapsedRealtimeNanos()
     val colors = LocalStudyColors.current
@@ -181,9 +183,8 @@ fun StudyKeyboard(
         shift, prefs.theme, prefs.skin, prefs.showEnglish) {
         announceImeSubtree(view, accessibility)
     }
-    val keyHeight = maxOf(if (landscape) 40f else 48f, (if (landscape) 42f else 52f) * prefs.keyHeight,
+    val preferredKeyHeight = maxOf(if (landscape) 40f else 48f, (if (landscape) 42f else 52f) * prefs.keyHeight,
         24f * density.fontScale * prefs.textScale + 10f).dp
-    val keyRowsHeight = keyHeight * 4
     // Keep the same height while idle, composing, switching skins or hiding
     // English. First-candidate delivery must never move a finger's target.
     val statusHeight = maxOf(60f, 39f * density.fontScale * prefs.textScale + 12f).dp
@@ -197,75 +198,66 @@ fun StudyKeyboard(
         if (state.target != null) send(event("dismiss"))
     }
 
-    Column(Modifier.fillMaxWidth().background(colors.board).navigationBarsPadding().drawWithContent {
-        drawContent()
-        InputMetrics.frame(state.generation, state.revision, state.ready && !state.error)
-    }
-        .semantics { testTagsAsResourceId = true }.testTag("study_keyboard")) {
-        val keys: @Composable (Modifier) -> Unit = { modifier ->
-            when {
-                clipboardShowing -> ClipboardPanel(clipboard, modifier.height(keyRowsHeight), active, onClipboardEnabled,
-                    onPaste = { id -> onPasteClipboard(id, state.generation); clipboardOpen = false },
-                    onPinClipboard, onDeleteClipboard, onClearClipboard, close = { clipboardOpen = false })
-                quickSettings -> QuickSettings(prefs, update, state.input.isNotEmpty(), editor.sensitive,
-                    modifier.height(keyRowsHeight), close = { quickSettings = false }, allSettings = {
-                        quickSettings = false
-                        onSettings()
-                    })
-                expanded && hasCandidates -> ExpandedCandidates(candidates, state, prefs, send,
-                    modifier.height(keyRowsHeight), openSettings) { expanded = false }
-                // Never reuse the preceding editor's key faces or pressed state
-                // when the IME window survives an input connection change.
-                else -> key(state.generation) {
-                    KeyboardRows(page, shift, state.generation, active, state.asciiMode, state.input.isNotEmpty(),
-                        canInspect = !editor.sensitive && state.highlighted in state.candidates.indices,
-                        effectivePrefs, editor, keyHeight, modifier, onKey, onLongKey, onSwitchIme)
+    val board: @Composable (Dp?) -> Unit = { availableHeight ->
+        val keyHeight = if (availableHeight == null) preferredKeyHeight
+            else minOf(preferredKeyHeight, ((availableHeight - statusHeight - 6.dp) / 4).coerceAtLeast(1.dp))
+        val keyRowsHeight = keyHeight * 4
+        val boardModifier = Modifier.fillMaxWidth().background(colors.board).let { if (landscape) it else it.navigationBarsPadding() }
+        Column(boardModifier.drawWithContent {
+            drawContent()
+            InputMetrics.frame(state.generation, state.revision, state.ready && !state.error)
+        }
+            .semantics { testTagsAsResourceId = true }.testTag("study_keyboard")) {
+            val keys: @Composable (Modifier) -> Unit = { modifier ->
+                when {
+                    clipboardShowing -> ClipboardPanel(clipboard, modifier.height(keyRowsHeight), active, onClipboardEnabled,
+                        onPaste = { id -> onPasteClipboard(id, state.generation); clipboardOpen = false },
+                        onPinClipboard, onDeleteClipboard, onClearClipboard, close = { clipboardOpen = false })
+                    quickSettings -> QuickSettings(prefs, update, state.input.isNotEmpty(), editor.sensitive,
+                        modifier.height(keyRowsHeight), close = { quickSettings = false }, allSettings = {
+                            quickSettings = false
+                            onSettings()
+                        })
+                    expanded && hasCandidates -> ExpandedCandidates(candidates, state, prefs, send,
+                        modifier.height(keyRowsHeight), openSettings) { expanded = false }
+                    // Never reuse the preceding editor's key faces or pressed state
+                    // when the IME window survives an input connection change.
+                    else -> key(state.generation) {
+                        KeyboardRows(page, shift, state.generation, active, state.asciiMode, state.input.isNotEmpty(),
+                            canInspect = !editor.sensitive && state.highlighted in state.candidates.indices,
+                            effectivePrefs, editor, keyHeight, modifier, onKey, onLongKey, onSwitchIme, split = landscape)
+                    }
                 }
             }
-        }
 
-        if (emojiShowing) {
-            EmojiPanel(if (landscape) 60.dp else statusHeight, keyRowsHeight, landscape,
-                onClose = { emojiOpen = false }, onPick = { onPickEmoji(it, state.generation) })
-        } else if (landscape) {
-            IdleToolbar(state, prefs, editor, update, openSettings, openClipboard, openEmoji, onRetry, onHideKeyboard,
-                Modifier.fillMaxWidth().height(60.dp))
-            val row = Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 3.dp)
-            if (clipboardShowing) keys(row)
-            else Row(row, verticalAlignment = Alignment.Bottom) {
-                Column(Modifier.widthIn(max = 270.dp).weight(.34f).height(keyRowsHeight).padding(end = 7.dp)) {
-                    if (active && hasCandidates) {
-                        LazyColumn(Modifier.weight(1f)) {
-                            items(candidates) { candidate ->
-                                CandidateCard(candidate, state, prefs, send, Modifier.fillMaxWidth())
-                            }
-                        }
-                        if (state.candidates.isNotEmpty()) Paging(state, send, Modifier.fillMaxWidth())
-                    } else ReadyHint(state, editor, onRetry, Modifier.weight(1f))
+            if (emojiShowing) {
+                EmojiPanel(statusHeight, keyRowsHeight, landscape,
+                    onClose = { emojiOpen = false }, onPick = { onPickEmoji(it, state.generation) })
+            } else {
+                Box(Modifier.fillMaxWidth().height(statusHeight).testTag("keyboard_status")) {
+                    if (hasCandidates && !quickSettings && !clipboardShowing) {
+                        CandidateStrip(candidates, state, effectivePrefs, send, expanded, openSettings,
+                            openEmoji.takeIf { expanded && active && editor.allowsEmoji }) { expanded = !expanded }
+                    } else IdleToolbar(state, prefs, editor, update, openSettings, openClipboard, openEmoji, onRetry, onHideKeyboard, Modifier.fillMaxSize())
                 }
-                keys(Modifier.weight(.66f))
+                keys(Modifier.fillMaxWidth().padding(horizontal = 4.dp))
             }
-        } else {
-            Box(Modifier.fillMaxWidth().height(statusHeight).testTag("keyboard_status")) {
-                if (hasCandidates && !quickSettings && !clipboardShowing) {
-                    CandidateStrip(candidates, state, effectivePrefs, send, expanded, openSettings,
-                        openEmoji.takeIf { expanded && active && editor.allowsEmoji }) { expanded = !expanded }
-                } else IdleToolbar(state, prefs, editor, update, openSettings, openClipboard, openEmoji, onRetry, onHideKeyboard, Modifier.fillMaxSize())
+            Spacer(Modifier.height(if (landscape) 6.dp else 7.dp))
+            state.target?.takeUnless { emojiShowing }?.let { target ->
+                val screen = configuration.screenHeightDp.dp
+                val boardHeight = keyRowsHeight + statusHeight + if (landscape) 38.dp else 7.dp
+                val nav = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+                val room = screen - boardHeight - nav - 18.dp
+                // Above the candidate strip in portrait; on short windows allow
+                // overlap rather than losing the actions or resizing any keys.
+                val height = minOf(430.dp, maxOf(1.dp, screen - 24.dp), maxOf(230.dp, room))
+                WordDetailPopup(target, state.showEnglish, prefs.textScale, height, send)
             }
-            keys(Modifier.fillMaxWidth().padding(horizontal = 4.dp))
-        }
-        Spacer(Modifier.height(if (landscape) 3.dp else 7.dp))
-        state.target?.takeUnless { emojiShowing }?.let { target ->
-            val screen = configuration.screenHeightDp.dp
-            val boardHeight = keyRowsHeight + if (landscape) 66.dp else statusHeight + 7.dp
-            val nav = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-            val room = screen - boardHeight - nav - 18.dp
-            // Above the candidate strip in portrait; on short windows allow
-            // overlap rather than losing the actions or resizing any keys.
-            val height = minOf(430.dp, maxOf(1.dp, screen - 24.dp), maxOf(230.dp, room))
-            WordDetailPopup(target, state.showEnglish, prefs.textScale, height, send)
         }
     }
+    if (landscape) LandscapeKeyboardFrame(state.generation, floatingPosition, prefs.haptics,
+        onFloatingPositionChange, onFloatingBoundsChange) { availableHeight -> board(availableHeight) }
+    else board(null)
     val compositionFinished = SystemClock.elapsedRealtimeNanos()
     SideEffect {
         InputMetrics.composed(state.generation, state.revision, compositionStarted, compositionFinished)
@@ -582,14 +574,15 @@ internal enum class ShiftMode(val description: String, val actionLabel: String) 
 internal data class KeySpec(val id: String, val text: String, val weight: Float = 1f, val function: Boolean = false,
                            val icon: ImageVector? = null, val secondary: String? = null, val spoken: String = text,
                            val letter: String? = null,
-                           val shift: ShiftMode? = null, val caption: String = text) {
+                           val shift: ShiftMode? = null, val caption: String = text, val tag: String = id) {
     val isPadDigit get() = id.length == 1 && id[0] in '0'..'9'
 }
 
 @Composable
 private fun KeyboardRows(page: String, shift: ShiftMode, generation: Long, enabled: Boolean, asciiMode: Boolean,
                          composing: Boolean, canInspect: Boolean, prefs: KeyboardPreferences, editor: EditorSpec,
-                         height: Dp, modifier: Modifier, onKey: (String, String) -> Unit, onLongKey: (String) -> Unit, onSwitchIme: () -> Unit) {
+                         height: Dp, modifier: Modifier, onKey: (String, String) -> Unit, onLongKey: (String) -> Unit,
+                         onSwitchIme: () -> Unit, split: Boolean = false) {
     val letters = page == "letters"
     val soft = prefs.skin == KeyboardSkin.SOFT_POP
     val motion = rememberSoftPopBoardMotion(page, asciiMode, shift.upper, soft && !prefs.reduceMotion)
@@ -637,6 +630,62 @@ private fun KeyboardRows(page: String, shift: ShiftMode, generation: Long, enabl
                 return KeySpec(char.toString(), text, secondary = secondaryMark(char, asciiMode), letter = char.uppercase())
             }
             return KeySpec(char.toString(), text, secondary = if (letters && index >= 0) "1234567890"[index].toString() else null)
+        }
+        if (split && letters) {
+            val shiftKey = KeySpec("shift", "", function = true,
+                icon = if (shift == ShiftMode.LOCKED) Icons.Outlined.KeyboardCapslock else Icons.Outlined.ArrowUpward,
+                spoken = shift.actionLabel, shift = shift)
+            val groups = listOf(
+                first.take(5).mapIndexed { index, char -> face(char, index) } to
+                    first.drop(5).mapIndexed { index, char -> face(char, index + 5) },
+                second.take(5).map { face(it) } to
+                    listOf(face('g').copy(tag = "g_right")) + second.drop(5).map { face(it) },
+                listOf(shiftKey) + third.take(4).map { face(it) } to
+                    third.drop(4).map { face(it) } + delete.copy(weight = 1.9f),
+            )
+            // The reference has a 27% opening and a G on each side of the home row.
+            // Keep every letter one key wide while staggering the home row by 2/3 of a key.
+            val halfWeight = 3.65f
+            val gapWeight = 2.7f
+            val homeStagger = 2f / 3f
+            val homeOffset = halfWeight / 5f * homeStagger
+            Column(modifier.testTag("split_keyboard")) {
+                groups.forEachIndexed { row, (left, right) ->
+                    val offset = if (row == 1) homeOffset else 0f
+                    KeyboardRow(row, Modifier.fillMaxWidth()) {
+                        Row(Modifier.weight(halfWeight + offset)) {
+                            if (row == 1) Spacer(Modifier.weight(homeStagger))
+                            left.forEach { spec -> KeyCell(spec, height, prefs, enabled, onKey, onLongKey) }
+                        }
+                        Spacer(Modifier.weight(gapWeight - offset * 2f).testTag("split_gap_$row"))
+                        Row(Modifier.weight(halfWeight)) {
+                            if (row == 2) Spacer(Modifier.weight(.1f))
+                            right.forEach { spec -> KeyCell(spec, height, prefs, enabled, onKey, onLongKey) }
+                        }
+                        if (row == 1) Spacer(Modifier.weight(offset))
+                    }
+                }
+                KeyboardRow(3) {
+                    // Equal side groups keep the long space bar on the panel's centreline.
+                    Row(Modifier.weight(3.35f)) {
+                        KeyCell(KeySpec("details", "", 1.1f, true, Icons.Outlined.MenuBook, spoken = "查看当前候选词详情"),
+                            height, prefs, enabled && canInspect, onKey, onLongKey)
+                        KeyCell(KeySpec("page", "123", 1.1f, true, spoken = "数字与符号"), height, prefs, enabled,
+                            onKey, onLongKey, specialLong = { onKey("symbols", "") }, specialLongLabel = "更多符号")
+                        KeyCell(KeySpec("comma", if (asciiMode) "," else "，", 1.1f, spoken = "逗号"), height, prefs, enabled, onKey, onLongKey)
+                    }
+                    KeyCell(KeySpec("space", if (asciiMode) "space" else "空格", 4.5f,
+                        spoken = if (composing && !asciiMode) "空格，输入原始拼写" else "空格"), height, prefs, enabled, onKey, onLongKey, onSwitchIme)
+                    Row(Modifier.weight(3.35f)) {
+                        KeyCell(KeySpec(".", if (asciiMode) "." else "。", 1.1f, spoken = "句号"), height, prefs, enabled,
+                            { id, _ -> onKey(id, ".") }, onLongKey)
+                        KeyCell(KeySpec("mode", if (asciiMode) "英" else if (largeLabels) "中" else "中/英", .8f, true,
+                            spoken = "切换中英文，长按切换输入法"), height, prefs, enabled && !editor.sensitive, onKey, onLongKey, onSwitchIme)
+                        KeyCell(enter, height, prefs, enabled, onKey, onLongKey)
+                    }
+                }
+            }
+            return@CompositionLocalProvider
         }
         Column(modifier) {
             KeyboardRow(0) { first.forEachIndexed { index, char -> KeyCell(face(char, index), height, prefs, enabled, onKey, onLongKey) } }
@@ -723,7 +772,7 @@ internal fun RowScope.KeyCell(key: KeySpec, height: Dp, prefs: KeyboardPreferenc
         }
     })
     fun feedback() { if (prefs.haptics) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP) }
-    Box(Modifier.weight(key.weight).height(height).testTag("key_${key.id}").semantics {
+    Box(Modifier.weight(key.weight).height(height).testTag("key_${key.tag}").semantics {
         contentDescription = key.spoken
         role = Role.Button
         if (!enabled) disabled()

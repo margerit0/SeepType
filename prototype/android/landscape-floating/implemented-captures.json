@@ -1,0 +1,28 @@
+[
+  {
+    "source": "D:\\SeepType-public\\.cache\\landscape-floating\\20261216-02\\20261216T111956840435Z-landscape-centered-native\\captures\\soft-pop-light.png",
+    "sourceSha256": "e3d8079643591904c9924bcc3f987c4c43ceb69eef4e8e2a1e68231f58ecebce",
+    "cropPixels": [
+      204,
+      220,
+      2140,
+      986
+    ],
+    "output": "D:\\SeepType-public\\prototype\\android\\landscape-floating\\implemented-light.png",
+    "outputSha256": "63059e46f732d43c91cd4811cc230dee2cebacd63dffd4083ac66420b350fd6a",
+    "scope": "Crop of real API35 Release screenshot; no redraw"
+  },
+  {
+    "source": "D:\\SeepType-public\\.cache\\landscape-floating\\20261216-02\\20261216T111956840435Z-landscape-centered-native\\captures\\soft-pop-dark.png",
+    "sourceSha256": "e36419b5f048ce7f8050c91460363a621f8f6c1f4da9436ea76afdb0868e67ca",
+    "cropPixels": [
+      204,
+      220,
+      2140,
+      986
+    ],
+    "output": "D:\\SeepType-public\\prototype\\android\\landscape-floating\\implemented-dark.png",
+    "outputSha256": "ca656150be59c9dfc9bf07ed229eabc09cca1e2b382a34ab6b9dfbfedd362bc6",
+    "scope": "Crop of real API35 Release screenshot; no redraw"
+  }
+]

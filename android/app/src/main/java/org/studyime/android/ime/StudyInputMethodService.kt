@@ -2,9 +2,14 @@
 package org.studyime.android.ime
 
 import android.content.Intent
+import android.graphics.Rect
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.inputmethodservice.InputMethodService
 import android.os.SystemClock
 import android.view.View
+import android.view.Window
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputConnection
@@ -39,6 +44,7 @@ import org.studyime.android.settings.KeyboardPreferences
 import org.studyime.android.settings.Preferences
 import org.studyime.android.ui.StudyKeyboard
 import org.studyime.android.ui.StudyTheme
+import org.studyime.android.ui.FloatingKeyboardPosition
 
 class StudyInputMethodService : InputMethodService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -51,6 +57,8 @@ class StudyInputMethodService : InputMethodService() {
     private var editor by mutableStateOf(EditorSpec())
     private var viewOwner: ImeViewOwner? = null
     private var keyboardView: ComposeView? = null
+    private var floatingPosition by mutableStateOf(FloatingKeyboardPosition())
+    private var floatingBounds: Rect? = null
     private var boundConnection: InputConnection? = null
     private data class EditorIdentity(val app: String?, val field: Int, val inputType: Int, val options: Int)
     private var editorIdentity: EditorIdentity? = null
@@ -99,6 +107,34 @@ class StudyInputMethodService : InputMethodService() {
 
     override fun onEvaluateFullscreenMode() = false
 
+    private val landscape get() = resources.configuration.let { it.screenWidthDp > it.screenHeightDp }
+
+    override fun onConfigureWindow(win: Window, isFullscreen: Boolean, isCandidatesOnly: Boolean) {
+        super.onConfigureWindow(win, isFullscreen, isCandidatesOnly)
+        if (landscape && !isCandidatesOnly) win.setLayout(MATCH_PARENT, MATCH_PARENT)
+        win.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+    }
+
+    override fun onComputeInsets(outInsets: Insets) {
+        super.onComputeInsets(outInsets)
+        if (landscape) {
+            // A floating IME must leave the application's size and touches outside the panel alone.
+            val height = window?.window?.decorView?.height ?: 0
+            outInsets.contentTopInsets = height
+            outInsets.visibleTopInsets = height
+            outInsets.touchableInsets = Insets.TOUCHABLE_INSETS_REGION
+            outInsets.touchableRegion.setEmpty()
+            floatingBounds?.let { outInsets.touchableRegion.set(it) }
+        }
+    }
+
+    private fun updateFloatingBounds(bounds: Rect?) {
+        if (floatingBounds == bounds) return
+        floatingBounds = bounds?.let(::Rect)
+        // An offset changes the touch region even though the window keeps its size.
+        keyboardView?.requestLayout()
+    }
+
     override fun onCreateInputView(): View {
         val started = SystemClock.elapsedRealtimeNanos()
         keyboardView?.disposeComposition()
@@ -133,6 +169,8 @@ class StudyInputMethodService : InputMethodService() {
                         onPasteClipboard = ::pasteClipboard, onPinClipboard = clipboard::togglePin,
                         onDeleteClipboard = clipboard::remove, onClearClipboard = clipboard::clear,
                         onHideKeyboard = { requestHideSelf(0) },
+                        floatingPosition = floatingPosition, onFloatingPositionChange = { floatingPosition = it },
+                        onFloatingBoundsChange = ::updateFloatingBounds,
                     )
                 }
             }

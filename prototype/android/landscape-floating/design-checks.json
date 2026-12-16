@@ -1,0 +1,135 @@
+{
+  "checks": [
+    {
+      "name": "space is centred on the keyboard",
+      "passed": true,
+      "actual": 479.984375,
+      "expected": 479.984375
+    },
+    {
+      "name": "central opening is 27 percent of the row",
+      "passed": true,
+      "actual": 218.6875,
+      "expected": 218.6746875
+    },
+    {
+      "name": "ASDFG is staggered right by two thirds of a key",
+      "passed": true,
+      "actual": 39.40625,
+      "expected": 39.40625
+    },
+    {
+      "name": "GHJKL starts two thirds of a key left of Y",
+      "passed": true,
+      "actual": 39.40625,
+      "expected": 39.40625
+    },
+    {
+      "name": "H is one third of a key right of Y",
+      "passed": true,
+      "actual": 19.703125,
+      "expected": 19.703125
+    },
+    {
+      "name": "L ends two thirds of a key before P",
+      "passed": true,
+      "actual": 39.40625,
+      "expected": 39.40625
+    },
+    {
+      "name": "A has one letter key width",
+      "passed": true,
+      "actual": 59.125,
+      "expected": 59.109375
+    },
+    {
+      "name": "right G has one letter key width",
+      "passed": true,
+      "actual": 59.109375,
+      "expected": 59.109375
+    },
+    {
+      "name": "B has one letter key width",
+      "passed": true,
+      "actual": 59.125,
+      "expected": 59.109375
+    },
+    {
+      "name": "N has one letter key width",
+      "passed": true,
+      "actual": 59.125,
+      "expected": 59.109375
+    },
+    {
+      "name": "M has one letter key width",
+      "passed": true,
+      "actual": 59.125,
+      "expected": 59.109375
+    },
+    {
+      "name": "BNM starts one tenth of a key right of Y",
+      "passed": true,
+      "actual": 5.90625,
+      "expected": 5.9109375
+    },
+    {
+      "name": "delete is 1.9 letter keys wide",
+      "passed": true,
+      "actual": 112.328125,
+      "expected": 112.3078125
+    },
+    {
+      "name": "both G keys are present and the right G types g",
+      "passed": true
+    },
+    {
+      "name": "short gesture keeps keyboard position",
+      "passed": true
+    },
+    {
+      "name": "long press moves complete keyboard",
+      "passed": true,
+      "before": {
+        "x": 69.03125,
+        "y": 123,
+        "width": 821.90625,
+        "height": 278
+      },
+      "after": {
+        "x": 100.03125,
+        "y": 94,
+        "width": 821.90625,
+        "height": 278
+      }
+    },
+    {
+      "name": "candidate commits into preview editor after dragging",
+      "passed": true
+    },
+    {
+      "name": "preview and all keys stay visible at width 736",
+      "passed": true
+    },
+    {
+      "name": "preview and all keys stay visible at width 540",
+      "passed": true
+    },
+    {
+      "name": "preview and all keys stay visible at width 320",
+      "passed": true
+    },
+    {
+      "name": "no browser runtime errors",
+      "passed": true
+    }
+  ],
+  "renderer": {
+    "name": "SeepType centered space design renderer",
+    "pid": 9008,
+    "exclusive": true,
+    "startedAt": "2026-12-16T11:16:24.165Z",
+    "finishedAt": "2026-12-16T11:16:26.740Z",
+    "exitCode": 0,
+    "exited": true
+  }
+}
