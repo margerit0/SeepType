@@ -1,0 +1,30 @@
+[
+  {
+    "source": ".cache/preview16-release/20261216-01/20261216T120102168737Z-preview16-landscape-native/captures/soft-pop-light.png",
+    "sourceSha256": "95593d6f3a4530e3a7eb804de86ccae19263eb79cb16caf07e72628414a1cb7d",
+    "cropPixels": [
+      204,
+      219,
+      2140,
+      985
+    ],
+    "output": "docs/images/android-landscape-preview16-light.png",
+    "outputSha256": "bcc9e4604cb33a540cfa57fc583f021dcd5d6cd60442fdb7fa354b82d1c758a1",
+    "apkSha256": "40d4fd7adeb1629b1ff32d34fc0abbe601350a9e487af25d55833a0e154d05b2",
+    "scope": "Crop of actual signed preview.16 API35 screenshot; no redraw"
+  },
+  {
+    "source": ".cache/preview16-release/20261216-01/20261216T120102168737Z-preview16-landscape-native/captures/soft-pop-dark.png",
+    "sourceSha256": "a7ab47c1c35d5f62ddf7332a2c85384f18e5c40dbe04bca9742f4c04c955af49",
+    "cropPixels": [
+      204,
+      219,
+      2140,
+      985
+    ],
+    "output": "docs/images/android-landscape-preview16-dark.png",
+    "outputSha256": "8e9c46b4796cb0f9606e0f86f612a09f1372d95ada17283ae3735fa0702bbf70",
+    "apkSha256": "40d4fd7adeb1629b1ff32d34fc0abbe601350a9e487af25d55833a0e154d05b2",
+    "scope": "Crop of actual signed preview.16 API35 screenshot; no redraw"
+  }
+]

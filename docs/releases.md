@@ -4,7 +4,7 @@ Android 与 Windows 共用项目主页，分别编号、验证和发布。这里
 
 ## Android
 
-**公开预览 [0.1.0-preview.15](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.15)。** 最低系统版本为 Android 10，支持 `arm64-v8a` 和 `x86_64`。从 GitHub 发行版 `preview.14` 可覆盖升级。
+**公开预览 [0.1.0-preview.16](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.16)。** 最低系统版本为 Android 10，支持 `arm64-v8a` 和 `x86_64`。从 GitHub 发行版 `preview.15` 可覆盖升级。
 
 1. 从发布页下载已签名的 APK。若已安装同包名但签名不同的开发版本，不能直接覆盖安装；不要为了试用就卸载有本地词频数据的版本。
 2. 在测试设备上安装 APK，打开「SeepType」，依次点「启用拾词」和「切换键盘」，在系统选择框里选 SeepType。
@@ -13,6 +13,19 @@ Android 与 Windows 共用项目主页，分别编号、验证和发布。这里
 Android 公开预览沿用 AI 语义审校，并核对固定快照、来源署名及自动引擎回归，不要求逐条人工复审。词义仍可能有误，欢迎反馈。本版签名 APK 的验证范围见发布说明，不以其他分支或旧 APK 的结果代替。
 
 也可以在 Windows x64 电脑上按 [Android 构建说明](../android/README.md#构建环境)自行构建；默认生成的是本地开发签名 APK，不是发布页提供的发行签名 APK。
+
+### Android Preview 16
+
+- 横屏使用居中靠下的悬浮面板，字母分为左右两组，候选保持英文在上、中文在下。长按顶部横线拖动，收起重开后保持位置，键盘外的应用区域可直接点击。
+- 长空格严格居中，中英文键收窄并移至右侧；左侧恢复候选词详情键。数字页与长按数字键保留符号入口，顶部拖动条只显示横线。
+- 两套皮肤、浅深色、数字、符号、表情、剪贴板与设置共用横屏悬浮容器。竖屏布局和六按钮工具栏整组居中行为保留。
+- 本版使用原发行证书签名，包含两个 ABI。验证仅使用 Android 15 / API35；英文配对和整体无障碍验收仍未完成，普通触摸通过不替代该范围。Android 11 已退出后续测试，历史失败证据保留。
+- 最终签名 APK 在 API35 x86_64 上通过 158 项横屏真实窗口检查、30/30 轮普通触摸输入和 210 个业务阶段；没有捕获到运行时异常，普通输入过程中 IME PID 保持一致。调试包的 7 项候选栏回归、14 项单元测试、54 项 Rust 测试及 Debug / Release lint 通过。
+- 从 `preview.15` 覆盖安装后，包 UID 与首次安装时间不变，旧词频完整保留，升级后的继续选词在重开键盘后仍保留。**覆盖安装后先打开一次「SeepType」，再回到输入框。** 直接返回测试编辑器的首次点按曾未重新绑定键盘；该轮保留为未通过，没有宣称直接重绑问题已修复。
+
+发行 APK 为 `StudyIME-0.1.0-preview.16-arm64-x86_64.apk`，约 15.66 MiB，SHA-256 `40d4fd7adeb1629b1ff32d34fc0abbe601350a9e487af25d55833a0e154d05b2`。发行证书与 `preview.15` 一致，已核对双 ABI、资源摘要与 16 KiB 静态对齐；ARM64 真机及 16 KiB 页面设备的运行仍待验证。
+
+发行 APK、源码与校验文件见 [GitHub 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.16)。布局实拍和验证记录见[横屏说明](android-landscape.md)与[Android 验证记录](android-validation.md)。
 
 ### Android Preview 15
 
