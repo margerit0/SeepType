@@ -1,0 +1,2905 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Seep Type App · 轻彩风格可交互设计稿</title>
+<style>
+@font-face {
+  font-family: 'Quicksand';
+  src: url('../../../android/app/src/main/res/font/quicksand_variable.ttf') format('truetype'),
+       url('../compact-candidates/fonts/quicksand-preview.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fredoka';
+  src: url('../../../android/app/src/main/res/font/fredoka_variable.ttf') format('truetype'),
+       url('../compact-candidates/fonts/fredoka-number-toggle.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --studio-bg: #EAE9F2;
+  --studio-dot: rgba(98, 96, 146, 0.14);
+  --studio-panel: rgba(255, 255, 255, 0.88);
+  --studio-border: rgba(110, 108, 155, 0.13);
+  --studio-ink: #2E303D;
+  --studio-sub: #6B6D7E;
+
+  /* App Theme Tokens (Soft Pop Light - Default) */
+  --bg: #EFEFF5;
+  --bg-ambient-1: rgba(34, 198, 161, 0.085);
+  --bg-ambient-2: rgba(124, 122, 242, 0.075);
+  --surface: #FFFFFF;
+  --surface-soft: #F7F7FB;
+  --surface-tint: #D9F1E9;
+  --ink: #3B3D4A;
+  --ink-strong: #272936;
+  --subtle: #6D7080;
+  --muted: #9698A6;
+  --line: rgba(124, 126, 160, 0.14);
+  --line-soft: rgba(124, 126, 160, 0.085);
+
+  /* Soft Pop Signature Tri-Color */
+  --mint: #22C6A1;
+  --mint-deep: #177B63;
+  --mint-detail: #0DAF8F;
+  --mint-tint: #DDF4EC;
+  --mint-tint-soft: #EAF8F3;
+  --mint-glow: rgba(34, 198, 161, 0.22);
+
+  --action-grad: linear-gradient(112deg, #6E6CEB 0%, #5B59C8 50%, #42409A 100%);
+  --action-ink: #FFFFFF;
+  --action-shadow: 0 12px 24px -10px rgba(66, 64, 154, 0.58), 0 3px 0 rgba(48, 46, 122, 0.28);
+
+  --violet-solid: #605FC9;
+  --violet-tint: #EEEDFD;
+
+  --lemon-grad: linear-gradient(135deg, #FFD462 0%, #FFE781 58%, #FAFFA6 100%);
+  --lemon-ink: #8C6A10;
+  --lemon-tint: #FFF6D6;
+  --gold-bar: #F6DA72;
+
+  --coral: #ED686F;
+  --coral-tint: #FDECEF;
+  --lilac: #9B83BE;
+  --lilac-tint: #F2EEFA;
+  --iris: #6E6BD6;
+  --blue-accent: #506598;
+
+  --card-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 6px 18px -6px rgba(68, 66, 114, 0.075),
+    0 2px 4px -1px rgba(68, 66, 114, 0.04);
+  --card-shadow-hero:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 12px 28px -10px rgba(68, 66, 114, 0.11),
+    0 2px 6px rgba(68, 66, 114, 0.045);
+  --key-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 2px 0 rgba(120, 122, 156, 0.09),
+    0 4px 10px -3px rgba(68, 66, 114, 0.08);
+  --radius-card: 22px;
+  --radius-inner: 15px;
+  --radius-pill: 999px;
+  --cjk-font: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --headline-font: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --latin-font: 'Quicksand', "Noto Sans SC", sans-serif;
+  --num-font: 'Fredoka', 'Quicksand', sans-serif;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-back: cubic-bezier(0.32, 1.38, 0.52, 1);
+}
+
+/* Soft Pop Dark */
+[data-skin="soft-pop"][data-theme="dark"] {
+  --studio-bg: #14161D;
+  --studio-dot: rgba(180, 186, 232, 0.085);
+  --studio-panel: rgba(31, 33, 44, 0.88);
+  --studio-border: rgba(255, 255, 255, 0.075);
+  --studio-ink: #EEF0F6;
+  --studio-sub: #A2A6B8;
+
+  --bg: #1E202A;
+  --bg-ambient-1: rgba(38, 178, 146, 0.12);
+  --bg-ambient-2: rgba(126, 122, 224, 0.11);
+  --surface: #2B2E3C;
+  --surface-soft: #242734;
+  --surface-tint: #26423A;
+  --ink: #E9ECF4;
+  --ink-strong: #F7F8FC;
+  --subtle: #AEB2C4;
+  --muted: #7F8499;
+  --line: rgba(255, 255, 255, 0.075);
+  --line-soft: rgba(255, 255, 255, 0.05);
+
+  --mint: #27B092;
+  --mint-deep: #8EE4C9;
+  --mint-detail: #14826B;
+  --mint-tint: #244038;
+  --mint-tint-soft: #203731;
+  --mint-glow: rgba(142, 228, 201, 0.16);
+
+  --action-grad: linear-gradient(112deg, #837EE0 0%, #6561B8 52%, #47438B 100%);
+  --action-ink: #F8F7FF;
+  --action-shadow: 0 12px 24px -10px rgba(7, 8, 20, 0.72), 0 3px 0 rgba(16, 15, 38, 0.45);
+
+  --violet-solid: #837DD6;
+  --violet-tint: #33314D;
+
+  --lemon-grad: linear-gradient(135deg, #B89D52 0%, #CCB46B 58%, #E0D589 100%);
+  --lemon-ink: #382D12;
+  --lemon-tint: #3C3623;
+  --gold-bar: #EDCF75;
+
+  --coral: #F497A1;
+  --coral-tint: #432C34;
+  --lilac: #CBB4E8;
+  --lilac-tint: #37314A;
+  --iris: #B9ACF7;
+  --blue-accent: #A8BFF7;
+
+  --card-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 8px 20px -6px rgba(8, 9, 16, 0.38);
+  --card-shadow-hero:
+    0 1px 0 rgba(255, 255, 255, 0.075) inset,
+    0 14px 28px -8px rgba(7, 8, 16, 0.48);
+  --key-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 2px 0 rgba(6, 7, 14, 0.32),
+    0 4px 10px -2px rgba(6, 7, 14, 0.32);
+}
+
+/* Default Skin Light (Clean Sage Green — inherits the redesigned clean card architecture) */
+[data-skin="default"][data-theme="light"] {
+  --studio-bg: #E7EEE9;
+  --studio-dot: rgba(45, 107, 83, 0.12);
+  --bg: #EDF3EE;
+  --bg-ambient-1: rgba(45, 107, 83, 0.07);
+  --bg-ambient-2: rgba(91, 145, 118, 0.05);
+  --surface: #FFFFFF;
+  --surface-soft: #F5F9F6;
+  --surface-tint: #D5E8DC;
+  --ink: #24352E;
+  --ink-strong: #17251F;
+  --subtle: #51665A;
+  --muted: #7B8F83;
+  --line: rgba(45, 107, 83, 0.12);
+  --line-soft: rgba(45, 107, 83, 0.075);
+
+  --mint: #2D6B53;
+  --mint-deep: #245B45;
+  --mint-detail: #1F4E3C;
+  --mint-tint: #D8EADF;
+  --mint-tint-soft: #E8F3EC;
+  --mint-glow: rgba(45, 107, 83, 0.16);
+
+  --action-grad: linear-gradient(112deg, #327C60 0%, #27644C 54%, #1E503C 100%);
+  --action-ink: #FFFFFF;
+  --action-shadow: 0 12px 22px -10px rgba(30, 80, 60, 0.5), 0 3px 0 rgba(22, 60, 45, 0.24);
+
+  --violet-solid: #2D6B53;
+  --violet-tint: #DCECE2;
+
+  --lemon-tint: #F4F1DF;
+  --lemon-ink: #6D5E26;
+  --gold-bar: #A7C4B1;
+  --coral: #C95B63;
+  --coral-tint: #F9E8EA;
+  --lilac: #5B7B6B;
+  --lilac-tint: #E4EFE8;
+  --iris: #35755C;
+  --blue-accent: #3F6857;
+  --latin-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --num-font: system-ui, -apple-system, sans-serif;
+}
+
+/* Default Skin Dark */
+[data-skin="default"][data-theme="dark"] {
+  --studio-bg: #111916;
+  --studio-dot: rgba(172, 213, 187, 0.08);
+  --studio-panel: rgba(23, 33, 29, 0.9);
+  --studio-border: rgba(255, 255, 255, 0.075);
+  --studio-ink: #E4EEE8;
+  --studio-sub: #9CB0A3;
+
+  --bg: #16201C;
+  --bg-ambient-1: rgba(137, 194, 159, 0.085);
+  --bg-ambient-2: rgba(78, 139, 110, 0.06);
+  --surface: #212E27;
+  --surface-soft: #1B2721;
+  --surface-tint: #2D4437;
+  --ink: #E4EEE8;
+  --ink-strong: #F2F8F4;
+  --subtle: #ACBCB1;
+  --muted: #7C8F83;
+  --line: rgba(186, 224, 200, 0.1);
+  --line-soft: rgba(186, 224, 200, 0.06);
+
+  --mint: #7FBD98;
+  --mint-deep: #B0DAC0;
+  --mint-detail: #64A07D;
+  --mint-tint: #2B4235;
+  --mint-tint-soft: #24382D;
+  --mint-glow: rgba(172, 213, 187, 0.14);
+
+  --action-grad: linear-gradient(135deg, #4E8E70 0%, #3A6F56 58%, #2C5642 100%);
+  --action-ink: #F2FBF5;
+  --action-shadow: 0 12px 22px -10px rgba(0, 0, 0, 0.6), 0 3px 0 rgba(10, 20, 15, 0.4);
+
+  --violet-solid: #89C29F;
+  --violet-tint: #293F33;
+
+  --lemon-tint: #363425;
+  --lemon-ink: #DEC985;
+  --gold-bar: #6E8F7B;
+  --coral: #E89098;
+  --coral-tint: #3E2A2D;
+  --lilac: #9DC2AC;
+  --lilac-tint: #283A30;
+  --iris: #95C8AA;
+  --blue-accent: #9EC8B0;
+  --latin-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --num-font: system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--cjk-font);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background-color: var(--studio-bg);
+  background-image: radial-gradient(var(--studio-dot) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+  color: var(--studio-ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Studio Header Controls */
+.studio-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: var(--studio-panel);
+  border-bottom: 1px solid var(--studio-border);
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.studio-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.studio-dot-badge {
+  width: 34px; height: 34px;
+  border-radius: 11px;
+  background: #F7F8FB;
+  border: 1px solid rgba(110, 108, 150, 0.14);
+  display: grid; place-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(96, 95, 201, 0.12);
+}
+[data-theme="dark"] .studio-dot-badge {
+  background: #2C2F3E;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.studio-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.studio-sub {
+  font-size: 11px;
+  color: var(--studio-sub);
+}
+
+.control-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ctrl-pill {
+  display: inline-flex;
+  background: rgba(128, 130, 160, 0.1);
+  padding: 3px;
+  border-radius: 12px;
+  gap: 2px;
+}
+.ctrl-btn {
+  border: none;
+  background: transparent;
+  color: var(--studio-sub);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.18s var(--ease-soft);
+  white-space: nowrap;
+}
+.ctrl-btn:hover { color: var(--studio-ink); }
+.ctrl-btn.active {
+  background: var(--surface);
+  color: var(--mint-deep);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Main Stage */
+.stage {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+  display: grid;
+  grid-template-columns: minmax(390px, 412px) minmax(290px, 1fr);
+  gap: 32px;
+  align-items: start;
+  justify-content: center;
+}
+@media (max-width: 860px) {
+  .stage { grid-template-columns: 1fr; justify-items: center; }
+}
+
+/* Phone Frame */
+.phone-shell {
+  width: 398px;
+  max-width: 100%;
+  border-radius: 48px;
+  padding: 11px;
+  background: linear-gradient(155deg, #3A3D4C 0%, #242630 50%, #191A22 100%);
+  box-shadow:
+    0 34px 76px -18px rgba(32, 30, 68, 0.36),
+    0 10px 24px -10px rgba(32, 30, 68, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.16) inset,
+    0 0 0 2px rgba(20, 20, 30, 0.55);
+  position: relative;
+}
+.phone-screen {
+  width: 100%;
+  height: 804px;
+  border-radius: 37px;
+  background:
+    radial-gradient(240px 200px at 88% 4%, var(--bg-ambient-1), transparent 72%),
+    radial-gradient(220px 180px at 10% 10%, var(--bg-ambient-2), transparent 72%),
+    var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Status Bar */
+.status-bar {
+  height: 36px;
+  padding: 10px 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--latin-font);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  flex-shrink: 0;
+  z-index: 5;
+  position: relative;
+}
+.status-camera {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 99px;
+  background: #1A1B22;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.06) inset;
+}
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* App Top Bar */
+.app-topbar {
+  height: 58px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  z-index: 4;
+}
+.brand-mark-mini {
+  width: 38px; height: 38px;
+  border-radius: 13px;
+  background: linear-gradient(160deg, #FFFFFF 0%, #F4F5FA 100%);
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  display: grid; place-items: center;
+  box-shadow: var(--key-shadow);
+  flex-shrink: 0;
+}
+[data-theme="dark"] .brand-mark-mini {
+  background: linear-gradient(160deg, #353849 0%, #292C3A 100%);
+}
+.topbar-title-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.topbar-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink-strong);
+  letter-spacing: -0.015em;
+}
+.topbar-title.latin {
+  font-family: var(--latin-font);
+  font-weight: 700;
+  font-size: 19.5px;
+  letter-spacing: -0.02em;
+}
+.topbar-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2.5px 8.5px;
+  border-radius: var(--radius-pill);
+  background: var(--mint-tint);
+  color: var(--mint-deep);
+  border: 1px solid rgba(34, 198, 161, 0.18);
+}
+.keycap-icon-btn {
+  width: 40px; height: 40px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  display: grid; place-items: center;
+  cursor: pointer;
+  box-shadow: var(--key-shadow);
+  transition: transform 0.16s var(--ease-back), background-color 0.18s ease, box-shadow 0.18s ease;
+  flex-shrink: 0;
+}
+.keycap-icon-btn:active { transform: scale(0.92) translateY(1px); }
+.keycap-icon-btn:hover { background: var(--surface-soft); }
+
+/* Screen Scroll Area */
+.screen-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 16px 26px;
+  scrollbar-width: none;
+}
+.screen-body::-webkit-scrollbar { display: none; }
+
+.screen-pane {
+  display: none;
+  animation: paneIn 0.26s var(--ease-soft);
+}
+.screen-pane.active { display: block; }
+@keyframes paneIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Home Gesture Pill */
+.nav-indicator {
+  height: 20px;
+  display: grid; place-items: center;
+  flex-shrink: 0;
+  background: linear-gradient(to top, var(--bg) 65%, transparent);
+}
+.nav-indicator::after {
+  content: '';
+  width: 112px; height: 4px;
+  border-radius: 99px;
+  background: var(--ink);
+  opacity: 0.18;
+}
+
+/* ================== SHARED SOFT POP COMPONENTS ================== */
+.sp-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 14px 4px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--subtle);
+  letter-spacing: 0.02em;
+}
+.section-head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.section-dot {
+  width: 7px; height: 7px;
+  border-radius: 99px;
+  background: var(--mint);
+  box-shadow: 0 0 0 3px var(--mint-tint);
+}
+.section-dot.violet { background: var(--iris); box-shadow: 0 0 0 3px var(--violet-tint); }
+.section-dot.coral { background: var(--coral); box-shadow: 0 0 0 3px var(--coral-tint); }
+.section-dot.gold { background: #E9B93B; box-shadow: 0 0 0 3px var(--lemon-tint); }
+.section-dot.lilac { background: var(--lilac); box-shadow: 0 0 0 3px var(--lilac-tint); }
+.section-progress-pill {
+  font-family: var(--latin-font);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--subtle);
+  border: 1px solid var(--line);
+  transition: all 0.22s var(--ease-soft);
+}
+.section-progress-pill.all-done {
+  background: var(--mint-tint);
+  color: var(--mint-deep);
+  border-color: rgba(34, 198, 161, 0.3);
+}
+
+/* ================== PRIMARY PRACTICE CTA (SOFT POP LUMINOUS ACTION KEY) ================== */
+.practice-cta-wrap {
+  margin-top: 13px;
+  display: flex;
+  justify-content: center;
+}
+
+.cta-soft-key {
+  display: flex;
+  width: 100%;
+  height: 54px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 19px;
+  background: var(--action-grad);
+  color: var(--action-ink);
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -2px 0 rgba(26, 24, 78, 0.22),
+    var(--action-shadow);
+  transition: transform 0.16s var(--ease-back), filter 0.18s ease, box-shadow 0.18s ease;
+}
+.cta-soft-key:hover {
+  filter: brightness(1.05);
+}
+.cta-soft-key:active {
+  transform: scale(0.982) translateY(1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 5px 12px -6px rgba(72, 70, 165, 0.5);
+}
+.cta-sk-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+[data-skin="default"] .cta-sk-art {
+  opacity: 0.32;
+}
+.cta-sk-content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-shadow: 0 1px 2px rgba(28, 26, 78, 0.2);
+}
+.cta-sk-arrow {
+  opacity: 0.92;
+  transition: transform 0.2s var(--ease-back);
+}
+.cta-soft-key:hover .cta-sk-arrow {
+  transform: translateX(3px);
+}
+
+/* Soft Pop Switch */
+.sp-switch {
+  width: 48px; height: 28px;
+  border-radius: 99px;
+  background: var(--line);
+  padding: 3px;
+  border: 1px solid var(--line-soft);
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color 0.22s var(--ease-soft), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.sp-switch.on {
+  background: var(--mint);
+  border-color: rgba(13, 175, 143, 0.25);
+  box-shadow: 0 3px 10px -2px var(--mint-glow);
+}
+.sp-switch::after {
+  content: '';
+  display: block;
+  width: 20px; height: 20px;
+  border-radius: 99px;
+  background: #FFFFFF;
+  box-shadow: 0 2px 5px rgba(24, 30, 48, 0.2);
+  transition: transform 0.22s var(--ease-back);
+}
+.sp-switch.on::after { transform: translateX(20px); }
+
+/* Segmented Control */
+.sp-segment {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 15px;
+  border: 1px solid var(--line-soft);
+}
+.sp-seg-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--subtle);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 8.5px 6px;
+  border-radius: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.2s var(--ease-soft);
+}
+.sp-seg-btn.active {
+  background: var(--surface);
+  color: var(--mint-deep);
+  font-weight: 600;
+  border-color: var(--line);
+  box-shadow: var(--key-shadow);
+}
+.sp-seg-btn:active { transform: scale(0.96); }
+
+/* ================== SCREEN 1: HOME ================== */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 18px 16px;
+  background:
+    radial-gradient(210px 170px at 96% 82%, rgba(34, 198, 161, 0.11), transparent 72%),
+    radial-gradient(150px 120px at 88% 12%, rgba(255, 212, 98, 0.11), transparent 70%),
+    var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: var(--card-shadow-hero);
+  margin-bottom: 13px;
+}
+[data-theme="dark"] .hero-card {
+  background:
+    radial-gradient(220px 180px at 95% 84%, rgba(39, 176, 146, 0.16), transparent 72%),
+    radial-gradient(160px 130px at 88% 10%, rgba(145, 141, 230, 0.12), transparent 72%),
+    var(--surface);
+}
+[data-skin="default"] .hero-card {
+  background:
+    radial-gradient(200px 160px at 96% 86%, rgba(45, 107, 83, 0.08), transparent 72%),
+    var(--surface);
+}
+.hero-decor {
+  position: absolute;
+  top: 52px;
+  right: -12px;
+  width: 152px;
+  height: 152px;
+  pointer-events: none;
+  opacity: 0.95;
+}
+[data-skin="default"] .hero-decor { opacity: 0.34; }
+
+/* Interactive Mini Candidate Strip inside Hero */
+.mini-cand-shell {
+  background: var(--bg);
+  border: 1px solid var(--line-soft);
+  border-radius: 17px;
+  padding: 5px;
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 1;
+  box-shadow: inset 0 1px 2px rgba(56, 54, 96, 0.04);
+}
+.mini-cand-strip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.mini-cand {
+  flex: 1;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 12px;
+  padding: 6px 4px 5.5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  transition: all 0.2s var(--ease-back);
+}
+.mini-cand:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.45);
+}
+[data-theme="dark"] .mini-cand:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.05);
+}
+.mini-cand.active {
+  background: var(--mint-tint);
+  border-color: rgba(34, 198, 161, 0.28);
+  box-shadow: 0 3px 10px -2px var(--mint-glow), inset 0 1px 0 rgba(255,255,255,0.6);
+}
+[data-theme="dark"] .mini-cand.active {
+  box-shadow: 0 3px 10px -2px var(--mint-glow), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.mini-cand:active { transform: scale(0.94); }
+.mini-cand .en {
+  font-family: var(--latin-font);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--subtle);
+  line-height: 1.15;
+}
+.mini-cand.active .en { color: var(--mint-deep); }
+.mini-cand .zh {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.mini-cand.active .zh {
+  color: var(--mint-deep);
+  font-weight: 600;
+}
+
+.hero-headline {
+  font-family: var(--headline-font);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--ink-strong);
+  margin: 0 0 8px;
+  position: relative;
+  z-index: 1;
+  letter-spacing: -0.015em;
+}
+.hero-headline .accent-word {
+  color: var(--mint-deep);
+  position: relative;
+  display: inline-block;
+  padding: 0 1px;
+}
+.hero-headline .accent-word::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--mint-tint);
+  z-index: -1;
+}
+.hero-desc {
+  font-size: 13px;
+  line-height: 1.66;
+  color: var(--subtle);
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+.hero-gloss-bar {
+  margin-top: 13px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--subtle);
+  position: relative;
+  z-index: 1;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.hero-gloss-bar.pulse {
+  border-color: rgba(34, 198, 161, 0.4);
+  background: var(--mint-tint-soft);
+}
+.hero-gloss-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hero-gloss-word {
+  font-family: var(--latin-font);
+  color: var(--mint-deep);
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.hero-gloss-pos {
+  font-family: var(--latin-font);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--violet-tint);
+  color: var(--iris);
+  flex-shrink: 0;
+}
+.hero-gloss-def {
+  color: var(--subtle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hero-gloss-hint {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--mint-deep);
+  background: var(--mint-tint);
+  padding: 2px 7.5px;
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+
+/* Setup Steps */
+.step-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.step-card {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.16s var(--ease-back), background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+.step-card.next-up {
+  border-color: rgba(34, 198, 161, 0.32);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 6px 18px -6px rgba(34, 198, 161, 0.18),
+    0 2px 4px -1px rgba(68, 66, 114, 0.04);
+}
+[data-theme="dark"] .step-card.next-up {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 6px 18px -6px rgba(39, 176, 146, 0.22);
+}
+.step-card:active:not(:disabled) { transform: scale(0.978); }
+.step-card:disabled {
+  opacity: 0.64;
+  cursor: not-allowed;
+  background: var(--surface-soft);
+  box-shadow: none;
+}
+.step-card.done {
+  background: var(--mint-tint-soft);
+  border-color: rgba(34, 198, 161, 0.36);
+}
+.step-badge {
+  width: 40px; height: 40px;
+  border-radius: 14px;
+  display: grid; place-items: center;
+  font-family: var(--num-font);
+  font-size: 17px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: all 0.22s var(--ease-back);
+}
+.step-badge.n1 {
+  background: var(--coral-tint);
+  color: var(--coral);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+.step-badge.n2 {
+  background: var(--violet-tint);
+  color: var(--iris);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+[data-theme="dark"] .step-badge.n1,
+[data-theme="dark"] .step-badge.n2 {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.step-card.done .step-badge {
+  background: var(--mint);
+  color: #FFFFFF;
+  box-shadow: 0 5px 12px -2px var(--mint-glow);
+}
+.step-info { flex: 1; min-width: 0; }
+.step-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.step-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+.step-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--mint-tint);
+  color: var(--mint-deep);
+}
+.step-sub {
+  font-size: 12px;
+  color: var(--subtle);
+  margin-top: 2.5px;
+  line-height: 1.4;
+}
+.step-trailing {
+  color: var(--subtle);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Unified Airy Home Footer */
+.home-footer-card {
+  margin-top: 13px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  overflow: hidden;
+}
+.privacy-strip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  font-size: 11.5px;
+  color: var(--subtle);
+  border-bottom: 1px solid var(--line-soft);
+}
+.privacy-shield-badge {
+  width: 24px; height: 24px;
+  border-radius: 8px;
+  background: var(--mint-tint);
+  color: var(--mint-deep);
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+.about-row-btn {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 17px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--subtle);
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.16s var(--ease-back), background-color 0.16s ease;
+}
+.home-footer-card .about-row-btn {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 11px 14px;
+}
+.home-footer-card .about-row-btn:hover { background: var(--surface); }
+.about-row-btn:active { transform: scale(0.985); }
+.about-row-btn .ver {
+  font-family: var(--latin-font);
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+/* ================== SCREEN 2: PRACTICE ================== */
+.practice-lead {
+  padding: 2px 4px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--subtle);
+}
+.prompt-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 13px;
+}
+.prompt-chip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 8px 11px;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  box-shadow: var(--key-shadow);
+  transition: transform 0.16s var(--ease-back), border-color 0.16s ease, background-color 0.16s ease;
+}
+.prompt-chip:hover { background: var(--surface-soft); }
+.prompt-chip:active { transform: scale(0.96); }
+.prompt-chip-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.prompt-chip-dot {
+  width: 6px; height: 6px;
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+.prompt-chip .py {
+  font-family: var(--latin-font);
+  font-weight: 700;
+  font-size: 12px;
+}
+.prompt-chip .zh-word {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-strong);
+}
+.prompt-chip.c1 .py { color: var(--coral); }
+.prompt-chip.c1 .prompt-chip-dot { background: var(--coral); }
+.prompt-chip.c2 .py { color: var(--mint-deep); }
+.prompt-chip.c2 .prompt-chip-dot { background: var(--mint); }
+.prompt-chip.c3 .py { color: var(--iris); }
+.prompt-chip.c3 .prompt-chip-dot { background: var(--iris); }
+.prompt-chip.c4 .py { color: var(--lilac); }
+.prompt-chip.c4 .prompt-chip-dot { background: var(--lilac); }
+
+.note-card {
+  background:
+    radial-gradient(180px 110px at 96% 4%, rgba(255, 218, 102, 0.11), transparent 72%),
+    var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 17px 18px 14px;
+  box-shadow: var(--card-shadow-hero);
+  margin-bottom: 12px;
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+[data-theme="dark"] .note-card {
+  background:
+    radial-gradient(180px 110px at 96% 4%, rgba(237, 207, 117, 0.08), transparent 72%),
+    var(--surface);
+}
+.note-card:focus-within {
+  border-color: rgba(34, 198, 161, 0.42);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 10px 26px -10px var(--mint-glow);
+}
+.note-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.note-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.note-title {
+  font-size: 17.5px;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+.note-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.note-count-pill {
+  font-family: var(--latin-font);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  border: 1px solid var(--line-soft);
+  font-variant-numeric: tabular-nums;
+}
+.gold-accent-bar {
+  width: 24px; height: 4px;
+  border-radius: 99px;
+  background: var(--gold-bar);
+  box-shadow: 0 1px 4px rgba(234, 189, 58, 0.3);
+}
+.practice-textarea {
+  width: 100%;
+  min-height: 174px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+.practice-textarea::placeholder { color: var(--muted); }
+.note-tip-bar {
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line-soft);
+  font-size: 11.5px;
+  color: var(--subtle);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.secondary-input-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  padding: 13px 15px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.secondary-input-card:focus-within {
+  border-color: rgba(110, 107, 214, 0.42);
+  box-shadow: 0 8px 20px -10px rgba(110, 107, 214, 0.26);
+}
+.secondary-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--subtle);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.action-done-pill {
+  font-family: var(--latin-font);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1.5px 8px;
+  border-radius: 99px;
+  background: var(--violet-tint);
+  color: var(--iris);
+}
+.practice-single-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+.practice-single-input::placeholder { color: var(--muted); }
+
+/* ================== SCREEN 3: SETTINGS ================== */
+.skin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.skin-option {
+  border: 1.5px solid var(--line);
+  background: var(--surface-soft);
+  border-radius: 19px;
+  padding: 10px;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+  transition: all 0.2s var(--ease-back);
+}
+.skin-option:active { transform: scale(0.97); }
+.skin-option.active {
+  border-color: var(--mint);
+  background: var(--surface);
+  box-shadow: 0 8px 18px -6px var(--mint-glow), 0 0 0 3px var(--mint-tint-soft);
+}
+.skin-thumb {
+  height: 74px;
+  border-radius: 13px;
+  padding: 5.5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  border: 1px solid var(--line-soft);
+}
+.skin-thumb.softpop { background: #ECECF3; }
+[data-theme="dark"] .skin-thumb.softpop { background: #21232E; }
+.skin-thumb.default-skin { background: #E4ECE7; }
+[data-theme="dark"] .skin-thumb.default-skin { background: #1C2721; }
+.thumb-cand-bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 1px;
+}
+.tcand {
+  height: 11px;
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 6.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  color: var(--subtle);
+}
+.tcand.hi-mint { background: #D7F0E7; color: #167961; }
+[data-theme="dark"] .tcand.hi-mint { background: #27443B; color: #8FE5CA; }
+.tcand.hi-sage { background: #D5E7DC; color: #245B45; }
+[data-theme="dark"] .tcand.hi-sage { background: #2D4437; color: #AED8BE; }
+.thumb-row { display: flex; gap: 3px; }
+.tkey {
+  flex: 1; height: 13.5px; border-radius: 4.5px; background: #fff;
+  display: grid; place-items: center;
+  font-family: 'Quicksand', sans-serif; font-size: 7.5px; font-weight: 700;
+  box-shadow: 0 1px 1.5px rgba(56, 54, 96, 0.08);
+}
+[data-theme="dark"] .skin-thumb.softpop .tkey { background: #383B4B; color: #EEF0F4; box-shadow: none; }
+[data-theme="dark"] .skin-thumb.default-skin .tkey { background: #314037; color: #E4EEE8; box-shadow: none; }
+.tkey.t-mint { background: #22C6A1 !important; color: #fff !important; flex: 1.35; }
+.tkey.t-lemon { background: linear-gradient(135deg,#FFD462,#FAFFA6) !important; flex: 1.35; }
+.tkey.t-violet { background: linear-gradient(135deg,#7D7CF4,#47469C) !important; flex: 1.55; }
+.tkey.t-sage { background: #2D6B53 !important; flex: 1.55; }
+.tkey.t-sage-soft { background: #D8E3DC !important; flex: 1.35; }
+[data-theme="dark"] .tkey.t-sage-soft { background: #2B3D31 !important; }
+.tkey.t-space { flex: 2.6; position: relative; }
+.tkey.t-space.gold::after {
+  content: ''; width: 14px; height: 2px; border-radius: 9px; background: #F5D66B;
+}
+
+.skin-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.skin-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+.skin-check {
+  width: 20px; height: 20px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(124, 126, 160, 0.3);
+  display: grid; place-items: center;
+  font-size: 11px;
+  color: transparent;
+  transition: all 0.2s var(--ease-back);
+}
+[data-theme="dark"] .skin-check { border-color: rgba(255, 255, 255, 0.18); }
+.skin-option.active .skin-check {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: #fff;
+  box-shadow: 0 3px 8px -2px var(--mint-glow);
+}
+.skin-meta {
+  font-size: 11px;
+  color: var(--subtle);
+  margin-top: 2px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-soft);
+  cursor: pointer;
+}
+.setting-row:first-child { padding-top: 2px; }
+.setting-row:last-child { border-bottom: none; padding-bottom: 2px; }
+.setting-icon {
+  width: 36px; height: 36px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line-soft);
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+.setting-icon.ic-mint { background: var(--mint-tint); border-color: rgba(34, 198, 161, 0.18); }
+.setting-icon.ic-lemon { background: var(--lemon-tint); border-color: rgba(235, 185, 50, 0.22); }
+.setting-icon.ic-coral { background: var(--coral-tint); border-color: rgba(237, 104, 111, 0.2); }
+.setting-icon.ic-violet { background: var(--violet-tint); border-color: rgba(121, 118, 223, 0.2); }
+.setting-icon.ic-lilac { background: var(--lilac-tint); border-color: rgba(162, 139, 194, 0.22); }
+
+.setting-text { flex: 1; min-width: 0; }
+.setting-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+.setting-desc {
+  font-size: 11.5px;
+  color: var(--subtle);
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+.action-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.sp-soft-btn {
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 10px 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset;
+  transition: transform 0.16s var(--ease-back), background 0.16s ease, border-color 0.16s ease;
+}
+[data-theme="dark"] .sp-soft-btn { box-shadow: none; }
+.sp-soft-btn:active { transform: scale(0.96); }
+.sp-soft-btn.primary {
+  background: var(--mint-tint);
+  border-color: rgba(34, 198, 161, 0.32);
+  color: var(--mint-deep);
+}
+.sp-soft-btn.danger {
+  background: var(--coral-tint);
+  border-color: rgba(237, 104, 111, 0.28);
+  color: var(--coral);
+}
+
+.helper-note {
+  font-size: 11.5px;
+  line-height: 1.58;
+  color: var(--subtle);
+  margin: 8px 2px 0;
+}
+
+/* Custom Slider with Filled Track */
+.slider-block { padding: 8px 0 12px; }
+.slider-block + .slider-block { border-top: 1px solid var(--line-soft); padding-top: 13px; }
+.slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 11px;
+}
+.slider-val-pill {
+  font-family: var(--latin-font);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2.5px 9.5px;
+  border-radius: 99px;
+  background: var(--mint-tint);
+  color: var(--mint-deep);
+  font-variant-numeric: tabular-nums;
+}
+.sp-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--mint) 0%, var(--mint) var(--pct, 33%), var(--bg) var(--pct, 33%), var(--bg) 100%);
+  outline: none;
+  border: 1px solid var(--line-soft);
+}
+.sp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px; height: 22px;
+  border-radius: 99px;
+  background: #FFFFFF;
+  border: 3px solid var(--mint);
+  box-shadow: 0 3px 10px var(--mint-glow), 0 1px 2px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: transform 0.15s var(--ease-back);
+}
+.sp-range::-webkit-slider-thumb:hover { transform: scale(1.08); }
+.slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 3px 0;
+  font-family: var(--latin-font);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Clipboard Sync Sub-Panel */
+.sync-subpanel {
+  margin-top: 12px;
+  padding: 13px 14px;
+  border-radius: 17px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.sync-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.sync-status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2.5px 9px;
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--subtle);
+  border: 1px solid var(--line);
+}
+.sync-status-badge.connected {
+  background: var(--mint-tint);
+  color: var(--mint-deep);
+  border-color: rgba(34, 198, 161, 0.34);
+}
+.sync-input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  margin-top: 8px;
+}
+.sync-input:focus { border-color: var(--mint); box-shadow: 0 0 0 3px var(--mint-tint-soft); }
+.invite-code-box {
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1.5px dashed rgba(34, 198, 161, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: var(--card-shadow);
+}
+.invite-code-val {
+  font-family: var(--latin-font);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--mint-deep);
+}
+.addr-pill {
+  font-family: var(--latin-font);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--subtle);
+  margin-top: 6px;
+}
+
+/* Privacy Notice Card */
+.privacy-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  padding: 13px 14px;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--subtle);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* ================== SCREEN 4: ABOUT & LICENSE ================== */
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 26px 18px 22px;
+  background:
+    radial-gradient(200px 140px at 88% 12%, rgba(34, 198, 161, 0.12), transparent 72%),
+    radial-gradient(180px 130px at 14% 88%, rgba(124, 122, 242, 0.11), transparent 72%),
+    var(--surface);
+  box-shadow: var(--card-shadow-hero);
+}
+[data-skin="default"] .about-hero {
+  background:
+    radial-gradient(200px 140px at 88% 12%, rgba(45, 107, 83, 0.08), transparent 72%),
+    var(--surface);
+}
+.about-emblem {
+  width: 72px; height: 72px;
+  border-radius: 23px;
+  background: linear-gradient(160deg, #FFFFFF 0%, #F4F5FA 100%);
+  border: 1px solid var(--line);
+  margin: 0 auto 12px;
+  display: grid; place-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 12px 26px -6px rgba(96, 95, 201, 0.22),
+    0 4px 10px -2px rgba(34, 198, 161, 0.14),
+    0 1px 0 rgba(255,255,255,0.95) inset;
+}
+[data-theme="dark"] .about-emblem {
+  background: linear-gradient(160deg, #35384A 0%, #272A38 100%);
+  box-shadow: 0 12px 26px -6px rgba(8, 9, 18, 0.56);
+}
+.about-ver-pill {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 3.5px 12px;
+  border-radius: 99px;
+  background: var(--violet-tint);
+  color: var(--iris);
+  font-family: var(--latin-font);
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(121, 118, 223, 0.18);
+}
+.about-tagline {
+  margin-top: 9px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.stat-tile {
+  border-radius: 21px;
+  padding: 15px 14px 14px;
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+.stat-tile.mint {
+  background: linear-gradient(155deg, var(--mint-tint) 0%, var(--mint-tint-soft) 100%);
+  border-color: rgba(34, 198, 161, 0.26);
+}
+.stat-tile.violet {
+  background: linear-gradient(155deg, var(--violet-tint) 0%, var(--surface) 140%);
+  border-color: rgba(121, 118, 223, 0.24);
+}
+[data-theme="dark"] .stat-tile.violet {
+  background: linear-gradient(155deg, var(--violet-tint) 0%, #2B2A42 100%);
+}
+.stat-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 24px; height: 24px;
+  border-radius: 8px;
+  display: grid; place-items: center;
+  font-family: var(--latin-font);
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.65);
+}
+[data-theme="dark"] .stat-badge { background: rgba(0, 0, 0, 0.2); }
+.stat-tile.mint .stat-badge { color: var(--mint-deep); }
+.stat-tile.violet .stat-badge { color: var(--iris); }
+.stat-num {
+  font-family: var(--latin-font);
+  font-size: 23px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-strong);
+  line-height: 1.2;
+}
+.stat-tile.mint .stat-num { color: var(--mint-deep); }
+.stat-tile.violet .stat-num { color: var(--iris); }
+.stat-label {
+  font-size: 11.5px;
+  color: var(--subtle);
+  margin-top: 5px;
+  line-height: 1.45;
+}
+
+.license-list-card { padding: 6px 14px; }
+.license-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  transition: opacity 0.14s ease;
+}
+.license-item:last-child { border-bottom: none; }
+.license-item:active { opacity: 0.6; }
+.lic-title { font-size: 13.5px; font-weight: 500; flex: 1; }
+.lic-tag {
+  font-family: var(--latin-font);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2.5px 8px;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--subtle);
+  border: 1px solid var(--line-soft);
+}
+.lic-tag.gpl { background: var(--mint-tint-soft); color: var(--mint-deep); border-color: rgba(34, 198, 161, 0.22); }
+.lic-tag.ofl { background: var(--violet-tint); color: var(--iris); border-color: rgba(121, 118, 223, 0.2); }
+
+.license-reader {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  font-family: var(--latin-font), monospace;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--ink);
+  white-space: pre-wrap;
+  box-shadow: var(--card-shadow);
+}
+
+/* Modal & Toast inside Phone */
+.phone-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 22, 34, 0.48);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 30;
+}
+.phone-modal-backdrop.open { display: flex; }
+.phone-modal {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 22px 20px 20px;
+  box-shadow: 0 24px 48px rgba(16, 18, 32, 0.3);
+  animation: paneIn 0.2s var(--ease-back);
+}
+.modal-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  margin: 0 0 8px;
+}
+.modal-body {
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--subtle);
+  margin: 0 0 18px;
+}
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.phone-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--ink-strong);
+  color: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 99px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s var(--ease-soft);
+  z-index: 35;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+.phone-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ================== RIGHT SIDE: DESIGN SPEC PANEL ================== */
+.spec-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.spec-card {
+  background: var(--studio-panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--studio-border);
+  border-radius: 22px;
+  padding: 18px 20px;
+  box-shadow: 0 8px 24px -12px rgba(48, 46, 86, 0.08);
+}
+.spec-h {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.spec-badge-dot {
+  width: 10px; height: 10px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.spec-p {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--studio-sub);
+  margin: 0;
+}
+.swatch-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.swatch {
+  border-radius: 14px;
+  padding: 9px 6px;
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 3px 10px -4px rgba(32, 30, 62, 0.14);
+}
+.swatch span {
+  display: block;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  opacity: 0.88;
+  margin-top: 2px;
+}
+.spec-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12.5px;
+  line-height: 1.76;
+  color: var(--studio-sub);
+}
+.spec-list strong { color: var(--studio-ink); }
+
+.quick-jump-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.jump-btn {
+  border: 1px solid var(--studio-border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.14s var(--ease-back), border-color 0.14s ease;
+}
+.jump-btn:hover { border-color: var(--mint); }
+.jump-btn:active { transform: scale(0.97); }
+.jump-btn small { display: block; font-size: 10.5px; font-weight: 500; color: var(--subtle); margin-top: 2px; }
+</style>
+</head>
+<body data-skin="soft-pop" data-theme="light">
+
+<!-- Top Design Review Bar -->
+<header class="studio-bar">
+  <div class="studio-brand">
+    <div class="studio-dot-badge" aria-label="Seep Type Logo">
+      <svg viewBox="10 9 80 80" width="25" height="25" fill="none">
+        <path d="M59.5 27 A14 14 0 1 0 48 49" stroke="#1FC8A0" stroke-width="11" stroke-linecap="round"/>
+        <path d="M48 49 A14 14 0 1 1 36.5 71" stroke="#6C63E0" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="66" cy="42" r="6" fill="#FFD04F"/>
+      </svg>
+    </div>
+    <div>
+      <div class="studio-title">Seep Type Android App · 轻彩视觉重设计（可交互设计稿）</div>
+      <div class="studio-sub">延续 Soft Pop 灰紫底 + 白色圆润键帽 + 薄荷/靛紫/柠黄三色功能键体系</div>
+    </div>
+  </div>
+  <div class="control-groups">
+    <div class="ctrl-pill" role="group" aria-label="页面切换">
+      <button class="ctrl-btn active" data-nav="home">首页</button>
+      <button class="ctrl-btn" data-nav="practice">随手记</button>
+      <button class="ctrl-btn" data-nav="settings">键盘设置</button>
+      <button class="ctrl-btn" data-nav="about">关于</button>
+    </div>
+    <div class="ctrl-pill" role="group" aria-label="皮肤切换">
+      <button class="ctrl-btn active" data-set-skin="soft-pop">轻彩皮肤</button>
+      <button class="ctrl-btn" data-set-skin="default">默认清绿</button>
+    </div>
+    <div class="ctrl-pill" role="group" aria-label="浅深色切换">
+      <button class="ctrl-btn active" data-set-theme="light">浅色</button>
+      <button class="ctrl-btn" data-set-theme="dark">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="stage">
+  <!-- Interactive Phone Prototype -->
+  <section class="phone-shell" aria-label="Android 手机交互预览">
+    <div class="phone-screen" id="phoneScreen">
+      <!-- Android Status Bar -->
+      <div class="status-bar">
+        <span>9:41</span>
+        <span class="status-camera" aria-hidden="true"></span>
+        <div class="status-icons">
+          <svg width="14" height="11" viewBox="0 0 14 11" fill="currentColor"><rect x="0" y="6" width="2.4" height="5" rx="1"/><rect x="3.8" y="4" width="2.4" height="7" rx="1"/><rect x="7.6" y="2" width="2.4" height="9" rx="1"/><rect x="11.4" y="0" width="2.4" height="11" rx="1"/></svg>
+          <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1.5 3.8C4.8 0.9 10.2 0.9 13.5 3.8"/><path d="M4 6.5C6 4.8 9 4.8 11 6.5"/><circle cx="7.5" cy="9.2" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <svg width="20" height="11" viewBox="0 0 20 11" fill="none"><rect x="0.8" y="1" width="16" height="9" rx="2.5" stroke="currentColor" stroke-width="1.3"/><rect x="2.8" y="3" width="11" height="5" rx="1.2" fill="currentColor"/><rect x="17.8" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <!-- Dynamic App Top Bar -->
+      <div class="app-topbar" id="appTopbar"></div>
+
+      <!-- Scrollable Screens -->
+      <div class="screen-body" id="screenBody">
+
+        <!-- ==================== SCREEN 1: HOME ==================== -->
+        <div class="screen-pane active" id="screen-home">
+          <!-- Hero Brand Card with Soft Pop Arcs & Interactive Mini Candidate Strip -->
+          <div class="hero-card">
+            <svg class="hero-decor" viewBox="0 0 160 160" fill="none">
+              <path d="M12 152C66 136 128 72 154 -6" stroke="var(--mint)" stroke-opacity="0.22" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M46 154C92 128 146 72 162 12" stroke="var(--mint-deep)" stroke-opacity="0.16" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M116 18L121 29L136 32L121 35L116 46L111 35L96 32L111 29Z" fill="var(--mint)" fill-opacity="0.32"/>
+              <path d="M138 78Q140 86 148 88Q140 90 138 98Q136 90 128 88Q136 86 138 78Z" fill="var(--gold-bar)" fill-opacity="0.84"/>
+            </svg>
+
+            <div class="mini-cand-shell">
+              <div class="mini-cand-strip" id="heroCandStrip" title="点按切换示例候选">
+                <button class="mini-cand active" data-zh="世界" data-en="world" data-pos="n." data-def="世界；领域">
+                  <span class="en">world</span><span class="zh">世界</span>
+                </button>
+                <button class="mini-cand" data-zh="时节" data-en="season" data-pos="n." data-def="季节；时令">
+                  <span class="en">season</span><span class="zh">时节</span>
+                </button>
+                <button class="mini-cand" data-zh="视界" data-en="horizon" data-pos="n." data-def="地平线；眼界">
+                  <span class="en">horizon</span><span class="zh">视界</span>
+                </button>
+                <button class="mini-cand" data-zh="公园" data-en="park" data-pos="n." data-def="公园；园区">
+                  <span class="en">park</span><span class="zh">公园</span>
+                </button>
+              </div>
+            </div>
+
+            <h1 class="hero-headline">照常输入，<br/>顺便<span class="accent-word">拾起</span>一个词。</h1>
+            <p class="hero-desc">熟悉的中文键盘，多一行英文释义。<br/>点按候选输入中文，长按看看完整英文。</p>
+
+            <div class="hero-gloss-bar" id="heroGlossBar">
+              <div class="hero-gloss-main">
+                <span class="hero-gloss-word">world</span>
+                <span class="hero-gloss-pos">n.</span>
+                <span class="hero-gloss-def">世界；领域</span>
+              </div>
+              <span class="hero-gloss-hint">点候选试看</span>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <span class="section-head-left"><span class="section-dot"></span>两步开启 Seep Type</span>
+            <span class="section-progress-pill" id="stepProgressPill">0 / 2</span>
+          </div>
+
+          <div class="step-stack">
+            <!-- Step 1 -->
+            <button class="step-card next-up" id="stepEnableBtn">
+              <div class="step-badge n1" id="stepEnableBadge">1</div>
+              <div class="step-info">
+                <div class="step-title-row">
+                  <span class="step-title">启用 Seep Type</span>
+                  <span class="step-pill" id="stepEnablePill" style="display:none;">已完成</span>
+                </div>
+                <div class="step-sub" id="stepEnableSub">允许 Seep Type 作为你的输入法</div>
+              </div>
+              <span class="step-trailing" id="stepEnableTrail">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </button>
+
+            <!-- Step 2 -->
+            <button class="step-card" id="stepChooseBtn" disabled>
+              <div class="step-badge n2" id="stepChooseBadge">2</div>
+              <div class="step-info">
+                <div class="step-title-row">
+                  <span class="step-title">切换键盘</span>
+                  <span class="step-pill" id="stepChoosePill" style="display:none;">使用中</span>
+                </div>
+                <div class="step-sub" id="stepChooseSub">请先完成第 1 步启用 Seep Type</div>
+              </div>
+              <span class="step-trailing" id="stepChooseTrail">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- Primary Practice CTA: Soft Pop Luminous Action Key -->
+          <div class="practice-cta-wrap">
+            <button class="cta-soft-key" data-go-practice>
+              <svg class="cta-sk-art" viewBox="0 0 342 54" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
+                <path d="M242 58C274 44 310 18 338 -8" stroke="rgba(255,255,255,0.24)" stroke-width="3.8" stroke-linecap="round"/>
+                <path d="M276 58C302 42 328 20 350 -2" stroke="rgba(255,255,255,0.14)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M298 11L300.5 16L306 17.5L300.5 19L298 24L295.5 19L290 17.5L295.5 16Z" fill="rgba(255,255,255,0.52)"/>
+                <path d="M32 30Q33.5 34.5 38 36Q33.5 37.5 32 42Q30.5 37.5 26 36Q30.5 34.5 32 30Z" fill="rgba(255,255,255,0.28)"/>
+              </svg>
+              <span class="cta-sk-content">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2.5" y="5" width="19" height="14" rx="4"/>
+                  <path d="M7 9.5h.01M10.5 9.5h.01M14 9.5h.01M17.5 9.5h.01M8.5 14h7"/>
+                </svg>
+                <span>试打几句</span>
+                <svg class="cta-sk-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h13"/><path d="M12.5 6.5L18 12l-5.5 5.5"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- Unified Airy Home Footer -->
+          <div class="home-footer-card">
+            <div class="privacy-strip">
+              <span class="privacy-shield-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                  <path d="M9.5 12.2l1.8 1.8 3.6-3.8"/>
+                </svg>
+              </span>
+              <span>离线运行 · 中文选词只记在本机</span>
+            </div>
+            <button class="about-row-btn" id="homeAboutBtn">
+              <span><span class="ver">0.1.0-preview.16</span> · 词库与开源许可</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--subtle)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== SCREEN 2: PRACTICE ==================== -->
+        <div class="screen-pane" id="screen-practice">
+          <div class="practice-lead">
+            <span>呼起 Seep Type 键盘，试试下面这些词</span>
+            <span style="font-family:var(--latin-font); font-weight:600; color:var(--mint-deep);">4 组示例</span>
+          </div>
+          <div class="prompt-chips" id="practicePrompts">
+            <button class="prompt-chip c1" data-py="gongyuan" data-word="公园">
+              <span class="prompt-chip-left"><span class="prompt-chip-dot"></span><span class="py">gongyuan</span></span>
+              <span class="zh-word">公园</span>
+            </button>
+            <button class="prompt-chip c2" data-py="shijie" data-word="世界">
+              <span class="prompt-chip-left"><span class="prompt-chip-dot"></span><span class="py">shijie</span></span>
+              <span class="zh-word">世界</span>
+            </button>
+            <button class="prompt-chip c3" data-py="kafei" data-word="咖啡">
+              <span class="prompt-chip-left"><span class="prompt-chip-dot"></span><span class="py">kafei</span></span>
+              <span class="zh-word">咖啡</span>
+            </button>
+            <button class="prompt-chip c4" data-py="xiguan" data-word="习惯">
+              <span class="prompt-chip-left"><span class="prompt-chip-dot"></span><span class="py">xiguan</span></span>
+              <span class="zh-word">习惯</span>
+            </button>
+          </div>
+
+          <div class="note-card">
+            <div class="note-card-header">
+              <div class="note-title-group">
+                <span class="note-title">周末的小计划</span>
+              </div>
+              <div class="note-meta-right">
+                <span class="note-count-pill" id="practiceCharCount">0 字</span>
+                <span class="gold-accent-bar" title="轻彩空格金线元素"></span>
+              </div>
+            </div>
+            <textarea class="practice-textarea" id="practiceEditor" placeholder="写点今天的小事…&#10;例如：周六下午去公园散步，顺便喝杯咖啡。"></textarea>
+            <div class="note-tip-bar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--mint-deep)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6Z"/>
+                <circle cx="18.5" cy="17.5" r="1.5" fill="var(--gold-bar)" stroke="none"/>
+              </svg>
+              <span>点候选输入中文 · 长按候选可点「输入英文」</span>
+            </div>
+          </div>
+
+          <div class="secondary-input-card">
+            <div class="secondary-label">
+              <span>单行输入测试</span>
+              <span class="action-done-pill">Done 完成键</span>
+            </div>
+            <input class="practice-single-input" id="secondaryEditor" type="text" placeholder="也可以换个输入位置" />
+          </div>
+
+          <div style="text-align:center; font-size:11px; color:var(--muted); margin: 10px 0 6px;">
+            此页内容不保存，关闭后即可开始新的随手记。
+          </div>
+        </div>
+
+        <!-- ==================== SCREEN 3: SETTINGS ==================== -->
+        <div class="screen-pane" id="screen-settings">
+
+          <!-- Group 1: Skin & Appearance -->
+          <div class="section-head"><span class="section-head-left"><span class="section-dot violet"></span>皮肤与外观</span></div>
+          <div class="sp-card">
+            <div class="skin-grid">
+              <button class="skin-option active" id="skinCardSoftPop" data-pick-skin="soft-pop">
+                <div class="skin-thumb softpop">
+                  <div class="thumb-cand-bar">
+                    <span class="tcand hi-mint">世界</span>
+                    <span class="tcand">时节</span>
+                    <span class="tcand">视界</span>
+                  </div>
+                  <div class="thumb-row">
+                    <div class="tkey" style="color:#ED686F">1</div>
+                    <div class="tkey" style="color:#22C6A1">2</div>
+                    <div class="tkey" style="color:#A28BC2">3</div>
+                    <div class="tkey" style="color:#E3A92B">4</div>
+                    <div class="tkey" style="color:#7976DF">5</div>
+                  </div>
+                  <div class="thumb-row">
+                    <div class="tkey t-mint">ab</div>
+                    <div class="tkey"></div><div class="tkey"></div><div class="tkey"></div>
+                    <div class="tkey t-lemon"></div>
+                  </div>
+                  <div class="thumb-row">
+                    <div class="tkey">123</div>
+                    <div class="tkey t-space gold"></div>
+                    <div class="tkey t-violet"></div>
+                  </div>
+                </div>
+                <div class="skin-name-row">
+                  <span class="skin-name">轻彩</span>
+                  <span class="skin-check">✓</span>
+                </div>
+                <div class="skin-meta">Quicksand · 彩色双标</div>
+              </button>
+
+              <button class="skin-option" id="skinCardDefault" data-pick-skin="default">
+                <div class="skin-thumb default-skin">
+                  <div class="thumb-cand-bar">
+                    <span class="tcand hi-sage">世界</span>
+                    <span class="tcand">时节</span>
+                    <span class="tcand">视界</span>
+                  </div>
+                  <div class="thumb-row">
+                    <div class="tkey">Q</div><div class="tkey">W</div><div class="tkey">E</div><div class="tkey">R</div><div class="tkey">T</div>
+                  </div>
+                  <div class="thumb-row">
+                    <div class="tkey t-sage-soft"></div>
+                    <div class="tkey"></div><div class="tkey"></div><div class="tkey"></div>
+                    <div class="tkey t-sage-soft"></div>
+                  </div>
+                  <div class="thumb-row">
+                    <div class="tkey t-sage-soft"></div>
+                    <div class="tkey t-space"></div>
+                    <div class="tkey t-sage"></div>
+                  </div>
+                </div>
+                <div class="skin-name-row">
+                  <span class="skin-name">默认</span>
+                  <span class="skin-check">✓</span>
+                </div>
+                <div class="skin-meta">清浅绿 · 系统字体</div>
+              </button>
+            </div>
+
+            <div style="font-size:12px; font-weight:600; color:var(--subtle); margin: 12px 2px 7px;">外观模式</div>
+            <div class="sp-segment" id="appearanceSeg">
+              <button class="sp-seg-btn" data-app-theme="system">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4"/></svg>
+                <span>跟随系统</span>
+              </button>
+              <button class="sp-seg-btn active" data-app-theme="light">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M4.5 12H2.5M21.5 12h-2M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
+                <span>浅色</span>
+              </button>
+              <button class="sp-seg-btn" data-app-theme="dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7.5 7.5 0 1 0 10.5 10.5Z"/></svg>
+                <span>深色</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Group 2: Input & Learning -->
+          <div class="section-head"><span class="section-head-left"><span class="section-dot"></span>拼音与选词学习</span></div>
+          <div class="sp-card">
+            <div style="font-size:12px; font-weight:600; color:var(--subtle); margin: 0 2px 7px;">拼音方案</div>
+            <div class="sp-segment" id="schemaSeg">
+              <button class="sp-seg-btn active" data-schema="study">全拼</button>
+              <button class="sp-seg-btn" data-schema="study_double_pinyin">自然码双拼</button>
+              <button class="sp-seg-btn" data-schema="study_flypy">小鹤双拼</button>
+            </div>
+            <p class="helper-note" style="margin-bottom:10px;">正在输入时，完成选词后再切换方案。三种方案共用本机选词记录。</p>
+
+            <div class="setting-row" data-toggle="showEnglish">
+              <div class="setting-icon ic-mint">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M26.27 15.7V10.83C26.27 7.5 24.18 5.65 20.97 5.65H10.57C7.31 5.65 5.1 7.68 5.1 10.98V17.72C5.1 20.88 7.03 22.89 9.72 23.08L9.65 26.06C9.65 26.49 9.93 26.65 10.32 26.39L15.03 23.14H17.2" stroke="var(--mint-deep)" stroke-width="2.3"/>
+                  <path d="M11.03 18.09L14.55 10.45C14.82 9.27 15.34 9.27 15.61 10.45L19.13 18.09M12.22 15.51H17.94" stroke="var(--mint-deep)" stroke-width="1.9"/>
+                  <path d="M20.42 21.86L23.03 24.3L27.74 18.99" stroke="var(--mint)" stroke-width="2.7"/>
+                </svg>
+              </div>
+              <div class="setting-text">
+                <div class="setting-title">显示英文释义</div>
+                <div class="setting-desc">候选上方显示英文。普通点按输入中文；拼音未选词时，空格提交原始拼写。</div>
+              </div>
+              <button class="sp-switch on" id="sw-showEnglish" aria-label="显示英文释义"></button>
+            </div>
+
+            <div class="setting-row" data-toggle="userLearning">
+              <div class="setting-icon ic-lemon">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9Z" stroke="var(--lemon-ink)" stroke-width="2"/>
+                  <circle cx="18.5" cy="17.5" r="2.2" fill="var(--mint)"/>
+                </svg>
+              </div>
+              <div class="setting-text">
+                <div class="setting-title">记住中文选词习惯</div>
+                <div class="setting-desc">只保存在本机；暂停后保留已有词频。长按候选可逐词遗忘。</div>
+              </div>
+              <button class="sp-switch on" id="sw-userLearning" aria-label="记住中文选词习惯"></button>
+            </div>
+
+            <div class="action-pair">
+              <button class="sp-soft-btn primary" id="exportFreqBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 16v2.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V16"/></svg>
+                <span>导出词频记忆</span>
+              </button>
+              <button class="sp-soft-btn" id="importFreqBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 16v2.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V16"/></svg>
+                <span>导入词频记忆</span>
+              </button>
+            </div>
+            <p class="helper-note">TSV 文件包含中文词条、拼音和选词次数。导入时，同一词条和拼音保留较高的次数。</p>
+          </div>
+
+          <!-- Group 3: Clipboard & Cross-Device Sync -->
+          <div class="section-head"><span class="section-head-left"><span class="section-dot coral"></span>剪贴板与跨设备同步</span></div>
+          <div class="sp-card">
+            <div class="setting-row" id="clipboardToggleRow">
+              <div class="setting-icon ic-coral">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 25V11.2C6 8.4 8 6.8 10.6 6.8H21.4C24 6.8 26 8.4 26 11.2V25" stroke="var(--coral)" stroke-width="2.4"/>
+                  <path d="M11.8 15.2H20.2M11.8 20.2H17.2" stroke="var(--coral)" stroke-width="2.3"/>
+                </svg>
+              </div>
+              <div class="setting-text">
+                <div class="setting-title">保存剪贴板历史</div>
+                <div class="setting-desc">最多记录 50 条，可置顶 10 条。历史不参与备份，关闭会清空全部历史。</div>
+              </div>
+              <button class="sp-switch on" id="sw-clipboard" aria-label="保存剪贴板历史"></button>
+            </div>
+
+            <p class="helper-note">在键盘工具栏打开剪贴板，点按条目即可粘贴。密码、敏感内容、图片和过长文本不记录。</p>
+
+            <!-- Cross-device Sync Sub-Card -->
+            <div class="sync-subpanel" id="syncPanel">
+              <div class="sync-header">
+                <span style="font-size:13.5px; font-weight:600; color:var(--ink-strong);">跨设备同步</span>
+                <span class="sync-status-badge" id="syncBadge">未连接</span>
+              </div>
+              <div style="font-size:11.5px; color:var(--subtle); line-height:1.55;">
+                通过局域网或 Tailscale 连接后，新复制的文本会自动进入对方的剪贴板历史。
+              </div>
+              <div id="syncContent"></div>
+            </div>
+          </div>
+
+          <!-- Group 4: Feel & Size -->
+          <div class="section-head"><span class="section-head-left"><span class="section-dot gold"></span>尺寸与手感</span></div>
+          <div class="sp-card">
+            <div class="slider-block">
+              <div class="slider-head">
+                <span class="setting-title">键盘高度</span>
+                <span class="slider-val-pill" id="heightVal">100%</span>
+              </div>
+              <input class="sp-range" id="heightSlider" type="range" min="90" max="120" step="10" value="100" />
+              <div class="slider-ticks"><span>90%</span><span>100%</span><span>110%</span><span>120%</span></div>
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <span class="setting-title">显示字号</span>
+                <span class="slider-val-pill" id="scaleVal">100%</span>
+              </div>
+              <input class="sp-range" id="scaleSlider" type="range" min="100" max="130" step="10" value="100" />
+              <div class="slider-ticks"><span>100%</span><span>110%</span><span>120%</span><span>130%</span></div>
+              <p class="helper-note">同时遵循系统字体大小。</p>
+            </div>
+
+            <div style="border-top: 1px solid var(--line-soft); margin-top: 4px; padding-top: 4px;">
+              <div class="setting-row" data-toggle="haptics">
+                <div class="setting-icon ic-violet">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--iris)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="7" y="4" width="10" height="16" rx="2.5"/>
+                    <path d="M3.5 8.5v7M20.5 8.5v7"/>
+                  </svg>
+                </div>
+                <div class="setting-text">
+                  <div class="setting-title">轻微触感</div>
+                  <div class="setting-desc">按键时提供短促反馈。</div>
+                </div>
+                <button class="sp-switch on" id="sw-haptics" aria-label="轻微触感"></button>
+              </div>
+              <div class="setting-row" data-toggle="reduceMotion">
+                <div class="setting-icon ic-lilac">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lilac)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="8"/>
+                    <path d="M9 12h6"/>
+                  </svg>
+                </div>
+                <div class="setting-text">
+                  <div class="setting-title">减少动态效果</div>
+                  <div class="setting-desc">即时切换状态，减少按压和候选动画。</div>
+                </div>
+                <button class="sp-switch" id="sw-reduceMotion" aria-label="减少动态效果"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="privacy-card">
+            <span class="privacy-shield-badge" style="margin-top:1px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                <path d="M9.5 12.2l1.8 1.8 3.6-3.8"/>
+              </svg>
+            </span>
+            <span>密码输入会自动关闭释义与选词学习。应用禁止个性化学习时，Seep Type 会暂停记录。用户词典不参与系统云备份或设备迁移。</span>
+          </div>
+
+          <button class="about-row-btn" id="settingsAboutBtn" style="margin-bottom:8px;">
+            <span style="font-weight:600; color:var(--ink-strong);">词库、隐私与开源许可</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--subtle)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <!-- ==================== SCREEN 4: ABOUT ==================== -->
+        <div class="screen-pane" id="screen-about">
+          <div class="sp-card about-hero">
+            <svg class="hero-decor" viewBox="0 0 160 160" fill="none" style="top:16px;right:-14px;">
+              <path d="M14 148C66 132 128 70 152 -4" stroke="var(--mint)" stroke-opacity="0.2" stroke-width="5" stroke-linecap="round"/>
+              <path d="M52 152C94 128 144 74 160 16" stroke="var(--iris)" stroke-opacity="0.16" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M116 20L121 31L136 34L121 37L116 48L111 37L96 34L111 31Z" fill="var(--mint)" fill-opacity="0.28"/>
+              <path d="M138 78Q140 86 148 88Q140 90 138 98Q136 90 128 88Q136 86 138 78Z" fill="var(--gold-bar)" fill-opacity="0.78"/>
+            </svg>
+            <div class="about-emblem" aria-label="Seep Type Logo">
+              <svg viewBox="10 9 80 80" width="50" height="50" fill="none">
+                <path d="M59.5 27 A14 14 0 1 0 48 49" stroke="#1FC8A0" stroke-width="11" stroke-linecap="round"/>
+                <path d="M48 49 A14 14 0 1 1 36.5 71" stroke="#6C63E0" stroke-width="11" stroke-linecap="round"/>
+                <circle cx="66" cy="42" r="6" fill="#FFD04F"/>
+              </svg>
+            </div>
+            <div style="font-family:var(--latin-font); font-size:23px; font-weight:700; color:var(--ink-strong); letter-spacing:-0.02em;">Seep Type</div>
+            <div class="about-ver-pill">开发预览 0.1.0-preview.16</div>
+            <div class="about-tagline">轻盈离线，照常输入顺便拾起一个词</div>
+          </div>
+
+          <div class="section-head"><span class="section-head-left"><span class="section-dot lilac"></span>本机词库</span></div>
+          <div class="stat-grid">
+            <div class="stat-tile mint">
+              <span class="stat-badge">中</span>
+              <div class="stat-num">168,420</div>
+              <div class="stat-label">中文候选记录<br/>（含读音）</div>
+            </div>
+            <div class="stat-tile violet">
+              <span class="stat-badge">En</span>
+              <div class="stat-num">42,860</div>
+              <div class="stat-label">英文开发记录<br/>（预览词库）</div>
+            </div>
+          </div>
+
+          <div class="sp-card" style="font-size:12px; line-height:1.68; color:var(--subtle);">
+            <div style="font-weight:600; color:var(--ink-strong); margin-bottom:6px;">
+              词库版本 2026.11 · 中文快照 CC-CEDICT
+            </div>
+            中文候选来自固定的 CC-CEDICT 快照及扩充词库的补充读音。英文释义沿用 Windows 开发词库，仅用于预览，未获人工发布审批。
+          </div>
+
+          <div class="section-head"><span class="section-head-left"><span class="section-dot"></span>只在本机</span></div>
+          <div class="sp-card" style="font-size:12.5px; line-height:1.7; color:var(--subtle);">
+            输入、查词与中文选词学习均离线运行。网络用于手动发起的跨设备剪贴板同步。选词记录位于应用私有目录，不上传，也不参与 Android 备份。关闭选词学习可暂停新记录；逐词遗忘不修改应用正文。
+          </div>
+
+          <div class="section-head"><span class="section-head-left"><span class="section-dot violet"></span>开源与数据许可</span></div>
+          <div class="sp-card license-list-card" id="licenseList"></div>
+        </div>
+
+        <!-- ==================== SCREEN 5: LICENSE DETAIL ==================== -->
+        <div class="screen-pane" id="screen-license">
+          <div style="margin-bottom:10px; padding:0 4px;">
+            <span class="topbar-tag" id="licenseDetailTag">LICENSE</span>
+            <div style="font-size:16px; font-weight:600; color:var(--ink-strong); margin-top:6px;" id="licenseDetailTitle"></div>
+          </div>
+          <div class="license-reader" id="licenseReader"></div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Gesture Handle -->
+      <div class="nav-indicator"></div>
+
+      <!-- In-Phone Confirm Modal (Disable Clipboard) -->
+      <div class="phone-modal-backdrop" id="clipboardModal">
+        <div class="phone-modal">
+          <h3 class="modal-title">关闭并清空历史？</h3>
+          <p class="modal-body">将删除全部剪贴板历史，包括置顶条目。系统剪贴板不受影响。</p>
+          <div class="modal-actions">
+            <button class="sp-soft-btn" id="modalCancelBtn">取消</button>
+            <button class="sp-soft-btn danger" id="modalConfirmBtn">关闭并清空</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Phone Toast -->
+      <div class="phone-toast" id="phoneToast"></div>
+    </div>
+  </section>
+
+  <!-- Right Panel: Design Language Spec & Interactive State Controls -->
+  <aside class="spec-panel">
+    <div class="spec-card">
+      <h2 class="spec-h"><span class="spec-badge-dot" style="background:var(--mint);"></span>轻彩（Soft Pop）视觉基因映射</h2>
+      <p class="spec-p">
+        把轻彩键盘最受欢迎的材质与色彩直接延续到 App 界面：<strong>柔和灰紫底板</strong>配以顶部轻盈氛围微光，托起<strong>釉面圆润键帽卡片</strong>，三颗标志性彩键（薄荷 Shift、靛紫 Send、柠黄 Del / 金色空格线）转化为清晰的功能层级。
+      </p>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#EFEFF5;color:#4E505E;">灰紫底<span>#EFEFF5</span></div>
+        <div class="swatch" style="background:#22C6A1;color:#fff;">薄荷<span>#22C6A1</span></div>
+        <div class="swatch" style="background:linear-gradient(135deg,#7D7CF4,#44439B);color:#fff;">靛紫<span>#605FC9</span></div>
+        <div class="swatch" style="background:linear-gradient(135deg,#FFD462,#FAFFA6);color:#8C6A10;">柠黄<span>#FFD462</span></div>
+        <div class="swatch" style="background:#ED686F;color:#fff;">珊瑚<span>#ED686F</span></div>
+      </div>
+    </div>
+
+    <div class="spec-card">
+      <h2 class="spec-h"><span class="spec-badge-dot" style="background:var(--iris);"></span>相比旧版页面的 5 项核心改造</h2>
+      <ul class="spec-list">
+        <li><strong>首页品牌与节奏：</strong>采用原版三色 S-Logo + 柔和薄荷/暖金微光 Hero 卡 + <strong>可交互双行候选预览条与词性释义卡</strong>；两步启用增加 <code>0/2</code> 进度徽章、当前聚焦光晕与锁定态图标；「试打几句」升级为深邃釉面靛紫弧光键帽。</li>
+        <li><strong>设置页卡片分组：</strong>4 组釉面大圆角卡片配合轻彩分色图标底托；皮肤双卡缩略图还原候选条与三色彩键；滑块采用薄荷进度轨道填充 + 清晰刻度，导出/导入改用精致矢量图标。</li>
+        <li><strong>跨设备同步流程化：</strong>将零散按钮收纳进柔和次级子卡片，清晰呈现未连接 / 创建邀请（大号 Quicksand 邀请码盒）/ 输入邀请码 / 已连接状态。</li>
+        <li><strong>随手记更有温度：</strong>练习词胶囊规整为 2×2 平衡网格，白色便签卡配轻彩暖金角光、实时字数胶囊与星芒提示条；单行测试卡去除了开发者常量感。</li>
+        <li><strong>双皮肤 & 浅深色全兼容：</strong>一键切换「轻彩 / 默认」与「浅色 / 深色」，保留全部现有 <code>testTag</code> 与 <code>practice_editor</code> / <code>secondary_editor</code> 供自动化测试无缝衔接。</li>
+      </ul>
+    </div>
+
+    <div class="spec-card">
+      <h2 class="spec-h"><span class="spec-badge-dot" style="background:var(--coral);"></span>快速交互测试场景</h2>
+      <p class="spec-p">你可以直接在左侧手机内点击体验，也可以点下面快捷按钮跳转特定交互状态：</p>
+      <div class="quick-jump-grid">
+        <button class="jump-btn" id="simHome0">首页：未启用<small>第 1 步聚焦，第 2 步锁定</small></button>
+        <button class="jump-btn" id="simHome2">首页：全部就绪<small>2/2 薄荷完成态 + 使用中</small></button>
+        <button class="jump-btn" id="simSyncInvite">设置：同步邀请态<small>查看大号 Quicksand 邀请码</small></button>
+        <button class="jump-btn" id="simClipModal">设置：清空剪贴板<small>预览轻彩珊瑚红确认弹窗</small></button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script>
+const state = {
+  screen: 'home',
+  skin: 'soft-pop',
+  theme: 'light',
+  appearanceMode: 'light',
+  enabled: false,
+  selected: false,
+  schema: 'study',
+  showEnglish: true,
+  userLearning: true,
+  clipboard: true,
+  haptics: true,
+  reduceMotion: false,
+  syncStatus: 'idle', // idle | joining | invitation | connected
+  currentLicense: null,
+};
+
+const LICENSES = [
+  ['软件源码', 'GPL-3.0-or-later', 'GNU GENERAL PUBLIC LICENSE\nVersion 3, 29 June 2007\n\nSeep Type is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation...'],
+  ['词库数据', 'CC BY-SA 4.0', 'Creative Commons Attribution-ShareAlike 4.0 International\n\n中文候选来自固定 CC-CEDICT 快照及扩充词库补充读音，遵循 CC BY-SA 4.0 协议共享与署名。'],
+  ['英文词库来源与审核状态', 'NOTICE', 'English Preview Lexicon Notice\n\n当前英文释义沿用 Windows 开发词库（含 CEFR-J / ECDICT 参考），仅用于开发预览，未获人工发布审批。'],
+  ['词频语料与作者署名', 'WORDFREQ', 'Wordfreq Corpus Attribution\n\n词频排序数据参考开源多语种词频语料统计，按原许可保留作者署名与变更说明。'],
+  ['Unicode 数据', 'Unicode', 'UNICODE, INC. LICENSE AGREEMENT - DATA FILES AND SOFTWARE\n\nUnicode Character Database files are distributed under the Unicode License v3.'],
+  ['全拼方案', 'Rime Luna', 'rime-luna-pinyin (朙月拼音)\nLGPL-3.0 / GPL-3.0-or-later compatible schema reference.'],
+  ['自然码与小鹤双拼', 'Rime Double', 'rime-double-pinyin\n自然码（ZRM）与小鹤（Flypy）双拼键位映射方案。'],
+  ['组件与数据说明', 'README', 'Android 离线数据构建与校验清单\n所有词库与字体均在构建期离线打包进 APK，运行期零联网下载。'],
+  ['第三方组件完整许可', 'THIRD-PARTY', 'Included third-party components:\n- librime (BSD-3-Clause)\n- OpenCC (Apache-2.0)\n- Jetpack Compose & Material 3 (Apache-2.0)\n- Rust JNI crates (MIT / Apache-2.0)'],
+  ['Quicksand 字体', 'SIL OFL 1.1', 'SIL OPEN FONT LICENSE Version 1.1\n\nQuicksand Variable Font (400–600)\n用于轻彩皮肤英文释义、操作键标题及 App 数值与英文排版。'],
+  ['Fredoka 切换键字体', 'SIL OFL 1.1', 'SIL OPEN FONT LICENSE Version 1.1\n\nFredoka Variable Font (500)\n用于轻彩皮肤 123 / ABC 切换键与圆润数字序号徽章。'],
+];
+
+const $ = (id) => document.getElementById(id);
+
+let toastTimer;
+function toast(msg) {
+  const el = $('phoneToast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+}
+
+function setSkin(skin) {
+  state.skin = skin;
+  document.body.dataset.skin = skin;
+  document.querySelectorAll('[data-set-skin]').forEach(b => b.classList.toggle('active', b.dataset.setSkin === skin));
+  $('skinCardSoftPop').classList.toggle('active', skin === 'soft-pop');
+  $('skinCardDefault').classList.toggle('active', skin === 'default');
+}
+
+function setTheme(theme) {
+  state.theme = theme;
+  document.body.dataset.theme = theme;
+  document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.toggle('active', b.dataset.setTheme === theme));
+  renderTopbar();
+}
+
+function navigate(screen) {
+  state.screen = screen;
+  document.querySelectorAll('.screen-pane').forEach(p => p.classList.remove('active'));
+  $(`screen-${screen}`).classList.add('active');
+  $('screenBody').scrollTop = 0;
+  document.querySelectorAll('[data-nav]').forEach(b => {
+    const active = b.dataset.nav === screen || (screen === 'license' && b.dataset.nav === 'about');
+    b.classList.toggle('active', active);
+  });
+  renderTopbar();
+}
+
+function renderTopbar() {
+  const bar = $('appTopbar');
+  const isDark = state.theme === 'dark';
+  const themeIcon = isDark
+    ? `<svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="16" cy="16" r="5.1"/><path d="M16 4.5V7M16 25V27.5M4.5 16H7M25 16H27.5M7.8 7.8L9.6 9.6M22.4 22.4L24.2 24.2M7.8 24.2L9.6 22.4M22.4 9.6L24.2 7.8"/></svg>`
+    : `<svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6C12.2 14.3 18.7 22 26.3 20.1C24.3 25 19.2 27.6 14 26.4C8.2 25 4.8 20.1 5.7 14.6C6.4 10.2 9.8 6.7 14.5 6Z"/></svg>`;
+  const menuIcon = `<svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M11.5 8H23M5.5 16H26.5M8 24H19.5"/></svg>`;
+  const backIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`;
+
+  if (state.screen === 'home') {
+    bar.innerHTML = `
+      <div class="brand-mark-mini" aria-label="Seep Type Logo">
+        <svg viewBox="10 9 80 80" width="26" height="26" fill="none">
+          <path d="M59.5 27 A14 14 0 1 0 48 49" stroke="#1FC8A0" stroke-width="11" stroke-linecap="round"/>
+          <path d="M48 49 A14 14 0 1 1 36.5 71" stroke="#6C63E0" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="66" cy="42" r="6" fill="#FFD04F"/>
+        </svg>
+      </div>
+      <div class="topbar-title-wrap">
+        <span class="topbar-title latin">Seep Type</span>
+        <span class="topbar-tag">${state.skin === 'soft-pop' ? '轻彩' : '默认'}</span>
+      </div>
+      <button class="keycap-icon-btn" id="topThemeBtn" title="切换浅深色">${themeIcon}</button>
+      <button class="keycap-icon-btn" id="topSettingsBtn" title="键盘设置">${menuIcon}</button>
+    `;
+    $('topThemeBtn').onclick = () => {
+      const next = state.theme === 'light' ? 'dark' : 'light';
+      state.appearanceMode = next;
+      setTheme(next);
+      syncAppearanceSeg();
+      toast(next === 'dark' ? '已切换至深色外观' : '已切换至浅色外观');
+    };
+    $('topSettingsBtn').onclick = () => navigate('settings');
+  } else {
+    const titles = { practice: '随手记', settings: '键盘设置', about: '关于 Seep Type', license: '开源许可' };
+    const rightBtn = state.screen === 'practice'
+      ? `<button class="keycap-icon-btn" id="clearNoteBtn" title="清空内容"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg></button>`
+      : '';
+    bar.innerHTML = `
+      <button class="keycap-icon-btn" id="topBackBtn" title="返回">${backIcon}</button>
+      <div class="topbar-title-wrap"><span class="topbar-title">${titles[state.screen]}</span></div>
+      ${rightBtn}
+    `;
+    $('topBackBtn').onclick = () => navigate(state.screen === 'license' ? 'about' : 'home');
+    if ($('clearNoteBtn')) {
+      $('clearNoteBtn').onclick = () => {
+        $('practiceEditor').value = '';
+        $('secondaryEditor').value = '';
+        updatePracticeCount();
+        toast('已清空随手记内容');
+      };
+    }
+  }
+}
+
+const CHEVRON_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>`;
+const LOCK_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+
+function renderSteps() {
+  const s1 = $('stepEnableBtn'), s2 = $('stepChooseBtn');
+  const step1Done = state.enabled;
+  const step2Done = state.enabled && state.selected;
+  const doneCount = (step1Done ? 1 : 0) + (step2Done ? 1 : 0);
+
+  const progressPill = $('stepProgressPill');
+  progressPill.textContent = doneCount === 2 ? '已就绪 · 2/2' : `${doneCount} / 2`;
+  progressPill.classList.toggle('all-done', doneCount === 2);
+
+  s1.classList.toggle('done', step1Done);
+  s1.classList.toggle('next-up', !step1Done);
+  $('stepEnableBadge').textContent = step1Done ? '✓' : '1';
+  $('stepEnablePill').style.display = step1Done ? 'inline-block' : 'none';
+  $('stepEnableSub').textContent = step1Done ? '已在系统中启用' : '允许 Seep Type 作为你的输入法';
+
+  s2.disabled = !step1Done;
+  s2.classList.toggle('done', step2Done);
+  s2.classList.toggle('next-up', step1Done && !step2Done);
+  $('stepChooseBadge').textContent = step2Done ? '✓' : '2';
+  $('stepChoosePill').style.display = step2Done ? 'inline-block' : 'none';
+  $('stepChooseSub').textContent = !step1Done
+    ? '请先完成第 1 步启用 Seep Type'
+    : (step2Done ? 'Seep Type 正在使用中' : '选择 Seep Type，开始自在输入');
+  $('stepChooseTrail').innerHTML = step1Done ? CHEVRON_SVG : LOCK_SVG;
+}
+
+function updateSliderFill(el) {
+  const min = Number(el.min), max = Number(el.max), val = Number(el.value);
+  const pct = ((val - min) / (max - min)) * 100;
+  el.style.setProperty('--pct', `${pct}%`);
+}
+
+function updatePracticeCount() {
+  const len = $('practiceEditor').value.trim().length;
+  $('practiceCharCount').textContent = `${len} 字`;
+}
+
+function syncAppearanceSeg() {
+  document.querySelectorAll('#appearanceSeg .sp-seg-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.appTheme === state.appearanceMode);
+  });
+}
+
+function renderSync() {
+  const panel = $('syncPanel');
+  panel.style.display = state.clipboard ? 'block' : 'none';
+  const badge = $('syncBadge');
+  const content = $('syncContent');
+
+  if (state.syncStatus === 'idle') {
+    badge.textContent = '未连接';
+    badge.classList.remove('connected');
+    content.innerHTML = `
+      <div class="action-pair">
+        <button class="sp-soft-btn primary" id="syncHostBtn">创建邀请</button>
+        <button class="sp-soft-btn" id="syncJoinBtn">输入邀请码</button>
+      </div>
+    `;
+    $('syncHostBtn').onclick = () => { state.syncStatus = 'invitation'; renderSync(); toast('已生成 5 分钟有效邀请码'); };
+    $('syncJoinBtn').onclick = () => { state.syncStatus = 'joining'; renderSync(); };
+  } else if (state.syncStatus === 'joining') {
+    badge.textContent = '等待填写';
+    badge.classList.remove('connected');
+    content.innerHTML = `
+      <input class="sync-input" id="syncAddrInput" placeholder="对方的局域网或 Tailscale 地址 (如 100.64.0.8)" value="192.168.1.24" />
+      <input class="sync-input" id="syncCodeInput" type="password" placeholder="邀请码" value="849201" />
+      <div class="action-pair">
+        <button class="sp-soft-btn primary" id="syncConnectBtn">连接</button>
+        <button class="sp-soft-btn" id="syncBackBtn">返回</button>
+      </div>
+    `;
+    $('syncConnectBtn').onclick = () => { state.syncStatus = 'connected'; renderSync(); toast('跨设备剪贴板已连接'); };
+    $('syncBackBtn').onclick = () => { state.syncStatus = 'idle'; renderSync(); };
+  } else if (state.syncStatus === 'invitation') {
+    badge.textContent = '等待连接 · 5 分钟';
+    badge.classList.remove('connected');
+    content.innerHTML = `
+      <div class="addr-pill">本机地址：192.168.1.18 · 100.88.14.9</div>
+      <div class="invite-code-box">
+        <span class="invite-code-val">K7M4-92Q</span>
+        <button class="sp-soft-btn primary" id="copyCodeBtn" style="padding:6px 11px;font-size:11.5px;">复制</button>
+      </div>
+      <div class="action-pair">
+        <button class="sp-soft-btn" id="simPeerJoinBtn">模拟对方连入</button>
+        <button class="sp-soft-btn danger" id="cancelSyncBtn">取消连接</button>
+      </div>
+    `;
+    $('copyCodeBtn').onclick = () => toast('已复制邀请码（不记入剪贴板历史）');
+    $('simPeerJoinBtn').onclick = () => { state.syncStatus = 'connected'; renderSync(); toast('对方设备已接入同步'); };
+    $('cancelSyncBtn').onclick = () => { state.syncStatus = 'idle'; renderSync(); };
+  } else {
+    badge.textContent = '● 已连接';
+    badge.classList.add('connected');
+    content.innerHTML = `
+      <div style="margin-top:8px; font-size:12px; color:var(--mint-deep); font-weight:600;">
+        正在与 100.88.14.9 实时同步新复制文本
+      </div>
+      <div style="margin-top:10px;">
+        <button class="sp-soft-btn danger" id="disconnectSyncBtn" style="width:100%;">断开连接</button>
+      </div>
+    `;
+    $('disconnectSyncBtn').onclick = () => { state.syncStatus = 'idle'; renderSync(); toast('已断开跨设备同步'); };
+  }
+}
+
+function renderLicenses() {
+  $('licenseList').innerHTML = LICENSES.map(([title, tag], i) => {
+    const cls = tag.includes('GPL') || tag.includes('CC BY') ? 'gpl' : (tag.includes('OFL') ? 'ofl' : '');
+    return `
+      <button class="license-item" data-lic="${i}">
+        <span class="lic-title">${title}</span>
+        <span class="lic-tag ${cls}">${tag}</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--subtle)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    `;
+  }).join('');
+  $('licenseList').querySelectorAll('.license-item').forEach(btn => {
+    btn.onclick = () => {
+      const [title, tag, body] = LICENSES[Number(btn.dataset.lic)];
+      $('licenseDetailTitle').textContent = title;
+      $('licenseDetailTag').textContent = tag;
+      $('licenseReader').textContent = body;
+      navigate('license');
+    };
+  });
+}
+
+/* ==================== WIRE UP INTERACTIONS ==================== */
+document.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => navigate(b.dataset.nav));
+document.querySelectorAll('[data-set-skin]').forEach(b => b.onclick = () => { setSkin(b.dataset.setSkin); renderTopbar(); });
+document.querySelectorAll('[data-set-theme]').forEach(b => b.onclick = () => {
+  state.appearanceMode = b.dataset.setTheme;
+  setTheme(b.dataset.setTheme);
+  syncAppearanceSeg();
+});
+
+// Hero mini candidate interactive bar
+let glossPulseTimer;
+$('heroCandStrip').querySelectorAll('.mini-cand').forEach(btn => {
+  btn.onclick = () => {
+    $('heroCandStrip').querySelectorAll('.mini-cand').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    const bar = $('heroGlossBar');
+    bar.innerHTML = `
+      <div class="hero-gloss-main">
+        <span class="hero-gloss-word">${btn.dataset.en}</span>
+        <span class="hero-gloss-pos">${btn.dataset.pos}</span>
+        <span class="hero-gloss-def">${btn.dataset.def}</span>
+      </div>
+      <span class="hero-gloss-hint">长按查看释义</span>
+    `;
+    bar.classList.add('pulse');
+    clearTimeout(glossPulseTimer);
+    glossPulseTimer = setTimeout(() => bar.classList.remove('pulse'), 520);
+  };
+});
+
+// Setup Steps
+$('stepEnableBtn').onclick = () => {
+  state.enabled = !state.enabled;
+  if (!state.enabled) state.selected = false;
+  renderSteps();
+  toast(state.enabled ? '第 1 步完成：已在系统启用 Seep Type' : '已重置为未启用状态');
+};
+$('stepChooseBtn').onclick = () => {
+  if (!state.enabled) return;
+  state.selected = !state.selected;
+  renderSteps();
+  toast(state.selected ? 'Seep Type 已设为当前输入法' : '已取消默认输入法选中');
+};
+document.querySelectorAll('[data-go-practice]').forEach(btn => btn.onclick = () => navigate('practice'));
+$('homeAboutBtn').onclick = () => navigate('about');
+$('settingsAboutBtn').onclick = () => navigate('about');
+
+// Practice prompt chips & live character count
+$('practiceEditor').addEventListener('input', updatePracticeCount);
+$('practicePrompts').querySelectorAll('.prompt-chip').forEach(chip => {
+  chip.onclick = () => {
+    $('practiceEditor').focus();
+    toast(`已聚焦输入框 · 试试键入 ${chip.dataset.py}（${chip.dataset.word}）`);
+  };
+});
+
+// Settings skin & appearance
+document.querySelectorAll('[data-pick-skin]').forEach(card => {
+  card.onclick = () => {
+    setSkin(card.dataset.pickSkin);
+    renderTopbar();
+    toast(card.dataset.pickSkin === 'soft-pop' ? '已应用轻彩皮肤' : '已切换至默认清浅绿');
+  };
+});
+$('appearanceSeg').querySelectorAll('.sp-seg-btn').forEach(btn => {
+  btn.onclick = () => {
+    state.appearanceMode = btn.dataset.appTheme;
+    syncAppearanceSeg();
+    if (btn.dataset.appTheme === 'dark') setTheme('dark');
+    else setTheme('light');
+  };
+});
+$('schemaSeg').querySelectorAll('.sp-seg-btn').forEach(btn => {
+  btn.onclick = () => {
+    state.schema = btn.dataset.schema;
+    $('schemaSeg').querySelectorAll('.sp-seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+    toast(`已切换拼音方案：${btn.textContent}`);
+  };
+});
+
+// Generic switches
+document.querySelectorAll('[data-toggle]').forEach(row => {
+  row.onclick = () => {
+    const key = row.dataset.toggle;
+    state[key] = !state[key];
+    $(`sw-${key}`).classList.toggle('on', state[key]);
+    if (key === 'reduceMotion') document.body.dataset.reduceMotion = String(state.reduceMotion);
+  };
+});
+
+// Clipboard switch with confirm modal on disable
+$('clipboardToggleRow').onclick = () => {
+  if (state.clipboard) {
+    $('clipboardModal').classList.add('open');
+  } else {
+    state.clipboard = true;
+    $('sw-clipboard').classList.add('on');
+    renderSync();
+    toast('已开启剪贴板历史');
+  }
+};
+$('modalCancelBtn').onclick = () => $('clipboardModal').classList.remove('open');
+$('modalConfirmBtn').onclick = () => {
+  $('clipboardModal').classList.remove('open');
+  state.clipboard = false;
+  state.syncStatus = 'idle';
+  $('sw-clipboard').classList.remove('on');
+  renderSync();
+  toast('已关闭并清空剪贴板历史');
+};
+
+// Export / Import
+$('exportFreqBtn').onclick = () => toast('正在导出 SeepType-词频记忆.tsv …');
+$('importFreqBtn').onclick = () => toast('请选择词频记忆 TSV 文件…');
+
+// Sliders with filled track
+$('heightSlider').oninput = (e) => {
+  $('heightVal').textContent = `${e.target.value}%`;
+  updateSliderFill(e.target);
+};
+$('scaleSlider').oninput = (e) => {
+  $('scaleVal').textContent = `${e.target.value}%`;
+  updateSliderFill(e.target);
+};
+
+// Right-side Quick Scenario Buttons
+$('simHome0').onclick = () => { state.enabled = false; state.selected = false; renderSteps(); navigate('home'); };
+$('simHome2').onclick = () => { state.enabled = true; state.selected = true; renderSteps(); navigate('home'); };
+$('simSyncInvite').onclick = () => {
+  state.clipboard = true;
+  $('sw-clipboard').classList.add('on');
+  state.syncStatus = 'invitation';
+  renderSync();
+  navigate('settings');
+  setTimeout(() => { $('syncPanel').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+};
+$('simClipModal').onclick = () => {
+  state.clipboard = true;
+  $('sw-clipboard').classList.add('on');
+  renderSync();
+  navigate('settings');
+  setTimeout(() => $('clipboardModal').classList.add('open'), 120);
+};
+
+// Initial render (supports ?screen=...&theme=...&skin=...&ready=1 for direct preview links)
+const params = new URLSearchParams(location.search);
+if (params.get('skin') === 'default' || params.get('skin') === 'soft-pop') setSkin(params.get('skin'));
+if (params.get('theme') === 'dark' || params.get('theme') === 'light') {
+  state.appearanceMode = params.get('theme');
+  setTheme(params.get('theme'));
+  syncAppearanceSeg();
+}
+if (params.get('ready') === '1') {
+  state.enabled = true;
+  state.selected = true;
+}
+renderTopbar();
+renderSteps();
+renderSync();
+renderLicenses();
+updateSliderFill($('heightSlider'));
+updateSliderFill($('scaleSlider'));
+updatePracticeCount();
+if (['home', 'practice', 'settings', 'about'].includes(params.get('screen'))) {
+  navigate(params.get('screen'));
+}
+if (params.get('sync') === 'invite') {
+  state.syncStatus = 'invitation';
+  renderSync();
+}
+if (params.get('scroll') === 'bottom') {
+  $('screenBody').scrollTop = $('screenBody').scrollHeight;
+}
+</script>
+</body>
+</html>

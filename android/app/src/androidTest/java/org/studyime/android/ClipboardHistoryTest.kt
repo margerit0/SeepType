@@ -311,6 +311,8 @@ class ClipboardHistoryTest {
 
             d.context.startActivity(Intent(d.context, MainActivity::class.java).putExtra("screen", "settings")
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+            ui.wait(Until.hasObject(By.text("皮肤与外观")), 5000)
+            repeat(4) { if (!ui.hasObject(By.res("settings_clipboard_toggle"))) ui.swipe(300, 1100, 300, 450, 20) }
             val setting = ui.wait(Until.findObject(By.res("settings_clipboard_toggle")), 5000) ?: error("Clipboard setting missing")
             setting.click()
             waitFor("App settings can enable history", { history().enabled })

@@ -22,8 +22,8 @@ class ScenarioTest {
         val ui = d.device
         val fallback = ui.executeShellCommand("ime list -s").lineSequence().map(String::trim)
             .first { it.contains("inputmethod.latin") }
-        val selected = By.text("拾词正在使用中")
-        val unselected = By.text("选择拾词，开始自在输入")
+        val selected = By.text("Seep Type 正在使用中")
+        val unselected = By.text("选择 Seep Type，开始自在输入")
 
         d.context.startActivity(Intent(d.context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
@@ -146,7 +146,7 @@ class ScenarioTest {
                     d.instrumentation.runOnMainSync { prefs.update { it.copy(theme = theme) } }
                     d.context.startActivity(Intent(d.context, MainActivity::class.java).putExtra("screen", screen)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
-                    assertTrue(ui.wait(Until.hasObject(By.textContains(when (screen) { "settings" -> "拼音方案"; "about" -> "关于拾词"; else -> "顺便拾起一个词" })), 8000))
+                    assertTrue(ui.wait(Until.hasObject(By.textContains(when (screen) { "settings" -> "拼音方案"; "about" -> "关于 Seep Type"; else -> "顺便拾起一个词" })), 8000))
                     ui.waitForIdle()
                     SystemClock.sleep(200)
                     shot("$screen-$theme")
