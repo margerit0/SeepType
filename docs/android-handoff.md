@@ -2,6 +2,14 @@
 
 更新于 2026-12-16（Asia/Shanghai）。本节是当前交接；后面的 2026-11-11／20 材料保留为历史记录，其旧任务、授权描述和设备命令不作为当前执行计划。
 
+## 2026-12-16 Preview 16 发布接续
+
+横屏悬浮键盘、居中长空格、窄中英文键和恢复的详情键已纳入 [`0.1.0-preview.16`](releases.md#android-preview-16)。最终发行签名 APK 为 `StudyIME-0.1.0-preview.16-arm64-x86_64.apk`，SHA-256 `40d4fd7adeb1629b1ff32d34fc0abbe601350a9e487af25d55833a0e154d05b2`，证书与 `preview.15` 相同；已更新 README 下载入口和最终发行 APK 的浅深色实拍。
+
+本版在 API35 重新通过 30/30 轮普通输入、210 个阶段、158 项横屏、7 项候选栏回归、14 项单元测试、54 项 Rust 测试和两种 lint。从 `preview.15` 覆盖安装，先打开一次 SeepType 后的旧词频保留与继续学习通过；直接返回编辑器的首次重绑未通过记录保留。设备与包身份、映射及原始报告在 `.cache/preview16-release/20261216-01`，汇总为 `evidence/RESULTS.json`。两个 AVD、专用 ADB 5117 / 5118 与任务进程均已退出，共享 Ubuntu-24.04 保留。
+
+英文配对和整体无障碍自动化仍是独立的未完成项，普通输入与横屏通过不能替代。以下 `preview.15` 标签、冻结 APK 与历史失败不移动、不重新发布；其调查入口 `.cache/preview15-release/handoff/NEXT.md` 继续保留原范围。
+
 ## 2026-12-16 横屏布局接续
 
 当前工作区已实现悬浮分区横屏，并完成最新修正：只保留拖动横线，去掉额外“符”键，恢复左侧详情键，收窄中英文键并移到空格右侧，通过等宽左右分组使长空格严格居中。布局、最新实拍和 [SeepType-landscape-centered-20261216-api35.apk](../.cache/landscape-floating/20261216-02/delivery/SeepType-landscape-centered-20261216-api35.apk) 见[横屏记录](android-landscape.md)；APK SHA-256 `5ec731f5d9aaf11b6bdfd179c337677f4cfa40f3fae36ed507da49ac21f3b7e1`。
@@ -14,7 +22,7 @@
 
 用户已决定后续使用 **Android 15 / API35** 测试，Android 11 / API30 退出测试矩阵，不再作为验收门槛或排查下一步。已有 API30 失败报告保留为历史证据，不改写为通过。这项决定调整测试范围，不改变 APK 的 `minSdk`。
 
-当前工作目录为 `D:\SeepType-public`，基线提交 `4ee2167e4025e42881f8ca5d7921dffbbe8d3206`，已发布标签 `android-v0.1.0-preview.15`。此次继续调查与回归，不移动标签，不重新发布。保留六按钮工具栏整组居中行为。
+当前工作目录为 `D:\SeepType-public`。此前 `preview.15` 调查基线为提交 `4ee2167e4025e42881f8ca5d7921dffbbe8d3206`、标签 `android-v0.1.0-preview.15`；该标签和冻结发行材料不移动、不重新发布。当前新版为上面的 `preview.16`，继续保留六按钮工具栏整组居中行为。
 
 先读取根 [AGENTS.md](../AGENTS.md) 和本地当前 [下一步计划](../.cache/preview15-release/handoff/NEXT.md)。本地交接入口为 `.cache/preview15-release/handoff/START-PROMPT.txt`、`CONTEXT.md` 和 `NEXT.md`；冻结发行材料仍由同目录 `MANIFEST.json` 标识。`.cache` 不随 Git clone 自动复制，换工作目录时需另外取得这些证据。
 

@@ -2,6 +2,14 @@
 
 更新于 2026-12-16。按本轮横屏参考图先制作设计稿，再修改 Android 输入法。
 
+## Preview 16 发行版
+
+横屏功能已纳入 [Android 0.1.0-preview.16](releases.md#android-preview-16)，最终发行签名 APK 的 SHA-256 为 `40d4fd7adeb1629b1ff32d34fc0abbe601350a9e487af25d55833a0e154d05b2`。新版[浅色实拍](images/android-landscape-preview16-light.png)和[深色实拍](images/android-landscape-preview16-dark.png)来自该签名 APK 的 API35 模拟器，仅裁剪键盘区域，没有重新绘制；摘要与裁剪范围见[图像记录](images/android-landscape-preview16-captures.json)。
+
+本版重新通过 158 项横屏检查、7 项候选栏回归、14 项单元测试、54 项 Rust 测试和两种 lint；新独占 API35 环境通过 30/30 轮普通输入、210 个阶段，没有捕获到运行时异常，IME PID 一致。从 `preview.15` 覆盖安装后，先打开一次 SeepType，再返回编辑器，词频保留和继续学习通过。直接返回编辑器的首次重绑未通过记录仍保留，英文配对／整体无障碍验收仍未完成。
+
+本机发行证据在 `.cache/preview16-release/20261216-01/evidence/RESULTS.json`，两个 AVD、专用 ADB 5117 / 5118 和任务脚本均已退出；共享 WSL 环境保留。以下设计与开发包记录继续保留各自的历史 APK 摘要。
+
 [浅色设计稿](../prototype/android/landscape-floating/design-light.png)、[深色设计稿](../prototype/android/landscape-floating/design-dark.png)和[交互设计源文件](../prototype/android/landscape-floating/design.html)记录本轮设计。
 
 [实现后的浅色实拍](../prototype/android/landscape-floating/implemented-light.png)和[深色实拍](../prototype/android/landscape-floating/implemented-dark.png)来自本轮 Release APK 的 Android 15 / API35 独占模拟器。图片只裁剪实际键盘区域，没有重新绘制；裁剪范围与摘要见[图像记录](../prototype/android/landscape-floating/implemented-captures.json)。
