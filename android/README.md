@@ -83,7 +83,7 @@ python -X utf8 tools/android/verify_artifact.py --apk android/app/build/outputs/
 
 横屏悬浮键盘的长空格已居中，中英文键保持窄宽度并移到右侧；底排左侧保留候选词详情键，拖动条只显示横线。当前开发安装包、实拍和 API35 验证见[横屏布局记录](../docs/android-landscape.md)。
 
-后续测试基线为 **Android 15 / API35**，Android 11 / API30 已退出测试矩阵。当前发行版 [`preview.16`](../docs/releases.md#android-preview-16) 的最终签名 APK 通过 30/30 轮普通输入、210 个阶段和 158 项横屏检查；从 `preview.15` 覆盖安装、打开一次 SeepType 后的词频保留与继续学习也通过。英文配对和整体无障碍自动化仍需单独验证。当前设备入口、窗口就绪等待和下一步任务见 [Android 交接](../docs/android-handoff.md)。
+后续测试基线为 **Android 15 / API35**，Android 11 / API30 已退出测试矩阵。当前发行版 [`preview.17`](../docs/releases.md#android-preview-17) 的最终签名 APK 通过 30/30 轮普通输入、210 个阶段，并完成 38 张 App 原生实拍；Debug 的 8 项 App UI 回归通过。从 `preview.16` 覆盖安装、打开一次 SeepType 后的词频保留与继续学习也通过。英文配对和整体无障碍自动化仍需单独验证。当前设备入口、窗口就绪等待和下一步任务见 [Android 交接](../docs/android-handoff.md)。
 
 `tools/android/emulator.py`、`tools/android/acceptance.py` 和 `启动安卓验收.cmd` 仍默认 API30，暂不用于新测试；需要使用时先迁移到 API35 并核验设备身份。当前从最新 API35 调查脚本派生独占运行，数据与临时目录使用 D 盘，结束前按根 AGENTS.md 关闭实例。
 

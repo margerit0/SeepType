@@ -2,6 +2,14 @@
 
 更新于 2026-12-17（Asia/Shanghai）。本节是当前交接；后面的 2026-11-11／20 材料保留为历史记录，其旧任务、授权描述和设备命令不作为当前执行计划。
 
+## 2026-12-17 Preview 17 发布接续
+
+App UI 改版已纳入 [`0.1.0-preview.17`](releases.md#android-preview-17)，README 更新下载入口，改版说明与实拍集中在发布说明。最终发行签名 APK 为 `StudyIME-0.1.0-preview.17-arm64-x86_64.apk`，SHA-256 `0fcb8fb2d810d897eed91fd362562c7e6cca3fbd89e40e9400fdf31763ad1d5a`；发行证书与 `preview.16` 相同，版本号为 17。
+
+最终签名 APK 在新独占 API35 环境通过 30/30 轮普通输入、210 个业务阶段，IME PID 一致、无运行时异常，未连接 UiAutomation。从 `preview.16` 覆盖安装后先打开一次 SeepType，UID、首次安装时间与旧词频保留，继续学习和重开键盘持久化通过。另一独占 API35 设备完成 38 张最终 APK 原生实拍，Debug 与当前 runner 的 8 项 App UI 回归通过；14 项单元测试、两种 lint、签名、资源与双 ABI / 16 KiB 静态对齐通过。
+
+原始报告、映射和构建输入在 `.cache/preview17-release/20261217-01`，汇总为 `evidence/RESULTS.json`。AVD `ST17A35_2026121701_A35_ordinary` / `ST17A35_2026121701_A35_ui`、序列号 `emulator-5640` / `emulator-5642`、专用 ADB 5131 / 5132 与任务进程均已退出。共享 Ubuntu-24.04 保留；英文配对、整体无障碍自动化、ARM64 真机与实际 16 KiB 页面运行仍待验证。
+
 ## 2026-12-17 App UI 重写接续
 
 首页、随手记、键盘设置、关于与许可页面已改为轻彩／默认两套原生 App 外观，入口为 `android/app/src/main/java/org/studyime/android/ui/app`，设计稿与说明见 [App 重设计](../prototype/android/app-redesign/README.md)。保留设置业务、两个原生编辑器 ID 和现有测试标识。
@@ -30,7 +38,7 @@
 
 用户已决定后续使用 **Android 15 / API35** 测试，Android 11 / API30 退出测试矩阵，不再作为验收门槛或排查下一步。已有 API30 失败报告保留为历史证据，不改写为通过。这项决定调整测试范围，不改变 APK 的 `minSdk`。
 
-当前工作目录为 `D:\SeepType-public`。此前 `preview.15` 调查基线为提交 `4ee2167e4025e42881f8ca5d7921dffbbe8d3206`、标签 `android-v0.1.0-preview.15`；该标签和冻结发行材料不移动、不重新发布。当前新版为上面的 `preview.16`，继续保留六按钮工具栏整组居中行为。
+当前工作目录为 `D:\SeepType-public`。此前 `preview.15` 调查基线为提交 `4ee2167e4025e42881f8ca5d7921dffbbe8d3206`、标签 `android-v0.1.0-preview.15`；该标签和冻结发行材料不移动、不重新发布。当前新版为上面的 `preview.17`，继续保留六按钮工具栏整组居中行为。
 
 先读取根 [AGENTS.md](../AGENTS.md) 和本地当前 [下一步计划](../.cache/preview15-release/handoff/NEXT.md)。本地交接入口为 `.cache/preview15-release/handoff/START-PROMPT.txt`、`CONTEXT.md` 和 `NEXT.md`；冻结发行材料仍由同目录 `MANIFEST.json` 标识。`.cache` 不随 Git clone 自动复制，换工作目录时需另外取得这些证据。
 

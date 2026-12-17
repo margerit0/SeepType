@@ -4,6 +4,22 @@
 
 2026-12-15，用户决定 Android 11 / API30 退出后续测试矩阵，普通输入、无障碍自动化和受影响的功能回归以 API35 为基线。当前任务和设备入口见 [Android 交接](android-handoff.md)；历史 API30 结果保留，不作为新的验收门槛。
 
+## 2026-12-17 Preview 17 发行验证
+
+最终签名 APK 为 `StudyIME-0.1.0-preview.17-arm64-x86_64.apk`，16,527,110 字节，SHA-256 `0fcb8fb2d810d897eed91fd362562c7e6cca3fbd89e40e9400fdf31763ad1d5a`；发行证书与 `preview.16` 一致。构建期间源码与准备好的原生输入未改变，仅使用本机已有 Android 15 / API35 x86_64 镜像测试。
+
+| 范围 | 结果 |
+| --- | --- |
+| 最终签名 APK 普通输入 | 30/30 轮、210 个业务阶段通过；无运行时异常，IME PID 一致，未连接 UiAutomation |
+| 从 preview.16 覆盖升级 | UID、首次安装时间及旧词频保留；打开 SeepType 后继续学习、重开持久化通过 |
+| Debug App UI 回归 | 7 项 AppUiTest 与首页输入法状态回归，共 8/8 通过，实际安装的 Debug 与 runner 摘要匹配 |
+| 最终签名 APK 原生实拍 | 38 张，覆盖两套皮肤、浅深色、320 dp 小屏及系统字号 2.0 |
+| 构建与静态检查 | Debug / Release 构建、14 项单元测试、两种 lint、签名、双 ABI、资源摘要与 16 KiB 静态对齐通过 |
+
+普通输入使用独立被动编辑器，等待新窗口就绪后再点击，保留文字、显隐、PID、无障碍及生命周期断言。升级验证按安装说明先打开一次 SeepType；下方 `preview.16` 的直接返回编辑器重绑失败记录仍保留。本版没有重新统计旧版的 158 项横屏和 54 项 Rust 测试。
+
+原始报告、APK 与 R8 映射在 `.cache/preview17-release/20261217-01`，汇总为 `evidence/RESULTS.json`。两台 AVD、`emulator-5640` / `emulator-5642`、专用 ADB 5131 / 5132 与任务后台进程均已退出；共享 Ubuntu-24.04 保留。英文配对、整体无障碍自动化、ARM64 真机及实际 16 KiB 页面运行仍待验证。实拍见 [Preview 17 发布说明](releases.md#android-preview-17)。
+
 ## 2026-12-16 Preview 16 发行验证
 
 最终签名 APK 为 `StudyIME-0.1.0-preview.16-arm64-x86_64.apk`，16,416,518 字节，SHA-256 `40d4fd7adeb1629b1ff32d34fc0abbe601350a9e487af25d55833a0e154d05b2`；发行证书与 `preview.15` 一致。仅使用本机已有的 Android 15 / API35 x86_64 镜像测试。

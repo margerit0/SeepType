@@ -1,0 +1,53 @@
+{
+  "captureDate": "2026-12-17",
+  "timezone": "Asia/Shanghai",
+  "scope": "Final signed Android 0.1.0-preview.17 Release APK native captures",
+  "releaseTag": "android-v0.1.0-preview.17",
+  "apkVersionName": "0.1.0-preview.17",
+  "apkSha256": "0fcb8fb2d810d897eed91fd362562c7e6cca3fbd89e40e9400fdf31763ad1d5a",
+  "androidApi": 35,
+  "sourceReport": ".cache/preview17-release/20261217-01/visuals-release/REPORT.json",
+  "sourceReportSha256": "478f00939bac2003d1c98ccfa3a875fa6f58667ba8f507eb891023b927a2c19b",
+  "captures": [
+    {
+      "source": ".cache/preview17-release/20261217-01/visuals-release/soft-pop-light-home.png",
+      "output": "docs/images/android-app-redesign-home.png",
+      "sha256": "74c9e95cb924ca49f9e6f467387b78c0028e49f2a7a922cede050e804438787b",
+      "width": 1080,
+      "height": 2340,
+      "transformation": "None; byte-for-byte copy of native screenshot"
+    },
+    {
+      "source": ".cache/preview17-release/20261217-01/visuals-release/soft-pop-light-practice.png",
+      "output": "docs/images/android-app-redesign-practice.png",
+      "sha256": "2d3dcc8960cca3151bdbe80b2b03b0e06bf961887874bcc3db78d06b19b5b2ae",
+      "width": 1080,
+      "height": 2340,
+      "transformation": "None; byte-for-byte copy of native screenshot"
+    },
+    {
+      "source": ".cache/preview17-release/20261217-01/visuals-release/soft-pop-light-settings.png",
+      "output": "docs/images/android-app-redesign-settings.png",
+      "sha256": "5dd1442d4a99c81edab90013ea95d9749c2fec2264c767837995c374cbde088b",
+      "width": 1080,
+      "height": 2340,
+      "transformation": "None; byte-for-byte copy of native screenshot"
+    },
+    {
+      "source": ".cache/preview17-release/20261217-01/visuals-release/soft-pop-light-about.png",
+      "output": "docs/images/android-app-redesign-about.png",
+      "sha256": "6c52af864e8cbed441a7a7525e4711392e795ca4f5bec5b2754eec218c739baf",
+      "width": 1080,
+      "height": 2340,
+      "transformation": "None; byte-for-byte copy of native screenshot"
+    },
+    {
+      "source": ".cache/preview17-release/20261217-01/visuals-release/default-dark-home.png",
+      "output": "docs/images/android-app-redesign-default-dark-home.png",
+      "sha256": "efad2d69a41c4c03083bdfdc11a81133bff27fd0c6c30b00923135023ad303e9",
+      "width": 1080,
+      "height": 2340,
+      "transformation": "None; byte-for-byte copy of native screenshot"
+    }
+  ]
+}

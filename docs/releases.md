@@ -4,7 +4,7 @@ Android 与 Windows 共用项目主页，分别编号、验证和发布。这里
 
 ## Android
 
-**公开预览 [0.1.0-preview.16](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.16)。** 最低系统版本为 Android 10，支持 `arm64-v8a` 和 `x86_64`。从 GitHub 发行版 `preview.15` 可覆盖升级。
+**公开预览 [0.1.0-preview.17](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.17)。** 最低系统版本为 Android 10，支持 `arm64-v8a` 和 `x86_64`。从 GitHub 发行版 `preview.16` 可覆盖升级。
 
 1. 从发布页下载已签名的 APK。若已安装同包名但签名不同的开发版本，不能直接覆盖安装；不要为了试用就卸载有本地词频数据的版本。
 2. 在测试设备上安装 APK，打开「SeepType」，依次点「启用拾词」和「切换键盘」，在系统选择框里选 SeepType。
@@ -13,6 +13,46 @@ Android 与 Windows 共用项目主页，分别编号、验证和发布。这里
 Android 公开预览沿用 AI 语义审校，并核对固定快照、来源署名及自动引擎回归，不要求逐条人工复审。词义仍可能有误，欢迎反馈。本版签名 APK 的验证范围见发布说明，不以其他分支或旧 APK 的结果代替。
 
 也可以在 Windows x64 电脑上按 [Android 构建说明](../android/README.md#构建环境)自行构建；默认生成的是本地开发签名 APK，不是发布页提供的发行签名 APK。
+
+### Android Preview 17
+
+**0.1.0-preview.17，2026-12-17。** 本版重写 App 页面，沿用原发行证书签名，包含 `arm64-v8a` 和 `x86_64` 两个 ABI。
+
+- **App 页面重写**：首页、随手记、键盘设置、关于与开源许可采用统一的原生界面。默认清浅绿与轻彩皮肤各支持浅色、深色及跟随系统，App 使用键盘的外观和减少动态效果设置。
+- **首页与随手记**：首页用两步状态卡显示启用和切换输入法的进度，双行候选示例可点选查看英文释义。「试打几句」进入便签式随手记，提供拼音例词、字数统计、清空按钮及多行、单行输入位置；练习内容不保存。
+- **设置与许可**：用预览卡比较和选择皮肤，按功能分组调整拼音、释义、学习、剪贴板、键盘高度、字号和触感，并保留词频 TSV 导入、导出。关于页从 APK 资源读取本机词库统计与许可正文。
+- **交互修正**：App 已打开时再次收到设置请求，可以正确进入键盘设置；关于与许可页面返回原入口。提示条随键盘抬高，触摸可到达下方控件。高度和字号滑块提供无障碍调节动作，剪贴板连接输入框保留朗读标签。
+- **小屏与大字号**：首页示例候选可横向滚动，随手记示例和词库统计改为纵向排列，避免文字与数字裁切。
+
+| 首页 | 随手记 | 键盘设置 | 关于与许可 |
+| --- | --- | --- | --- |
+| <img src="images/android-app-redesign-home.png" width="180" alt="新版 App 首页：双行候选示例、两步启用状态卡和试打几句按钮。"> | <img src="images/android-app-redesign-practice.png" width="180" alt="新版随手记：拼音例词、字数统计、便签输入框和单行输入位置。"> | <img src="images/android-app-redesign-settings.png" width="180" alt="新版键盘设置：轻彩与默认皮肤预览卡、外观模式和拼音方案选择。"> | <img src="images/android-app-redesign-about.png" width="180" alt="新版关于与许可：本机词库统计、隐私说明和开源许可入口。"> |
+
+<sub>preview.17 最终发行签名 APK，Android 15 / API35 原生实拍，轻彩浅色皮肤。[默认深色实拍](images/android-app-redesign-default-dark-home.png) · [图像来源](images/android-app-redesign-captures.json)。</sub>
+
+本版验证仅使用 Android 15 / API35 x86_64 独占模拟器，最终发行 APK 与 Debug 测试包分别核对安装摘要：
+
+| 验证范围 | 结果 |
+| --- | --- |
+| Debug / Release 构建与 lint | 构建通过，lint 0 错误 |
+| 单元测试 | 14/14 通过 |
+| Debug App UI 回归 | 7 项新 App UI 测试及首页输入法状态回归，共 8/8 通过 |
+| 最终签名 APK 普通触摸输入 | 新独占 API35 环境，30/30 轮、210 个业务阶段通过；IME PID 一致，无运行时异常，未连接 UiAutomation |
+| 从 preview.16 覆盖升级 | UID、首次安装时间与旧词频保留；打开 SeepType 后继续学习、重开键盘持久化通过 |
+| 最终签名 APK 原生实拍 | 38 张，覆盖两套皮肤、浅深色、320 dp 小屏及系统字号 2.0 |
+| 发行包静态检查 | 发行签名、双 ABI、资源摘要和 16 KiB 静态对齐通过 |
+
+发行 APK 为 `StudyIME-0.1.0-preview.17-arm64-x86_64.apk`，16,527,110 字节（约 15.76 MiB），SHA-256 `0fcb8fb2d810d897eed91fd362562c7e6cca3fbd89e40e9400fdf31763ad1d5a`。发行证书 SHA-256 为 `7faacedb00eb0391122749c82ef7f340ccf9f11deefcac9a32b00d1f95a8ca91`，与 `preview.16` 一致。
+
+**覆盖安装后先打开一次「SeepType」，再回到输入框继续打字。** 本轮按此步骤验证升级；`preview.16` 曾记录的直接返回编辑器首次重绑失败仍保留，没有宣称已修复。
+
+原始报告、APK 与 R8 映射保存在本机 `.cache/preview17-release/20261217-01`，汇总为 `evidence/RESULTS.json`。两台任务 AVD、专用 ADB 5131 / 5132 及任务后台进程均已退出。App UI 改版此前的开发包和报告继续保存在 `.cache/app-ui-review/20261216-01`。
+
+英文配对与整体无障碍自动化仍未完成，普通输入和 App UI 回归通过不代替该范围；ARM64 真机及实际 16 KiB 页面设备运行仍待验证。后续测试使用 Android 15 / API35，Android 11 / API30 的旧记录保留为历史证据。
+
+发行 APK、项目源码、原生依赖源码及校验文件见 [GitHub 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.17)。
+
+设计与原生实现说明见 [App 重设计](../prototype/android/app-redesign/README.md)，验证接续见 [Android 交接](android-handoff.md)。
 
 ### Android Preview 16
 

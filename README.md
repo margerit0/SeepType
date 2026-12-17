@@ -12,7 +12,7 @@ An offline pinyin keyboard that shows English glosses above the Chinese candidat
 **Android 原先基于 Rime 的中文输入引擎，现已用 Rust 重写，更快且更小。**<br>
 Rust 重写后的首个双架构发行 APK（`preview.13`）缩小 **42.1%**。 [查看引擎改进](#rust-引擎改进)
 
-[下载 Android 预览版 0.1.0-preview.16](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.16) · [**Releases**](https://github.com/margerit0/SeepType/releases) · [跨设备剪贴板同步](#跨设备剪贴板同步) · [安装与启用](#安装) · [从源码构建](#从源码构建)
+[下载 Android 预览版 0.1.0-preview.17](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.17) · [**Releases**](https://github.com/margerit0/SeepType/releases) · [跨设备剪贴板同步](#跨设备剪贴板同步) · [安装与启用](#安装) · [从源码构建](#从源码构建)
 
 </div>
 
@@ -43,7 +43,7 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 释义跟着读音走：打 `hai` 出来的「还」标 even，打 `huan` 出来的「还」标 return。
 
-## Android Preview 16
+## 横屏悬浮键盘
 
 - **横屏悬浮键盘**：横屏时键盘居中靠下，字母分为左右两组，候选仍是英文在上、中文在下。长按顶部横线可以拖动，收起再打开保留位置；键盘外的应用区域仍可点击。默认和轻彩皮肤、浅深色、数字与符号页共用悬浮面板，竖屏沿用原布局。
 - **长空格居中**：底排左右分组等宽，中英文切换键收窄并放在空格右侧。左侧保留候选词详情键；点数字键进入数字页，长按进入符号页。顶部拖动条只显示横线。
@@ -52,7 +52,7 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 <sub>preview.16 最终签名 APK，Android 15 模拟器实拍，轻彩浅色皮肤。[深色实拍](docs/images/android-landscape-preview16-dark.png)。</sub>
 
-最终签名 APK 在 Android 15 / API35 通过 30/30 轮普通输入、210 个阶段和 158 项横屏检查。横屏布局与完整验证范围见[横屏说明](docs/android-landscape.md)和[本版发布说明](docs/releases.md#android-preview-16)。
+横屏布局见[横屏说明](docs/android-landscape.md)，本版改动与完整验证范围见[发布说明](docs/releases.md#android-preview-17)。
 
 ## Rust 引擎改进
 
@@ -100,15 +100,15 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 
 ## 安装
 
-目前可以安装的是 Android 公开预览版，要求 Android 10（API 29）及以上，APK 同时包含 `arm64-v8a` 和 `x86_64`。见 [preview.16 发布说明](docs/releases.md#android-preview-16)。
+目前可以安装的是 Android 公开预览版，要求 Android 10（API 29）及以上，APK 同时包含 `arm64-v8a` 和 `x86_64`。见 [preview.17 发布说明](docs/releases.md#android-preview-17)。
 
-1. 打开 [0.1.0-preview.16 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.16)，下载 `StudyIME-0.1.0-preview.16-arm64-x86_64.apk`。发布页附有 `SHA256SUMS.txt`，可以核对文件。
+1. 打开 [0.1.0-preview.17 发布页](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.17)，下载 `StudyIME-0.1.0-preview.17-arm64-x86_64.apk`。发布页附有 `SHA256SUMS.txt`，可以核对文件。
 2. 安装后打开「SeepType」，依次点「启用拾词」和「切换键盘」，在系统的选择框里选 SeepType。
 3. 回到拾词点「试打几句」，用全拼输入 `yishi`。点「仪式」输入中文，长按它打开英文详情。
 
 升级之前：
 
-- 装过 GitHub 发布的 `preview.15`，可以直接覆盖升级，并保留本机选词记录。也可以在升级前从键盘设置导出一份词频 TSV。
+- 装过 GitHub 发布的 `preview.16`，可以直接覆盖升级，并保留本机选词记录。也可以在升级前从键盘设置导出一份词频 TSV。
 - 覆盖安装后先打开一次「SeepType」，再回到输入框继续打字。本轮按这个步骤验证了旧词频保留和升级后的继续学习。
 - 装过自己构建的开发签名版本，签名不同，无法互相覆盖。卸载会删除本机的选词记录，不要为了试用卸掉正在用的版本。
 
@@ -131,7 +131,7 @@ https://github.com/user-attachments/assets/2132cab7-4133-41a2-a231-51dcab796751
 - **本版发行 APK 的真机运行仍待验证。** ARM64 测试副本的运行结果见 [Rust 引擎验证记录](docs/rust-engine-m5.md)。16 KiB 页面设备的运行也待验证。
 - **无障碍自动化仍未全部通过。** Android 15 的英文配对和整体无障碍验收仍待单独验证；普通触摸通过不替代这些结果。后续测试使用 Android 15 / API35，Android 11 已退出测试矩阵，原始失败记录作为历史证据保留。
 
-本版验证范围见 [preview.16 发布说明](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.16)，历次验证见[验证记录](docs/android-validation.md)。释义不对、装不上或打不了字，欢迎[提 Issue](https://github.com/margerit0/SeepType/issues)，带上机型和 Android 版本会很有帮助。
+本版验证范围见 [preview.17 发布说明](https://github.com/margerit0/SeepType/releases/tag/android-v0.1.0-preview.17)，历次验证见[验证记录](docs/android-validation.md)。释义不对、装不上或打不了字，欢迎[提 Issue](https://github.com/margerit0/SeepType/issues)，带上机型和 Android 版本会很有帮助。
 
 ## Windows 版
 
